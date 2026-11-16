@@ -1,0 +1,3 @@
+// Base común de todos los especiales: variables CSS del medio + utilidades.
+// En styles.scss del especial:  @use 'kit';
+@use 'variables' as *;

@@ -1,0 +1,26 @@
+{{!--
+  Firma del artículo. Textos en especial.json → "firma":
+    "autores": HTML de la línea 1 (admite enlaces <a>)
+    "lugar":   texto de la línea 2 (vacío = no se pinta)
+  La fecha (línea 3) es la de creación del proyecto: especial.json → "creado".
+--}}
+<div class="v-ath__w v-ath__w--2">
+  <div class="v-ath__g">
+    {{#if firma.autores}}
+    <p class="v-ath__p v-ath__p--1">
+      {{{firma.autores}}}
+    </p>
+    {{/if}}
+    {{#if firma.lugar}}
+    <p class="v-ath__p v-ath__p--2">
+      <span>{{firma.lugar}}</span>
+    </p>
+    {{/if}}
+  </div>
+  <time class="v-ath__p v-ath__p--3" datetime="{{creado}}">
+    {{formatDate creado}}
+    <span>
+      Actualizado {{formatDate creado}} - {{formatTime creado}}h.
+    </span>
+  </time>
+</div>

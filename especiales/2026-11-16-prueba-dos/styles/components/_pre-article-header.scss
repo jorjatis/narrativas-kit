@@ -1,0 +1,24 @@
+@use 'variables' as *;
+
+.v-preh {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  background: $cb9;
+
+  &__media,
+  &__img {
+    width: 100%;
+    height: 100%;
+  }
+
+  &__img {
+    display: block;
+    object-fit: cover;
+  }
+
+  .scr-ind {
+    height: 100%;
+  }
+}

@@ -1,0 +1,19 @@
+{{!-- sandbox.html: solo los includes del especial, uno detrás de otro, sin cabecera ni pie. --}}
+{{> base/head }}
+
+<div class="v-w">
+  <main class="v-w-c v-d-c">
+    <article class="v-d-w">
+      <div class="v-c">
+        <div class="v-d v-d--1 v-d--s {{#if medio.esAbc}}v-d--abc{{/if}}">
+          {{#each kit.includes}}
+            <p class="kit-sandbox-etiqueta" style="font:12px/1 monospace;opacity:.5;margin:2rem 0 .5rem">{{this}}.hbs</p>
+            {{> (id this) @root }}
+          {{/each}}
+        </div>
+      </div>
+    </article>
+  </main>
+</div>
+
+{{> base/foot }}

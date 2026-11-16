@@ -1,0 +1,30 @@
+{
+  "name": "narrativas-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Framework común de los especiales de Narrativas (handlebars + scss + js) con multi-medio y export para FTP",
+  "scripts": {
+    "nuevo": "node core/cli/kit.js nuevo",
+    "dev": "node core/cli/kit.js dev",
+    "build": "node core/cli/kit.js build",
+    "export": "node core/cli/kit.js export",
+    "preview": "node core/cli/kit.js preview",
+    "lista": "node core/cli/kit.js lista",
+    "medios": "node core/cli/kit.js medios",
+    "vendors": "node core/cli/kit.js vendors"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "copy-webpack-plugin": "^14.0.0",
+    "css-loader": "^7.1.2",
+    "handlebars": "^4.7.8",
+    "html-webpack-plugin": "^5.6.3",
+    "mini-css-extract-plugin": "^2.9.2",
+    "sass": "^1.81.0",
+    "sass-loader": "^16.0.3",
+    "webpack": "^5.96.1",
+    "webpack-dev-server": "^5.2.0"
+  }
+}

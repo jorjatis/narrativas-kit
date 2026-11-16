@@ -1,0 +1,6 @@
+node_modules/
+especiales/*/dist/
+especiales/*/export/
+especiales/*/.kit/
+.netlify/
+*.log

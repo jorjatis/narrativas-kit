@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:og="http://ogp.me/ns#" xmlns:fb="http://www.facebook.com/2008/fbml" lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="lang" content="es">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+  <link rel="preconnect" href="https://static.vocstatic.com">
+  <link rel="preconnect" href="https://static1.vocstatic.com">
+  <link rel="preconnect" href="https://s1.abcstatics.com">
+
+  {{!-- NOTE: Estilos de la plantilla visual --}}
+  <link rel="stylesheet" href="{{medio.css}}">
+  {{!-- Estilos del especial (los genera el kit) --}}
+  <link rel="stylesheet" href="{{kit.css}}">
+
+  {{!-- NOTE: Js de voonto --}}
+  <link rel="preload" as="script" href="//static.vocstatic.com/voonto2/latest/voonto.js">
+  
+  <title>{{metadata.infoContainer.title}}</title>
+
+  {{!-- NOTE: Metas --}}
+  <meta name="title" content="{{metadata.infoContainer.title}}"/>
+  <meta name="description" content="{{metadata.infoContainer.description}}"/>
+  <meta property="og:title" content="{{metadata.infoContainer.title}}"/>
+  <meta property="og:description" content="{{metadata.infoContainer.description}}"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:locale" content="es_ES"/>
+  <meta property="og:site_name" content="{{medio.siteName}}"/>
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image" content="{{metadata.coverUrl}}"/>
+  <meta property="og:image:width" content="1024"/>
+  <meta property="og:image:height" content="512"/>
+  <meta name="twitter:title" content="{{metadata.coverUrl}}"/>
+  <meta name="twitter:description" content="{{metadata.infoContainer.description}}"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:image:src" content="{{metadata.infoContainer.title}}"/>
+  <meta name="twitter:image:width" content="1200"/>
+  <meta name="twitter:image:height" content="630"/>
+  <meta name="twitter:widgets:csp" content="on">
+
+  {{!-- NOTE: Favicons --}}
+  {{> ./base/head-favicons }}
+</head>
+<body data-portals-loader="news">  
+  {{!-- Estilos advertising mockup --}}
+  <style>.v-adv .v-style-guide{background:#d9eeff;display:flex;justify-content:center;align-items:center;width:100%}.v-adv .v-style-guide span{color:#202020;font-size:15px;line-height:19px;font-family:Roboto,sans-serif}.v-adv--mlc .v-style-guide{min-height:60px}@media (min-width:699px){.v-adv--mlc .v-adv__w--2 .v-style-guide{width:800px}}.v-adv--cnt .v-adv__c .v-style-guide{display:flex;height:900px}.v-adv--lyr .v-style-guide{height:250px}.v-adv--rbp .v-adv__c .v-style-guide{align-items:center}.v-adv--rbc .v-style-guide{height:250px}@media (min-width:1025px){.v-adv--sky .v-style-guide{width:100%;height:100%}}.v-adv--ntv .v-adv__c .v-style-guide{align-items:center}.v-adv--rsp .v-style-guide{height:100%;min-height:572px}.v-adv--ntv .v-style-guide{background:#e5ffec}.v-adv--btl .v-style-guide{background:#fdf7d2}@media (max-width:699px){.v-adv--sty{display:block}}.hidden{display:none}.visible-xs{display:block}@media (min-width:699px){.visible-xs{display:none!important}}.visible-sm{display:block}@media (min-width:1025px){.visible-sm{display:none!important}}.visible-ms{display:block}@media (min-width:769px){.visible-ms{display:none!important}}.visible-md{display:block}@media (min-width:1025px){.visible-md{display:none}}.visible-lg{display:block}@media (min-width:1660px){.visible-lg{display:none}}@media (max-width:699px){.hidden-xs{display:none!important}}@media (max-width:1025px){.hidden-sm{display:none!important}}@media (max-width:769px){.hidden-ms{display:none!important}}@media (min-width:1025px){.hidden-md{display:none!important}}@media (min-width:1660px){.hidden-lg{display:none!important}}</style>
+  

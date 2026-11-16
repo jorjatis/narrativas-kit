@@ -1,0 +1,90 @@
+// =======================================================
+// Variables Kraken + medio
+// =======================================================
+// _medio.scss lo genera el kit en cada build a partir de medios.js:
+//   $medio (abc|correo|montanes…), $grupo (abc|ppll), $tema (rojo|azul|null),
+//   $color-medio, $color-medio-2
+// Uso en cualquier componente:  @use 'variables' as *;
+@forward 'medio';
+@use 'medio' as *;
+
+// ** Colores primarios
+
+$cp1: #0E3A6F;
+$cp2: #3E618C;
+$cp3: #6E89A9;
+$cp4: #CFD8E2;
+$cp5: #E7EBF1;
+$cp6: #F3F5F8;
+
+$cp7: #2185FF;
+$cp8: #33A3FF;
+$cp9: #66BAFF;
+$cp10: #CCE8FF;
+$cp11: #E5F3FF;
+$cp12: #F2F9FF;
+
+$cp13: #FC3636;
+$cp14: #FFE1E1;
+$cp15: #F9F6EE;
+
+$cp16: #23A476;
+$cp17: #FFD030;
+$cp18: #E02872;
+
+// ** Colores base
+
+$cb1: #000;
+$cb2: #fff;
+$cb3: #F4F4F4;
+$cb4: #E9E9E9;
+$cb5: #D2D2D2;
+$cb6: #A6A6A6;
+$cb7: #797979;
+$cb8: #4D4D4D;
+$cb9: #202020;
+
+// ---------------------------------------
+// Fuentes (según el grupo del medio)
+// ---------------------------------------
+
+$adel: 'ABC Display ExtraLight', serif;
+$adl: 'ABC Display Light', serif;
+$ads: 'ABC Display Semibold', serif;
+
+$atl: 'ABC Text Light', serif;
+$atli: 'ABC Text Light Italic', serif;
+$ats: 'ABC Text Semibold', serif;
+$atsi: 'ABC Text Semibold Italic', serif;
+
+$mcr: 'Micrograph Regular', sans-serif;
+$mcs: 'Micrograph Semibold', sans-serif;
+$axs: 'ABC XCond Semibold', serif;
+
+@if $grupo == ppll {
+  $adel: 'PPLL Vocento Light', serif;
+  $adl: 'PPLL Vocento Light', serif;
+  $ads: 'PPLL Vocento Semibold', serif;
+
+  $atl: 'PPLL Vocento Light', serif;
+  $atli: 'PPLL Vocento Light Italic', serif;
+  $ats: 'PPLL Vocento Semibold', serif;
+  $atsi: 'PPLL Vocento Semibold Italic', serif;
+
+  $mcr: 'PPLL Sans Regular', sans-serif;
+  $mcs: 'PPLL Sans Semibold', sans-serif;
+  $axs: 'PPLL Sans Semibold', serif;
+}
+
+// ---------------------------------------
+// Media queries
+// ---------------------------------------
+
+$screen-xl: 1920px;
+$screen-lg: 1660px;
+$screen-md: 1366px;
+$screen-sm: 1025px;
+$screen-ms: 769px; // medium-small
+$screen-xs: 699px;
+$screen-xxs: 360px;
+$screen-xxxs: 320px;

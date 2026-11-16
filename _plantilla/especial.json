@@ -1,0 +1,39 @@
+{
+  "titulo": "",
+  "slug": "",
+  "fecha": "",
+  "creado": "",
+  "medio": "abc",
+  "medios": [
+    "abc"
+  ],
+  "vendors": [
+    "gsap",
+    "ScrollTrigger"
+  ],
+  "includePrefijo": "include-",
+  "ftp": {
+    "carpeta": ""
+  },
+  "firma": {
+    "autores": "<a href=\"#\">Nombre Apellido</a> y Narrativas ABC",
+    "lugar": "Madrid"
+  },
+  "metadata": {
+    "coverUrl": "https://picsum.photos/1200/672",
+    "img": {
+      "exists": true,
+      "preArticleHeader": true,
+      "src": false,
+      "figcaption": false,
+      "figcaptionText": false
+    },
+    "infoContainer": {
+      "exists": true,
+      "pretitle": false,
+      "title": "",
+      "description": "Entradilla del especial.",
+      "chevronDown": false
+    }
+  }
+}

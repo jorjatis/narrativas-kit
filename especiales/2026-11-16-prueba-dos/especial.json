@@ -1,0 +1,39 @@
+{
+  "titulo": "Prueba dos",
+  "slug": "prueba-dos",
+  "fecha": "2026-11-16",
+  "creado": "2026-11-16T16:31:17.547Z",
+  "medio": "abc",
+  "medios": [
+    "abc"
+  ],
+  "vendors": [
+    "gsap",
+    "ScrollTrigger"
+  ],
+  "includePrefijo": "include-",
+  "ftp": {
+    "carpeta": "prueba-dos"
+  },
+  "firma": {
+    "autores": "<a href=\"#\">Nombre Apellido</a> y Narrativas ABC",
+    "lugar": "Madrid"
+  },
+  "metadata": {
+    "coverUrl": "https://picsum.photos/1200/672",
+    "img": {
+      "exists": true,
+      "preArticleHeader": true,
+      "src": false,
+      "figcaption": false,
+      "figcaptionText": false
+    },
+    "infoContainer": {
+      "exists": true,
+      "pretitle": false,
+      "title": "Prueba dos",
+      "description": "Entradilla del especial.",
+      "chevronDown": false
+    }
+  }
+}

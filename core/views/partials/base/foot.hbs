@@ -1,0 +1,13 @@
+  <script type="vocento/script" src="//static1.vocstatic.com/kraken/latest/kraken.js"></script>
+  <script src="https://static.vocstatic.com/voonto2/latest/voonto.js" data-experiment="vocento/script"  data-evolok="true" data-evolok-terms="{{medio.avisoLegal}}" data-cmp="true" data-components="data-voc-component"></script>
+  <script src="//static.vocstatic.com/portalsjs/2.6.0/portals.js"></script>
+
+  {{> base/icons-svg-symbols}}
+
+  {{!-- Librerías (especial.json → vendors) y JS del especial: mismo orden que en producción --}}
+  {{#each kit.vendors}}
+  <script src="{{this}}"></script>
+  {{/each}}
+  <script src="{{kit.js}}"></script>
+</body>
+</html>
