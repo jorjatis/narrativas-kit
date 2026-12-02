@@ -1,0 +1,15 @@
+{
+  "name": "guia-michelin-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Scrapers de la Guía Michelin (selección España + artículo de la gala) y generación de assets/data",
+  "scripts": {
+    "scrape": "node index.js",
+    "gala": "node index_gala2026.js",
+    "data": "node build-data.js",
+    "data:csv": "node build-data.js --desde-csv"
+  },
+  "dependencies": {
+    "puppeteer": "^24.0.0"
+  }
+}

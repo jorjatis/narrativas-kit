@@ -34,7 +34,7 @@ function rutasAbsolutasJs(js, base) {
   return js.replace(re, `$1${base}/$2`);
 }
 
-const RASTROS_DEV = /localhost|127\.0\.0\.1|0\.0\.0\.0|netlify\.app|webpack-dev-server|kit-sandbox/;
+const RASTROS_DEV = /localhost|127\.0\.0\.1|0\.0\.0\.0|netlify\.app|webpack-dev-server|kit-dev/;
 
 function comprobarInclude(nombre, html) {
   const errores = [];

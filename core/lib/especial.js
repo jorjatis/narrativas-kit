@@ -14,18 +14,36 @@ function cargarMedios() {
   return require(ruta);
 }
 
-function listarEspeciales() {
+/**
+ * Especiales de más nuevo a más antiguo: por la fecha de la carpeta y, a igual fecha, por especial.json → creado.
+ * Solo lee los especial.json (no compila nada), así que con cientos de especiales sigue siendo instantáneo.
+ * @param {{ conDatos?: boolean }} [o] conDatos: devuelve [{ nombre, datos }] en vez de nombres.
+ */
+function listarEspeciales({ conDatos = false } = {}) {
   if (!fs.existsSync(ESPECIALES)) return [];
-  return fs.readdirSync(ESPECIALES, { withFileTypes: true })
+  const lista = fs.readdirSync(ESPECIALES, { withFileTypes: true })
     .filter((d) => d.isDirectory() && fs.existsSync(path.join(ESPECIALES, d.name, 'especial.json')))
-    .map((d) => d.name)
-    .sort();
+    .map((d) => {
+      let datos = {};
+      try { datos = JSON.parse(fs.readFileSync(path.join(ESPECIALES, d.name, 'especial.json'), 'utf8')); } catch { /* se avisa al abrirlo */ }
+      return { nombre: d.name, datos };
+    })
+    .sort((a, b) => {
+      const fa = a.nombre.slice(0, 10);
+      const fb = b.nombre.slice(0, 10);
+      if (fa !== fb) return fa < fb ? 1 : -1;
+      const ca = a.datos.creado || '';
+      const cb = b.datos.creado || '';
+      if (ca !== cb) return ca < cb ? 1 : -1;
+      return a.nombre < b.nombre ? 1 : -1;
+    });
+  return conDatos ? lista : lista.map((e) => e.nombre);
 }
 
 /** Acepta el nombre de carpeta completo, el slug o un trozo único. Sin nombre: si solo hay uno, ese. */
 function buscarEspecial(nombre) {
   const todos = listarEspeciales();
-  if (!todos.length) throw new Error('No hay especiales. Crea uno con: npm run nuevo -- "Título del especial"');
+  if (!todos.length) throw new Error('No hay especiales. Crea uno con: npm run new');
   if (!nombre) {
     if (todos.length === 1) return path.join(ESPECIALES, todos[0]);
     throw new Error(`Indica el especial. Disponibles:\n  ${todos.join('\n  ')}`);
@@ -79,4 +97,12 @@ function rutasFtp(especial, medio, opciones) {
   return r;
 }
 
-module.exports = { RAIZ, ESPECIALES, CORE, cargarMedios, listarEspeciales, buscarEspecial, leerEspecial, resolverMedio, rutasFtp };
+/** Etiqueta legible de un medio: "ABC", "PPLL azul", "PPLL rojo"… */
+function etiquetaMedio(v) {
+  return v.grupo === 'ppll' ? `PPLL ${v.tema || ''}`.trim() : String(v.nombre);
+}
+
+/** Orden de los medios en menús: ABC primero, luego PPLL azul y rojo. */
+const ordenMedio = (v) => (v.grupo === 'abc' ? 0 : 1) * 10 + ({ azul: 1, rojo: 2 }[v.tema] || 0);
+
+module.exports = { etiquetaMedio, ordenMedio, RAIZ, ESPECIALES, CORE, cargarMedios, listarEspeciales, buscarEspecial, leerEspecial, resolverMedio, rutasFtp };

@@ -1,0 +1,514 @@
+@use "variables" as *;
+
+// Mapa Guía Michelin (bloque propio v-mch, nomenclatura Kraken).
+// Botones (v-btn…), campo (v-frm__i + v-f-i) y pastilla (v-ptx) los estiliza el CSS del medio (voc26):
+// aquí solo se coloca y se añade lo que Kraken no tiene (estado activo del filtro, X de Novedades, desplegable).
+$mch-rojo: #fc3636; // $cp13: el mismo rojo que las 3 estrellas
+$mch-tinta: #202020;
+$mch-gris: #6b6b6b;
+$mch-linea: #cfd8e2; // borde de los campos de Kraken
+$mch-fondo: #f3f5f8;
+$mch-radio: 2px; // radio de Kraken
+
+// Tipografía de interfaz: Micrograph en ABC; en PPLL, la del medio
+@mixin mch-ui($semibold: false) {
+  @if $grupo == abc {
+    @if $semibold {
+      font-family: $mcs;
+    } @else {
+      font-family: $mcr;
+    }
+  }
+}
+
+// Las X de cerrar son el botón v-x de Kraken (lo estiliza voc26); aquí solo se colocan
+@mixin mch-x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+
+  // El aspa trae su margen dentro de la caja de 24px
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.v-mch {
+  position: relative;
+  padding: 0;
+  border-radius: $mch-radio;
+  background: #fff; // panel propio: la plantilla visual tiene fondo oscuro
+  color: $mch-tinta;
+  z-index: 200;
+
+  @include mch-ui;
+
+  svg {
+    flex: none;
+    max-width: none;
+  }
+
+  &__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  // ---------- Filtros: checkboxes de Kraken (v-frm__o--t2) ----------
+  // Fila 1: 1★ · 2★ · 3★ — Fila 2: Bib Gourmand · Novedades (debajo de 3★), como el diseño
+  &__flts.v-frm {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 14px;
+
+    @media (max-width: $screen-xs) {
+      padding: 0 20px;
+    }
+
+    @media (max-width: 1080px) {
+      max-width: 609px;
+    }
+  }
+
+  &__ley {
+    margin: 0 0 10px;
+    color: #a6a6a6;
+    font-size: 16px;
+    @include mch-ui;
+  }
+
+  // Flex 1★ · 2★ · 3★ y Bib Gourmand · Novedades.
+  // (Kraken pone .v-frm__g--t1 como grid en columnas: aquí se sustituye)
+  .v-mch__ops.v-frm__g {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 32px; // separación vertical con margen en cada opción, no con gap (el salto sumaría un hueco)
+  }
+
+  &__op.v-frm__r {
+    margin: 6px 0;
+
+    .v-frm__l {
+      display: inline-flex;
+      white-space: nowrap; // "Bib Gourmand" no se parte en dos líneas
+      align-items: center;
+      gap: 8px;
+      color: $mch-tinta;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    input:disabled + .v-frm__l {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  }
+
+  // Hasta 1080px, Restablecer baja a una fila propia debajo de los filtros: un salto de línea
+  // (pseudo-elemento a todo el ancho, sin alto) entre las opciones y el botón
+  @media (max-width: 1080px) {
+    .v-mch__ops.v-frm__g::before {
+      content: '';
+      flex-basis: 100%;
+      order: 1;
+    }
+
+    &__rst {
+      margin: 6px 0;
+    }
+  }
+
+  &__est {
+    display: inline-flex;
+    gap: 4px;
+
+    svg {
+      width: 20px;
+      height: 20px;
+
+      @media (max-width: $screen-xs) {
+        width: 16px;
+        height: 16px;
+      }
+    }
+  }
+
+  // Texto "1 Estrella", "2 Estrellas"…: solo en desktop (en móvil solo las estrellas)
+  @media (max-width: $screen-xs) {
+    .v-mch__ops.v-frm__g {
+      gap: 0 20px;
+    }
+    &__op-t--m {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+  }
+
+  // ---------- Lienzo ----------
+  &__cnv {
+    position: relative;
+    height: min(78vh, 720px);
+    min-height: 420px;
+    overflow: hidden;
+    background: #d3d6d1; // mismo color que la tierra del mapa (TIERRA en mapa.js) mientras carga
+
+    // svh y no vh: en móvil vh cambia al mostrarse/ocultarse la barra del navegador y el mapa
+    // se redimensionaba en mitad de las animaciones (salto raro al ir a Canarias)
+    @media (max-width: $screen-xs) {
+      height: 64vh;
+      height: 64svh;
+      min-height: 380px;
+    }
+  }
+
+  &__map {
+    position: absolute;
+    inset: 0;
+  }
+
+  // ---------- Buscador dentro del mapa (arriba a la izquierda) ----------
+  &__frm.v-frm {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 4;
+    width: min(
+      300px,
+      calc(100% - 70px)
+    ); // deja sitio al zoom (+/-) por la derecha
+    margin: 0;
+  }
+
+  &__sch.v-frm__s {
+    position: relative;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+    margin-left: 16px;
+
+    @media (max-width: $screen-xs) {
+      margin-left: 0;
+    }
+  }
+
+  &__q.v-frm__i {
+    width: 100%;
+    padding-right: 16px;
+    overflow: hidden;
+    background: #fff;
+    white-space: nowrap;
+    text-overflow: ellipsis; // si no cabe "restaurante", puntos suspensivos
+
+    // iOS hace zoom al enfocar un campo con letra de menos de 16px (Kraken le pone 14px).
+    // Más especificidad que la de voc26: en la página real su CSS puede cargar después del nuestro
+    // y con el mismo peso ganaba él (en local va primero y no se notaba).
+    @media (hover: none) and (pointer: coarse) {
+      @at-root .v-mch .v-mch__frm .v-mch__q.v-frm__i {
+        font-size: 16px;
+      }
+    }
+
+    &::placeholder {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+  }
+
+  &__clr {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    @include mch-x;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__res {
+    max-height: min(52vh, 420px);
+    margin-top: 4px;
+    overflow-y: auto;
+    border: 1px solid $mch-linea;
+    border-radius: $mch-radio;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+    margin-left: 16px;
+
+    @media (max-width: $screen-xs) {
+      margin-left: 0;
+    }
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__res-0 {
+    margin: 0;
+    padding: 12px 14px;
+    color: $mch-gris;
+    font-size: 13px;
+  }
+
+  &__grp + &__grp {
+    border-top: 1px solid $mch-linea;
+  }
+
+  &__grp-t {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 7px 14px;
+    background: $mch-fondo;
+    color: $mch-gris;
+    font-size: 14px;
+    font-family: $mcs;
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  &__opt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1.25;
+
+    & + & {
+      border-top: 1px solid #eef0f3;
+    }
+    &:hover,
+    &[aria-selected="true"] {
+      background: $mch-fondo;
+    }
+
+    b {
+      @include mch-ui(true);
+      font-weight: 400;
+    }
+    @if $grupo != abc {
+      b {
+        font-weight: 700;
+      }
+    }
+  }
+
+  &__opt-i {
+    display: flex;
+    flex: none;
+    gap: 2px;
+    margin-left: auto;
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+  &__opt-t {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  &__opt-s {
+    color: $mch-gris;
+    font-size: 12px;
+  }
+
+  // ---------- Botón Canarias ⇄ Península (silueta) ----------
+  &__can {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid $mch-tinta;
+    border-radius: $mch-radio;
+    background: #fff;
+    color: #000;
+    cursor: pointer;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    margin-left: 16px;
+
+    @media (max-width: $screen-xs) {
+      margin-left: 0;
+    }
+
+    img {
+      display: block;
+      width: 26px;
+      height: auto;
+      max-height: 26px;
+      object-fit: contain;
+    }
+    &:hover {
+      background: $mch-fondo;
+    }
+    &:focus-visible {
+      outline: 2px solid $mch-tinta;
+      outline-offset: 2px;
+    }
+  }
+
+  &__err {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    background: #fff;
+    color: $mch-gris;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  // ---------- Popup ----------
+  // Por encima de todo: buscador, zoom, botón de Canarias y atribución
+  .maplibregl-popup {
+    z-index: 10;
+  }
+  .maplibregl-ctrl-top-right,
+  .maplibregl-ctrl-bottom-right {
+    z-index: 3;
+  }
+
+  .maplibregl-popup-content {
+    padding: 14px 40px 14px 16px;
+    border-radius: $mch-radio;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+    font-family: inherit;
+  }
+  // X de cerrar de la ficha: el JS le pone la clase v-x y el icono del sprite
+  .maplibregl-popup-close-button {
+    top: 8px;
+    right: 8px;
+    @include mch-x;
+
+    // El CSS de MapLibre pisa el de v-x: se repite lo de Kraken (caja 24px, radio 4, borde #f3f5f8)
+    &.v-x {
+      width: 24px;
+      height: 24px;
+      border: 1px solid $mch-fondo;
+      border-radius: 4px;
+      background: #fff;
+      transition: background 0.3s;
+
+      &:hover {
+        background: $mch-fondo;
+      }
+    }
+  }
+
+  &__pop-e {
+    display: inline-flex;
+    gap: 2px;
+  }
+
+  &__pop-d {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 6px;
+    color: $mch-gris;
+    font-size: 12px;
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+  &__pop-t {
+    margin: 0 0 4px;
+    font-size: 17px;
+    line-height: 1.2;
+    @include mch-ui(true);
+    font-weight: 400;
+  }
+  &__pop-s {
+    margin: 0;
+    color: $mch-gris;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  // Dirección: enlace a Google Maps (mismo aspecto que el texto, subrayado al pasar)
+  &__pop-dir {
+    display: flex;
+    flex-direction: column;
+    color: $mch-gris;
+    font-size: 13px;
+    line-height: 1.35;
+    text-decoration: none;
+
+    transition: opacity 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      opacity: 0.7;
+    }
+  }
+
+  // Guion de separación entre la dirección y cocina · precio
+  &__pop-sep {
+    display: block;
+    width: 24px;
+    height: 0;
+    margin: 8px 0;
+    border: 0;
+    border-top: 1px solid $mch-linea;
+  }
+  // "Cocina:" / "Precio:"
+  &__pop-k {
+    color: $mch-tinta;
+    @include mch-ui(true);
+  }
+
+  // Novedad en la ficha: "| ★ Novedad" (estrella amarilla y texto en Micrograph Semibold)
+  &__nv-sep { color: $mch-linea; }
+  &__nv {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: $mch-tinta;
+    font-size: 12px;
+    @include mch-ui(true);
+
+    svg { width: 16px; height: 16px; }
+  }
+
+  .maplibregl-ctrl-attrib {
+    font-size: 11px;
+  }
+}

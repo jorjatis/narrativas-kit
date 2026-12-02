@@ -1,0 +1,24 @@
+{{!-- Noticia visual (voc26-detail-special-visual): artículo a ancho completo. --}}
+<div class="v-w">
+  <main class="v-w-c {{#if hasPaywall}}v-w-c--1{{/if}} v-d-c">
+    <article class="v-d-w">
+      {{#unless metadata.img.preArticleHeader}}
+        {{> includes/pre-article-header }}
+      {{/unless}}
+
+      {{> layout/article-header }}
+
+      <div class="v-c">
+        <div class="v-d v-d--1 v-d--s v-d--abc">
+          {{> layout/article-metadata }}
+
+          {{> content }}
+
+          {{> layout/article-topics-comments }}
+        </div>
+      </div>
+    </article>
+  </main>
+
+  {{> layout/article-bottom }}
+</div>

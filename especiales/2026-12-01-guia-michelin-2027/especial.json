@@ -1,0 +1,40 @@
+{
+  "titulo": "Mapa de la Guía Michelin 2027",
+  "slug": "guia-michelin-2027",
+  "fecha": "2026-12-01",
+  "creado": "2026-12-01T10:59:01.564Z",
+  "medio": "abc",
+  "plantilla": "visual",
+  "medios": [
+    "abc"
+  ],
+  "vendors": [
+    "maplibre-gl"
+  ],
+  "includePrefijo": "include-",
+  "ftp": {
+    "carpeta": "guia-michelin-2027"
+  },
+  "netlify": {},
+  "firma": {
+    "autores": "<a href=\"#\">Nombre Apellido</a> y Narrativas ABC",
+    "lugar": "Madrid"
+  },
+  "metadata": {
+    "coverUrl": "https://picsum.photos/1200/672",
+    "img": {
+      "exists": false,
+      "preArticleHeader": false,
+      "src": false,
+      "figcaption": false,
+      "figcaptionText": false
+    },
+    "infoContainer": {
+      "exists": true,
+      "pretitle": false,
+      "title": "Todos los restaurantes con estrella Michelin y Bib Gourmand de España",
+      "description": "Busca tu municipio o un restaurante y filtra por distinción.",
+      "chevronDown": false
+    }
+  }
+}

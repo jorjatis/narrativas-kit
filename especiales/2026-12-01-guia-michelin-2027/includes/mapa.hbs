@@ -1,0 +1,65 @@
+{{!--
+  Mapa de restaurantes de la Guía Michelin (1, 2 y 3 Estrellas + Bib Gourmand). Sale como include-mapa.html.
+  - Datos: assets/data/restaurantes.json y municipios.json (los genera scripts/build-data.js).
+  - Estrella oficial: assets/images/michelin/michelin-star.svg (la pinta el JS); siluetas en assets/images/siluetas/.
+  - JS: js/modules/mapa.js (MapLibre GL, vendor "maplibre-gl") · teselas OpenFreeMap.
+  - Marcado Kraken: checkboxes y buscador v-frm (landing-form), cerrar v-x.
+--}}
+<div class="v-c-cmp v-c-cmp--xl">
+  <div class="v-mch" data-mch>
+    {{!-- Filtros: checkboxes de Kraken (landing-form). Las estrellas las pinta el JS en .v-mch__est.
+         El texto de 1/2/3 estrellas solo se ve en desktop (en móvil queda para lectores de pantalla). --}}
+    <form class="v-frm v-mch__flts" action="#" aria-labelledby="v-mch-ley">
+      <p class="v-mch__ley" id="v-mch-ley">Selecciona una o varias opciones:</p>
+      <div class="v-frm__c">
+        <div class="v-frm__w">
+          <div class="v-frm__g v-frm__g--t1 v-mch__ops">
+            <div class="v-frm__r v-mch__op">
+              <input type="checkbox" class="v-frm__o v-frm__o--t2" id="v-mch-d1" value="1" checked>
+              <label class="v-frm__l" for="v-mch-d1"><span class="v-mch__est" data-d="1" data-n="1"></span><span class="v-mch__op-t v-mch__op-t--m">1 Estrella</span></label>
+            </div>
+            <div class="v-frm__r v-mch__op">
+              <input type="checkbox" class="v-frm__o v-frm__o--t2" id="v-mch-d2" value="2" checked>
+              <label class="v-frm__l" for="v-mch-d2"><span class="v-mch__est" data-d="2" data-n="2"></span><span class="v-mch__op-t v-mch__op-t--m">2 Estrellas</span></label>
+            </div>
+            <div class="v-frm__r v-mch__op">
+              <input type="checkbox" class="v-frm__o v-frm__o--t2" id="v-mch-d3" value="3" checked>
+              <label class="v-frm__l" for="v-mch-d3"><span class="v-mch__est" data-d="3" data-n="3"></span><span class="v-mch__op-t v-mch__op-t--m">3 Estrellas</span></label>
+            </div>
+            <div class="v-frm__r v-mch__op">
+              <input type="checkbox" class="v-frm__o v-frm__o--t2" id="v-mch-db" value="b">
+              <label class="v-frm__l" for="v-mch-db"><span class="v-mch__est" data-d="b" data-n="1"></span><span class="v-mch__op-t">Bib Gourmand</span></label>
+            </div>
+            <div class="v-frm__r v-mch__op v-mch__op--nv">
+              <input type="checkbox" class="v-frm__o v-frm__o--t2" id="v-mch-nv" value="nv" disabled>
+              <label class="v-frm__l" for="v-mch-nv" title="Disponible tras la gala"><span class="v-mch__est" data-d="n" data-n="1"></span><span class="v-mch__op-t">Novedades</span></label>
+            </div>
+            {{!-- Restablecer: vuelve a los filtros de inicio (1, 2 y 3 Estrellas). Botón de Kraken con icono a la izquierda. --}}
+            <button class="v-btn v-btn--s v-btn-i v-btn-i--l v-mch__rst v-btn-d" type="button" data-mch-rst disabled>
+              <span class="v-i"><svg width="15" height="16" viewBox="0 0 15 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7.5 15.5C5.4062 15.5 3.6328 14.7736 2.1798 13.3207C0.726598 11.8679 0 10.0948 0 8.0015C0 5.9082 0.726598 4.1346 2.1798 2.6807C3.6328 1.2269 5.4062 0.5 7.5 0.5C8.6692 0.5 9.7756 0.759899 10.8193 1.2797C11.8628 1.7997 12.7307 2.5334 13.423 3.4807V1.25C13.423 1.0375 13.4949 0.859399 13.6387 0.715799C13.7826 0.571899 13.9608 0.5 14.1733 0.5C14.3859 0.5 14.564 0.571899 14.7075 0.715799C14.8512 0.859399 14.923 1.0375 14.923 1.25V5.7115C14.923 5.9677 14.8364 6.1823 14.6633 6.3555C14.4899 6.5287 14.2753 6.6152 14.0193 6.6152H9.5577C9.3452 6.6152 9.1671 6.5434 9.0232 6.3997C8.8796 6.2559 8.8077 6.0777 8.8077 5.865C8.8077 5.6525 8.8796 5.4744 9.0232 5.3307C9.1671 5.1872 9.3452 5.1155 9.5577 5.1155H12.7577C12.2307 4.15 11.4999 3.3894 10.5653 2.8337C9.6308 2.2779 8.609 2 7.5 2C5.8333 2 4.4167 2.5833 3.25 3.75C2.0833 4.9167 1.5 6.3333 1.5 8C1.5 9.6667 2.0833 11.0833 3.25 12.25C4.4167 13.4167 5.8333 14 7.5 14C8.6622 14 9.7261 13.6948 10.6918 13.0845C11.6574 12.4743 12.389 11.6602 12.8865 10.6423C12.9813 10.4602 13.1208 10.333 13.3048 10.2605C13.4888 10.1882 13.6763 10.184 13.8673 10.248C14.0711 10.3122 14.2138 10.4455 14.2952 10.648C14.3766 10.8507 14.3698 11.043 14.275 11.225C13.6557 12.5198 12.7415 13.556 11.5325 14.3335C10.3235 15.1112 8.9793 15.5 7.5 15.5Z"/></svg></span>Restablecer</button>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div class="v-mch__cnv">
+      <div class="v-mch__map" role="region" aria-label="Mapa de restaurantes con distinción Michelin en España"></div>
+
+      <form class="v-frm v-mch__frm" role="search" action="#" autocomplete="off">
+        <div class="v-frm__s v-mch__sch">
+          <span class="v-f-i v-f-i--l" data-mch-ico="buscar"></span>
+          <label class="v-mch__sr" for="v-mch-q">Busca un municipio o restaurante</label>
+          <input class="v-frm__i v-mch__q" id="v-mch-q" type="text" inputmode="search"
+            placeholder="Busca un municipio o restaurante"
+            role="combobox" aria-expanded="false" aria-controls="v-mch-res" aria-autocomplete="list">
+          <button class="v-x v-mch__clr" type="button" aria-label="Borrar búsqueda" hidden><svg width="24" height="24" aria-hidden="true"><path d="M12.0006 13.0635L8.75438 16.3095C8.60954 16.4545 8.43396 16.5254 8.22763 16.522C8.02113 16.5189 7.84546 16.4449 7.70063 16.3C7.55579 16.1552 7.48338 15.978 7.48338 15.7683C7.48338 15.5586 7.55579 15.3814 7.70063 15.2365L10.9371 12L7.69113 8.7788C7.54613 8.63396 7.47529 8.45671 7.47863 8.24705C7.48179 8.03755 7.55579 7.86038 7.70063 7.71555C7.84546 7.57055 8.02271 7.49805 8.23238 7.49805C8.44204 7.49805 8.6193 7.57055 8.76413 7.71555L12.0006 10.9615L15.2219 7.71555C15.3667 7.57055 15.5423 7.49805 15.7486 7.49805C15.9551 7.49805 16.1308 7.57055 16.2756 7.71555C16.4308 7.87055 16.5084 8.0503 16.5084 8.2548C16.5084 8.4593 16.4308 8.63396 16.2756 8.7788L13.0391 12L16.2851 15.2463C16.4301 15.3911 16.5026 15.5667 16.5026 15.773C16.5026 15.9795 16.4301 16.1552 16.2851 16.3C16.1301 16.4552 15.9504 16.5328 15.7459 16.5328C15.5414 16.5328 15.3667 16.4552 15.2219 16.3L12.0006 13.0635Z"/></svg></button>
+        </div>
+        <div class="v-mch__res" id="v-mch-res" role="listbox" aria-label="Resultados" hidden></div>
+      </form>
+
+      <button class="v-mch__can" type="button" aria-label="Ver Canarias"></button>
+      <p class="v-mch__sr" aria-live="polite" data-mch-num></p>
+      <p class="v-mch__err" hidden>No se ha podido cargar el mapa.</p>
+    </div>
+  </div>
+</div>

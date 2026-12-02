@@ -1,0 +1,77 @@
+{{!--
+  Scrolly del reactor: 11 gráficos ai2html (ai2html/fuku-scroll-N.html) fijos en pantalla
+  que se funden entre sí cuando sube la cartela siguiente. Sale como include-scrolly.html.
+  - data-fig en cada disparador = número de gráfico que activa.
+  - La cartela de "Barras de control" se queda fija mientras pasan los gráficos 2, 3, 4 y 5.
+--}}
+<section class="v-scrolly" aria-label="Cómo se produjo el accidente en el reactor de Fukushima">
+  <div class="v-scrolly__stage">
+    <div class="v-scrolly__fig is-active" data-fig="1">{{> ai2html/fuku-scroll-1 }}</div>
+    <div class="v-scrolly__fig" data-fig="2" aria-hidden="true">{{> ai2html/fuku-scroll-2 }}</div>
+    <div class="v-scrolly__fig" data-fig="3" aria-hidden="true">{{> ai2html/fuku-scroll-3 }}</div>
+    <div class="v-scrolly__fig" data-fig="4" aria-hidden="true">{{> ai2html/fuku-scroll-4 }}</div>
+    <div class="v-scrolly__fig" data-fig="5" aria-hidden="true">{{> ai2html/fuku-scroll-5 }}</div>
+    <div class="v-scrolly__fig" data-fig="6" aria-hidden="true">{{> ai2html/fuku-scroll-6 }}</div>
+    <div class="v-scrolly__fig" data-fig="7" aria-hidden="true">{{> ai2html/fuku-scroll-7 }}</div>
+    <div class="v-scrolly__fig" data-fig="8" aria-hidden="true">{{> ai2html/fuku-scroll-8 }}</div>
+    <div class="v-scrolly__fig" data-fig="9" aria-hidden="true">{{> ai2html/fuku-scroll-9 }}</div>
+    <div class="v-scrolly__fig" data-fig="10" aria-hidden="true">{{> ai2html/fuku-scroll-10 }}</div>
+    <div class="v-scrolly__fig" data-fig="11" aria-hidden="true">{{> ai2html/fuku-scroll-11 }}</div>
+  </div>
+
+  <div class="v-scrolly__steps">
+    <div class="v-scrolly__step v-scrolly__step--first">
+      <div class="v-scrolly__card">
+        <p class="v-scrolly__p">El combustible nuclear transfiere su calor directamente al agua del núcleo que hierve y se transforma en vapor a alta presión. Ese vapor acciona las turbinas exteriores para generar electricidad.</p>
+      </div>
+    </div>
+
+    <div class="v-scrolly__step v-scrolly__step--hold">
+      <span class="v-scrolly__mark" data-fig="2" style="--i: 0"></span>
+      <div class="v-scrolly__card">
+        <h3 class="v-scrolly__t">Barras de control</h3>
+        <p class="v-scrolly__p">Suben o bajan para controlar la fisión del combustible (y por lo tanto el calor desprendido) dentro del núcleo del reactor.</p>
+      </div>
+      <span class="v-scrolly__mark" data-fig="3" style="--i: 1"></span>
+      <span class="v-scrolly__mark" data-fig="4" style="--i: 2"></span>
+      <span class="v-scrolly__mark" data-fig="5" style="--i: 3"></span>
+    </div>
+
+    <div class="v-scrolly__step">
+      <div class="v-scrolly__card" data-fig="6">
+        <p class="v-scrolly__p">Tras el tsunami, la pérdida total de energía eléctrica dejó a la central sin capacidad de refrigeración y el agua del reactor se evaporó.</p>
+      </div>
+    </div>
+
+    <div class="v-scrolly__step">
+      <div class="v-scrolly__card" data-fig="7">
+        <h3 class="v-scrolly__t">Hidrógeno</h3>
+        <p class="v-scrolly__p">Con temperaturas altas y vapor de agua el circonio que recubre las barras de combustible reacciona y produce hidrógeno causante de las posteriores explosiones.</p>
+      </div>
+    </div>
+
+    <div class="v-scrolly__step">
+      <div class="v-scrolly__card" data-fig="8">
+        <p class="v-scrolly__p">El calor residual de desintegración continuó elevando la temperatura de forma descontrolada haciendo que las barras de combustible se fundieran (corium).</p>
+      </div>
+    </div>
+
+    <div class="v-scrolly__step">
+      <div class="v-scrolly__card" data-fig="9">
+        <p class="v-scrolly__p">El corium atraviesa el hormigón del reactor. También atraviesa los mecanismos que accionan las barras de control y los escombros líquidos metálicos al fondo del reactor.</p>
+      </div>
+    </div>
+
+    <div class="v-scrolly__step">
+      <div class="v-scrolly__card" data-fig="10">
+        <p class="v-scrolly__p">En el material fundido se crea una costra aunque, debajo de esta, la degradación del hormigón avanza lentamente.</p>
+      </div>
+    </div>
+
+    <div class="v-scrolly__step v-scrolly__step--last">
+      <div class="v-scrolly__card" data-fig="11">
+        <p class="v-scrolly__p">Los objetos que caen rompen la costra. La materia fundida avanza de nuevo y llega a las bocas del sistema de refrigeración externa del reactor.</p>
+      </div>
+    </div>
+  </div>
+</section>

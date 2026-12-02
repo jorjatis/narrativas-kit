@@ -1,0 +1,22 @@
+{{!-- Noticia foto texto (voc26-detail-special-photo-text): cabecera de noticia (v-h--t2, ticker, sección y
+  breadcrumb), foto ancha arriba con el titular centrado debajo (v-a--d-s-2 v-a--p-t) y el cuerpo en la columna
+  central (v-d--s). Mismo esqueleto que una noticia real de abc.es con esta plantilla. --}}
+{{> layout/standard-top }}
+
+<div class="v-w">
+  <main class="v-w-c {{#if hasPaywall}}v-w-c--1{{/if}} v-d-c">
+    <article class="v-c v-d-w">
+      {{> layout/article-header-foto-texto }}
+
+      <div class="v-d v-d--1 v-d--s v-d--abc">
+        {{> layout/article-metadata }}
+
+        {{> content }}
+
+        {{> layout/article-topics-comments }}
+      </div>
+    </article>
+  </main>
+
+  {{> layout/article-bottom }}
+</div>

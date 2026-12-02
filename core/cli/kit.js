@@ -1,17 +1,18 @@
 #!/usr/bin/env node
 /**
  * narrativas-kit — CLI
- *   npm run nuevo   -- "Título" [--fecha AAAA-MM-DD] [--medio abc] [--slug x]
- *   npm run dev     -- [especial] [--medio x] [--port 8080]
- *   npm run build   -- [especial] [--medio x]
+ *   npm run new     -- ["Título"] [--fecha AAAA-MM-DD] [--medio abc] [--plantilla visual|standard|foto-texto|esqueleto] [--slug x]
+ *                      (asistente interactivo; lo que se pase sale como respuesta por defecto)
+ *   npm start       -- [especial] [--medio x] [--plantilla visual|standard|foto-texto|esqueleto] [--port 8080]
+ *   npm run build   -- [especial] [--medio x] [--plantilla visual|standard|foto-texto]
  *   npm run export  -- [especial] [--medio x | --todos]
- *   npm run preview -- [especial] [--medio x]        (build + netlify deploy)
+ *   npm run netlify -- [especial] [--medio x] [--sitio nombre] [--borrador]   (build + netlify deploy a su sitio)
  *   npm run lista | medios | vendors
  */
 const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
-const { RAIZ, ESPECIALES, cargarMedios, listarEspeciales, buscarEspecial, leerEspecial, resolverMedio, rutasFtp } = require('../lib/especial');
+const { RAIZ, ESPECIALES, cargarMedios, listarEspeciales, buscarEspecial, leerEspecial, resolverMedio, rutasFtp, etiquetaMedio, ordenMedio } = require('../lib/especial');
 const { listarVendors, resolverVendors } = require('../lib/vendors');
 
 function args(argv) {
@@ -34,6 +35,45 @@ const slugify = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 
 const hoy = () => new Date().toISOString().slice(0, 10);
 
+/**
+ * Especial con el que trabajar. Si no se indica y estamos en una terminal, se elige de una lista
+ * (más nuevo primero) y, si el especial tiene varios medios y no se pasó --medio, también el medio.
+ */
+async function elegirEspecial({ pos, op }, { preguntarMedio = true } = {}) {
+  const P = require('../lib/preguntas');
+  const todos = listarEspeciales({ conDatos: true });
+  const interactivo = !pos[0] && todos.length > 1 && process.stdin.isTTY && process.stdout.isTTY;
+  try {
+    let dir;
+    if (interactivo) {
+      // Solo se leen los especial.json para pintar la lista; se compila únicamente el elegido
+      const opciones = todos.map(({ nombre, datos }) => ({
+        value: path.join(ESPECIALES, nombre),
+        label: `${nombre.slice(0, 10)}  ${datos.titulo || datos.slug || nombre.slice(11)}`,
+        pista: `${(datos.medios && datos.medios.length ? datos.medios : [datos.medio || 'abc']).join(', ')} · ${datos.plantilla || 'visual'}`,
+      }));
+      dir = await P.elegir({ mensaje: 'Especial:', opciones, defecto: opciones[0].value });
+    } else {
+      dir = buscarEspecial(pos[0]);
+    }
+
+    const especial = leerEspecial(dir);
+    if (preguntarMedio && !op.medio && especial.listaMedios.length > 1 && process.stdin.isTTY && process.stdout.isTTY) {
+      op.medio = await P.elegir({
+        mensaje: 'Medio:',
+        opciones: especial.listaMedios.map((id) => ({ value: id, label: especial.medios[id].nombre, pista: id })),
+        defecto: especial.datos.medio || especial.listaMedios[0],
+      });
+    }
+    return dir;
+  } catch (e) {
+    if (e.cancelado) { console.log('\nCancelado.'); process.exit(0); }
+    throw e;
+  } finally {
+    P.cerrar();
+  }
+}
+
 function medioDe(especial, op) {
   return op.medio || especial.datos.medio || especial.listaMedios[0];
 }
@@ -51,16 +91,17 @@ function correrWebpack(config) {
   });
 }
 
-// ---------------------------------------------------------------- nuevo
-function nuevo({ pos, op }) {
-  const titulo = pos.join(' ').trim();
-  if (!titulo) throw new Error('Uso: npm run nuevo -- "Título del especial" [--fecha AAAA-MM-DD] [--medio abc]');
-  const fecha = op.fecha || hoy();
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) throw new Error('--fecha debe ser AAAA-MM-DD');
-  const slug = op.slug || slugify(titulo);
+// ---------------------------------------------------------------- new (crear especial)
+const PLANTILLAS = ['visual', 'standard', 'foto-texto', 'esqueleto'];
+
+function validarFecha(f) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(f) && !Number.isNaN(Date.parse(f)) ? null : 'La fecha debe ser AAAA-MM-DD';
+}
+
+function crearEspecial({ titulo, fecha, slug, medio, plantilla }) {
   const medios = cargarMedios();
-  const medio = op.medio || 'abc';
   if (!medios[medio]) throw new Error(`Medio "${medio}" no existe (hay: ${Object.keys(medios).join(', ')})`);
+  if (!PLANTILLAS.includes(plantilla)) throw new Error(`Plantilla "${plantilla}" no existe (hay: ${PLANTILLAS.join(', ')})`);
 
   const destino = path.join(ESPECIALES, `${fecha}-${slug}`);
   if (fs.existsSync(destino)) throw new Error(`Ya existe ${path.relative(RAIZ, destino)}`);
@@ -68,28 +109,109 @@ function nuevo({ pos, op }) {
 
   const fichero = path.join(destino, 'especial.json');
   const datos = JSON.parse(fs.readFileSync(fichero, 'utf8'));
-  Object.assign(datos, { titulo, slug, fecha, creado: new Date().toISOString(), medio, medios: [medio] });
+  Object.assign(datos, { titulo, slug, fecha, creado: new Date().toISOString(), medio, plantilla, medios: [medio] });
   datos.ftp = { ...(datos.ftp || {}), carpeta: slug };
   datos.metadata.infoContainer.title = titulo;
+  // En la estándar la imagen va en la cabecera normal de la noticia: no se usa la del pre-article-header
+  datos.metadata.img = { ...(datos.metadata.img || {}), exists: true, preArticleHeader: plantilla !== 'standard' };
   fs.writeFileSync(fichero, `${JSON.stringify(datos, null, 2)}\n`);
 
   const r = rutasFtp(leerEspecial(destino), resolverMedio(medios, medio));
   console.log(`\n✔ Creado especiales/${path.basename(destino)}`);
+  console.log(`  Medio: ${medios[medio].nombre}  ·  plantilla: ${plantilla}`);
   console.log(`  FTP: ${r.virtual}/`);
-  console.log(`\n  npm run dev -- ${slug}\n`);
+  console.log(`\n  npm start -- ${slug}\n`);
+}
+
+// ---------------------------------------------------------------- new (asistente)
+async function asistente({ pos, op }) {
+  const P = require('../lib/preguntas');
+  const medios = cargarMedios();
+  const opcionesMedio = Object.entries(medios)
+    .sort(([, a], [, b]) => ordenMedio(a) - ordenMedio(b))
+    .map(([id, v]) => ({ value: id, label: etiquetaMedio(v), pista: v.grupo === 'ppll' ? `${v.nombre} · ${id}` : id }));
+
+  console.log(`\n${P.c.negrita('Nuevo especial de Narrativas')} ${P.c.gris('(Ctrl+C para salir)')}\n`);
+  try {
+    const titulo = await P.texto({ mensaje: 'Título del especial:', defecto: pos.join(' ').trim(), validar: (t) => (t ? null : 'El título es obligatorio') });
+    const fecha = await P.texto({ mensaje: 'Fecha de publicación:', defecto: op.fecha || hoy(), validar: validarFecha });
+    const slug = slugify(await P.texto({
+      mensaje: 'Slug (carpeta y FTP):',
+      defecto: op.slug || slugify(titulo),
+      validar: (s) => {
+        const limpio = slugify(s);
+        if (!limpio) return 'El slug no puede estar vacío';
+        return fs.existsSync(path.join(ESPECIALES, `${fecha}-${limpio}`)) ? `Ya existe especiales/${fecha}-${limpio}` : null;
+      },
+    }));
+    const medio = await P.elegir({ mensaje: 'Medio:', opciones: opcionesMedio, defecto: op.medio || 'abc' });
+    const plantilla = await P.elegir({
+      mensaje: 'Plantilla:',
+      opciones: [
+        { value: 'visual', label: 'Visual', pista: 'artículo a ancho completo' },
+        { value: 'standard', label: 'Estándar', pista: 'noticia estándar, contenido en la columna izquierda' },
+        { value: 'foto-texto', label: 'Foto texto', pista: 'foto a ancho de columna y titular centrado debajo' },
+        { value: 'esqueleto', label: 'Solo esqueleto', pista: 'solo cabecera (t3 reducida) y footer' },
+      ],
+      defecto: op.plantilla || 'visual',
+    });
+
+    console.log(`\n  ${P.c.gris('Carpeta:')}   especiales/${fecha}-${slug}`);
+    console.log(`  ${P.c.gris('Medio:')}     ${etiquetaMedio(medios[medio])} (${medios[medio].nombre})`);
+    console.log(`  ${P.c.gris('Plantilla:')} ${plantilla}\n`);
+    if (!(await P.confirmar({ mensaje: '¿Crear el especial?', defecto: true }))) {
+      console.log('Cancelado, no se ha creado nada.');
+      return;
+    }
+    crearEspecial({ titulo, fecha, slug, medio, plantilla });
+  } catch (e) {
+    if (e.cancelado) { console.log('\nCancelado, no se ha creado nada.'); return; }
+    throw e;
+  } finally {
+    P.cerrar();
+  }
 }
 
 // ---------------------------------------------------------------- dev
 async function dev({ pos, op }) {
-  const dir = buscarEspecial(pos[0]);
+  const dir = await elegirEspecial({ pos, op });
   const especial = leerEspecial(dir);
   const medioId = medioDe(especial, op);
-  const { crearConfig } = require('../webpack/config');
+  const { crearConfig, aplicarEstado } = require('../webpack/config');
   const Webpack = require('webpack');
   const Servidor = require('webpack-dev-server');
-  const config = crearConfig({ dir, medioId, modo: 'dev', salida: path.join(dir, 'dist') });
+  // Estado mutable de la vista: lo cambia la pestaña de abajo a la izquierda de la página (POST /__kit/vista)
+  const estado = { medioId, plantilla: op.plantilla };
+  const config = crearConfig({ dir, medioId, modo: 'dev', salida: path.join(dir, 'dist'), estado });
   const port = Number(op.port || op.puerto || 8080);
   const servidor = new Servidor({
+    setupMiddlewares: (middlewares, devServer) => {
+      middlewares.unshift({
+        name: 'kit-vista',
+        path: '/__kit/vista',
+        middleware: (req, res) => {
+          const responder = (codigo, datos) => {
+            res.statusCode = codigo;
+            res.setHeader('Content-Type', 'application/json; charset=utf-8');
+            res.end(JSON.stringify(datos));
+          };
+          if (req.method !== 'POST') return responder(405, { error: 'Usa POST' });
+          const q = new URL(req.url, 'http://localhost').searchParams;
+          try {
+            aplicarEstado(dir, estado, {
+              medioId: q.has('medio') ? q.get('medio') : undefined,
+              plantilla: q.has('plantilla') ? q.get('plantilla') : undefined,
+            });
+          } catch (e) {
+            return responder(400, { error: e.message });
+          }
+          console.log(`  ↻ Vista: medio ${estado.medioId} · plantilla ${estado.plantilla || leerEspecial(dir).datos.plantilla || 'visual'}`);
+          // Responde cuando termina la recompilación: así la recarga ya ve el medio / la plantilla nuevos
+          devServer.invalidate(() => responder(200, estado));
+        },
+      });
+      return middlewares;
+    },
     port,
     host: 'localhost',
     open: op['no-open'] ? false : true,
@@ -101,27 +223,27 @@ async function dev({ pos, op }) {
     client: { overlay: { errors: true, warnings: false, runtimeErrors: false }, logging: 'warn' },
   }, Webpack(config));
   await servidor.start();
-  console.log(`\n▶ ${especial.nombreCarpeta}  ·  medio: ${medioId}`);
+  console.log(`\n▶ ${especial.nombreCarpeta}  ·  medio: ${medioId}  ·  plantilla: ${op.plantilla || especial.datos.plantilla || 'visual'}`);
   console.log(`  http://localhost:${port}/            página completa`);
-  console.log(`  http://localhost:${port}/sandbox.html  solo los includes`);
-  console.log(`  Otro medio: npm run dev -- ${especial.datos.slug} --medio ${Object.keys(especial.medios).find((m) => m !== medioId)}\n`);
+  console.log(`  http://localhost:${port}/includes-page.html  solo los includes`);
+  console.log('  Medio y plantilla: pestaña abajo a la izquierda de la página\n');
 }
 
 // ---------------------------------------------------------------- build
 async function build({ pos, op }) {
-  const dir = buscarEspecial(pos[0]);
+  const dir = await elegirEspecial({ pos, op });
   const especial = leerEspecial(dir);
   const medioId = medioDe(especial, op);
   const { crearConfig } = require('../webpack/config');
   const salida = path.join(dir, 'dist');
-  await correrWebpack(crearConfig({ dir, medioId, modo: 'build', salida }));
+  await correrWebpack(crearConfig({ dir, medioId, modo: 'build', salida, plantilla: op.plantilla }));
   console.log(`✔ Build (${medioId}) en ${path.relative(RAIZ, salida)}`);
-  return { dir, salida };
+  return { dir, salida, medioId };
 }
 
 // ---------------------------------------------------------------- export
 async function exportar({ pos, op }) {
-  const dir = buscarEspecial(pos[0]);
+  const dir = await elegirEspecial({ pos, op }, { preguntarMedio: false });
   const especial = leerEspecial(dir);
   const lista = op.todos ? especial.listaMedios : [op.medio || medioDe(especial, op)];
   const varios = especial.listaMedios.length > 1;
@@ -191,11 +313,70 @@ async function exportar({ pos, op }) {
   }
 }
 
-// ---------------------------------------------------------------- preview
-async function preview(a) {
-  const { dir, salida } = await build(a);
-  // netlify-cli no se instala con el kit (pesa mucho): se usa con npx
-  const r = spawnSync('npx', ['--yes', 'netlify-cli', 'deploy', '--prod', `--dir=${salida}`], { cwd: dir, stdio: 'inherit', shell: process.platform === 'win32' });
+// ---------------------------------------------------------------- netlify
+// Cada especial (y cada medio) se sube a SU sitio de Netlify, guardado en especial.json → netlify.<medio>.
+// Siempre se pasa --site: así no depende de `netlify link` ni de la carpeta .netlify/ (que, al estar
+// en la raíz del repo, sería la misma para todos los especiales).
+// netlify-cli no se instala con el kit (pesa mucho): se usa con npx.
+function netlifyCli(argv, cwd) {
+  return spawnSync('npx', ['--yes', 'netlify-cli', ...argv], { cwd, stdio: 'inherit', shell: process.platform === 'win32' });
+}
+
+async function sitioNetlify(especial, medioId, op) {
+  const guardado = (especial.datos.netlify || {})[medioId];
+  if (op.sitio && op.sitio !== true) return { sitio: op.sitio, guardar: !guardado };
+  if (guardado) return { sitio: guardado, guardar: false };
+
+  if (!(process.stdin.isTTY && process.stdout.isTTY)) {
+    throw new Error(`El especial no tiene sitio de Netlify para "${medioId}". Pásalo con --sitio <nombre> o añádelo en especial.json → "netlify": { "${medioId}": "<nombre>" }`);
+  }
+  const P = require('../lib/preguntas');
+  try {
+    const sufijo = especial.listaMedios.length > 1 ? `-${medioId}` : '';
+    console.log(`\n${P.c.negrita('Este especial aún no tiene sitio de Netlify')} ${P.c.gris(`(medio ${medioId})`)}`);
+    const modo = await P.elegir({
+      mensaje: '¿Qué sitio uso?',
+      opciones: [
+        { value: 'crear', label: 'Crear uno nuevo', pista: 'netlify sites:create' },
+        { value: 'existente', label: 'Uno que ya existe', pista: 'nombre o ID del sitio' },
+      ],
+      defecto: 'crear',
+    });
+    const sitio = await P.texto({
+      mensaje: modo === 'crear' ? 'Nombre del sitio nuevo (será <nombre>.netlify.app):' : 'Nombre o ID del sitio:',
+      defecto: `narrativas-${especial.datos.slug || especial.nombreCarpeta}${sufijo}`,
+      validar: (s) => (/^[a-z0-9][a-z0-9-]*$/i.test(s.trim()) ? null : 'Solo letras, números y guiones'),
+    });
+    P.cerrar();
+    if (modo === 'crear') {
+      const r = netlifyCli(['sites:create', '--name', sitio.trim()], especial.dir || RAIZ);
+      if (r.status) throw new Error('No se pudo crear el sitio en Netlify');
+    }
+    return { sitio: sitio.trim(), guardar: true };
+  } catch (e) {
+    if (e.cancelado) { console.log('\nCancelado.'); process.exit(0); }
+    throw e;
+  } finally {
+    P.cerrar();
+  }
+}
+
+async function netlify(a) {
+  const { dir, salida, medioId } = await build(a);
+  const especial = leerEspecial(dir);
+  const { sitio, guardar } = await sitioNetlify({ ...especial, dir }, medioId, a.op);
+
+  if (guardar) {
+    const fichero = path.join(dir, 'especial.json');
+    const datos = JSON.parse(fs.readFileSync(fichero, 'utf8'));
+    datos.netlify = { ...(datos.netlify || {}), [medioId]: sitio };
+    fs.writeFileSync(fichero, `${JSON.stringify(datos, null, 2)}\n`);
+    console.log(`  Guardado en especial.json → netlify.${medioId}: "${sitio}"`);
+  }
+
+  const borrador = Boolean(a.op.borrador);
+  console.log(`\n▲ Netlify: ${especial.nombreCarpeta} · ${medioId} → ${sitio}${borrador ? ' (borrador)' : ''}\n`);
+  const r = netlifyCli(['deploy', `--dir=${salida}`, `--site=${sitio}`, '--no-build', ...(borrador ? [] : ['--prod'])], dir);
   process.exitCode = r.status || 0;
 }
 
@@ -222,7 +403,7 @@ function vendors() {
   }
 }
 
-const COMANDOS = { nuevo, dev, build, export: exportar, preview, lista, medios, vendors };
+const COMANDOS = { new: asistente, dev, build, export: exportar, netlify, lista, medios, vendors };
 
 (async () => {
   const [cmd, ...resto] = process.argv.slice(2);

@@ -6,8 +6,8 @@ Framework común de los especiales de Narrativas: Handlebars + SCSS + JS en mód
 
 ```bash
 npm install                                   # una vez
-npm run nuevo -- "Las mil vidas de la Cibeles" --fecha 2026-07-25
-npm run dev -- cibeles                        # http://localhost:8080 (+ /sandbox.html)
+npm run new                                   # asistente: título, fecha, medio, plantilla…
+npm start -- cibeles                          # http://localhost:8080 (+ /includes-page.html)
 npm run export -- cibeles                     # → especiales/…/export/abc/  → al FTP
 ```
 
@@ -17,28 +17,30 @@ npm run export -- cibeles                     # → especiales/…/export/abc/  
 
 | Comando | Qué hace |
 |---|---|
-| `npm run nuevo -- "Título" [--fecha AAAA-MM-DD] [--medio abc] [--slug x]` | Crea `especiales/AAAA-MM-DD-slug/` desde `_plantilla/` |
-| `npm run dev -- <especial> [--medio correo] [--port 8081] [--no-open]` | Servidor local con live reload. `index.html` = página completa con cabecera/pie del medio; `sandbox.html` = solo los includes |
-| `npm run build -- <especial> [--medio x]` | `dist/` minificado (para preview) |
-| `npm run preview -- <especial>` | build + `netlify deploy --prod` (usa `npx netlify-cli`) |
+| `npm run new [-- "Título" --medio x --plantilla x]` | Crea `especiales/AAAA-MM-DD-slug/` desde `_plantilla/` con un asistente interactivo (lo que pases sale como respuesta por defecto): pregunta título, fecha, slug, medio (ABC por defecto, PPLL azul o rojo) y plantilla (visual por defecto, estándar, foto texto o solo esqueleto) |
+| `npm start -- [especial] [--medio correo] [--plantilla standard] [--port 8081] [--no-open]` | Servidor local con live reload. `index.html` = página completa con cabecera/pie del medio; `includes-page.html` = solo los includes. Abajo a la izquierda hay una pestaña (solo en local) para cambiar el medio (ABC / PPLL rojo / PPLL azul) y la plantilla (visual / estándar / foto texto / solo esqueleto) sin reiniciar |
+| `npm run build -- <especial> [--medio x]` | `dist/` minificado (para netlify) |
+| `npm run netlify -- <especial> [--medio x] [--sitio nombre] [--borrador]` | build + deploy a **su** sitio de Netlify (`especial.json → netlify.<medio>`). La primera vez pregunta si crear un sitio o usar uno existente y lo guarda. `--borrador` sube un deploy de prueba sin tocar producción. Usa `npx netlify-cli` |
 | `npm run export -- <especial> [--medio x \| --todos]` | Genera `export/<medio>/` para el FTP |
-| `npm run lista` / `medios` / `vendors` | Especiales, medios y librerías disponibles |
+| `npm run lista` / `medios` / `vendors` | Especiales (de más nuevo a más antiguo), medios y librerías disponibles |
 
-Puedes tener varios `dev` a la vez (uno por medio) con `--port`.
+Si a `start`, `build`, `export` o `netlify` no les pasas el especial, te dejan elegirlo de una lista (↑↓ y Enter), ordenada de más nuevo a más antiguo. Si el especial tiene varios medios y no pasas `--medio`, también preguntan el medio (salvo `export`). Cada comando trabaja **solo con el especial elegido**: la lista solo lee los `especial.json`, así que tener cientos de especiales no lo hace más lento.
+
+Puedes tener varios `npm start` a la vez (uno por medio) con `--port`.
 
 ## Estructura
 
 ```
 medios.js               ÍNDICE DE MEDIOS (fuente única de css, colores, logos, FTP…)
 core/                   framework (no se copia: lo comparten todos los especiales)
-  views/layouts/        page.hbs (index.html) y sandbox.hbs
+  views/layouts/        page.hbs (index.html) e includes-page.hbs (includes-page.html)
   views/partials/       base/ (head, header, footer, foot…), kraken-components/, layout/
   views/helpers/        helpers de Handlebars (ifCond, math, inc, default…)
   styles/               _variables (Kraken + medio), _kit, _actions, kraken-components/
   js/                   ready.js (onReady), medio.js (MEDIO, asset()), helpers/
   vendors/              gsap, ScrollTrigger, SplitText, d3, three, lottie, html2canvas…
   cli/ lib/ webpack/    la maquinaria
-_plantilla/             lo que copia `npm run nuevo`
+_plantilla/             lo que copia `npm run new`
 especiales/AAAA-MM-DD-slug/
   especial.json         título, fecha, medio(s), vendors, ftp, metadata
   content.hbs           cuerpo del artículo en local (texto + includes)
@@ -58,11 +60,12 @@ especiales/AAAA-MM-DD-slug/
   "slug": "las-mil-vidas-de-la-cibeles",
   "fecha": "2026-07-25",
   "medio": "abc",                       // medio por defecto en dev/export
+  "plantilla": "visual",                // "visual" (por defecto), "standard", "foto-texto" o "esqueleto": página local donde se ven los includes
   "medios": ["abc", "correo"],          // export --todos genera uno por medio
   "vendors": ["gsap", "ScrollTrigger"], // de core/vendors, en orden de carga
   "includePrefijo": "include-",         // "inc-" si lo prefieres
   "ftp": { "carpeta": "lasmilvidasdelacibeles" },
-  "creado": "2026-07-20T10:15:00.000Z",   // lo pone `npm run nuevo`: fecha de la firma (v-ath__p--3)
+  "creado": "2026-07-20T10:15:00.000Z",   // lo pone `npm run new`: fecha de la firma (v-ath__p--3)
   "firma": {
     "autores": "<a href=\"…\">Nombre</a> y Narrativas ABC",  // v-ath__p--1 (admite HTML)
     "lugar": "Madrid"                                          // v-ath__p--2 (vacío = no sale)
@@ -73,6 +76,9 @@ especiales/AAAA-MM-DD-slug/
 
 - `ftp.carpeta`: nombre de la carpeta en el FTP (por defecto el slug). Ruta final: `{cdn}{rutaFtp}/AAAA/MM/DD/{carpeta}/`. Con varios medios se añade `/{medio}`.
 - `ftp.url` o `ftp.urls.{medio}` sobrescriben la URL entera si hace falta.
+- `netlify.{medio}`: nombre (o ID) del sitio de Netlify al que sube `npm run netlify` ese medio, p. ej. `"netlify": { "abc": "narrativas-fukushima" }`. Lo rellena el propio `netlify` la primera vez. Cada especial va a su sitio: no se usa `netlify link` ni la carpeta `.netlify/`.
+
+Para Netlify basta con hacer login una vez en el equipo: `npx netlify-cli login`.
 
 ## Medios
 
@@ -83,6 +89,10 @@ Todo lo que cambia entre medios está en `medios.js` y llega a las tres capas:
 - **JS**: `import { MEDIO } from '@core/js/medio'` → `MEDIO.id`, `MEDIO.grupo`, `MEDIO.tema`, `MEDIO.colores`.
 
 Cambiar de medio = `--medio x` (o `"medio"` en especial.json). Añadir un medio = copiar una entrada de `medios.js`. Los valores `TODO` hacen que el export avise.
+
+## Plantilla: noticia visual o estándar
+
+La página local (`index.html`) imita la noticia donde irán los includes. Por defecto es la **visual** (`voc26-detail-special-visual`, artículo a ancho completo). Con `"plantilla": "standard"` en especial.json (o `--plantilla standard` en dev/build) se usa la **noticia estándar** (`medios.js → cssStandard`): el contenido va en la columna izquierda y la derecha queda vacía. Es solo un esqueleto (sin publicidad ni módulos externos) y no cambia nada del export. Con `"plantilla": "foto-texto"` se usa la **foto texto** (`medios.js → cssFotoTexto`, `voc26-detail-special-photo-text`): cabecera de noticia, foto ancha arriba con el titular centrado debajo y el cuerpo en la columna central; con `metadata.img.exists: false` solo salen los titulares. Con `"plantilla": "esqueleto"` la página solo lleva la cabecera t3 de la visual en su estado reducido (`is-fixed`) y el footer, con el contenido del especial entre medias.
 
 ## Export para el FTP
 

@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://static1.vocstatic.com">
   <link rel="preconnect" href="https://s1.abcstatics.com">
 
-  {{!-- NOTE: Estilos de la plantilla visual --}}
-  <link rel="stylesheet" href="{{medio.css}}">
+  {{!-- NOTE: Estilos de la plantilla del medio: visual (por defecto), estándar ("standard") o foto texto ("foto-texto") --}}
+  <link rel="stylesheet" href="{{#if esStandard}}{{medio.cssStandard}}{{else if esFotoTexto}}{{medio.cssFotoTexto}}{{else}}{{medio.css}}{{/if}}">
   {{!-- Estilos del especial (los genera el kit) --}}
   <link rel="stylesheet" href="{{kit.css}}">
 

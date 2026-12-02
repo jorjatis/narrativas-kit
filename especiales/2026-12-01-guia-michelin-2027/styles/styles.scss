@@ -1,0 +1,8 @@
+// Variables del kit y del medio ($color-medio, $grupo, fuentes, breakpoints…)
+@use 'kit';
+
+// Vendors
+@use 'vendors/maplibre';
+
+// Componentes propios
+@use 'components/mapa';

@@ -10,6 +10,13 @@ Guía para agentes que trabajen en este repo. Ver README.md para el uso.
 - El JS se escribe en módulos ES; `js/main.js` arranca con `onReady(initAll)` de `@core/js/ready`. Las librerías de `core/vendors` son globales (`gsap`, `ScrollTrigger`, `d3`, `lottie`…) y se declaran en `especial.json → vendors`.
 - SCSS: cada parcial empieza con `@use 'variables' as *;`. `styles.scss` del especial empieza con `@use 'kit';`.
 
+## Sistema de diseño: Kraken (obligatorio)
+
+- Todo lo que se cree (marcado, estilos, componentes, interacción) sigue el sistema de diseño **Kraken** de Vocento: https://pre-tpl.vocento.com/kraken/
+- Antes de crear un componente, busca su equivalente en Kraken y reutiliza su marcado y clases (imagen, galería, juxtapose, scroll story, ficha, cifra, botón, titular `t0-max`…`t9`, cintillo `v-cnt`, iconos del sprite…). Solo se crea algo propio si Kraken no lo tiene, y entonces imitando su nomenclatura y estética.
+- Catálogo resumido, esqueleto de la noticia y nomenclatura: skill `.claude/skills/kraken/SKILL.md` (léela antes de maquetar).
+- Comprueba el resultado en las variantes de medio que apliquen (ABC, Medios rojos, Medios azules, Six, Mujerhoy).
+
 ## Convenciones de marcado (web de Vocento / Kraken)
 
 - Clases cortas con prefijo `v-` y BEM (`v-scrolly__step`, `is-active`). Las clases de la plantilla del medio (`v-c-cmp`, `v-d-p`, `v-a-fig`, `v-fc`…) vienen del CSS del medio (voc26) y no se redefinen.
@@ -18,5 +25,5 @@ Guía para agentes que trabajen en este repo. Ver README.md para el uso.
 
 ## Verificar
 
-- `npm run dev -- <especial> --medio <id>` para cada medio del especial.
+- `npm start -- <especial> --medio <id>` para cada medio del especial.
 - `npm run export -- <especial> --todos` debe terminar sin `✖`.

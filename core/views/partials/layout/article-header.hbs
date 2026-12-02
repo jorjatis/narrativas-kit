@@ -1,10 +1,11 @@
 <div class="v-a v-a--d v-a--d-s-1">
   {{#if metadata.img.exists}}
-  <div class="v-a-img-c">
-    {{#if metadata.img.preArticleHeader}}
+  {{#if metadata.img.preArticleHeader}}
+    <div class="v-a-img-c">
       {{> ../includes/pre-article-header }}
-    {{else}}
-      <figure class="v-a-fig">
+    </div>
+  {{else}}
+      <figure class="v-a-img-c">
         <div class="v-a-lnk">
           <img class="v-a-img" loading="lazy" src="{{#if metadata.img.src}}{{metadata.img.src}}{{else}}https://picsum.photos/748/523{{/if}}" alt="{{#if metadata.infoContainer.title}}{{metadata.infoContainer.title}}{{else}}[ALTERNATIVE TEXT]{{/if}}">
         </div>
@@ -14,8 +15,7 @@
           </figcaption>
         {{/if}}
       </figure>
-    {{/if}}
-  </div>
+  {{/if}}
   {{/if}}
   {{#if metadata.infoContainer.exists}}
   <div class="v-a-inf-c">
@@ -29,6 +29,6 @@
         </svg>
       </span>
     {{/if}}
-  {{/if}}
   </div>
+  {{/if}}
 </div>

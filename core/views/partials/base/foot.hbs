@@ -1,5 +1,5 @@
   <script type="vocento/script" src="//static1.vocstatic.com/kraken/latest/kraken.js"></script>
-  <script src="https://static.vocstatic.com/voonto2/latest/voonto.js" data-experiment="vocento/script"  data-evolok="true" data-evolok-terms="{{medio.avisoLegal}}" data-cmp="true" data-components="data-voc-component"></script>
+  <script src="https://static.vocstatic.com/voonto2/latest/voonto.js" data-experiment="vocento/script"  data-evolok="false" data-cmp="false" data-components="data-voc-component"></script>
   <script src="//static.vocstatic.com/portalsjs/2.6.0/portals.js"></script>
 
   {{> base/icons-svg-symbols}}
@@ -9,5 +9,8 @@
   <script src="{{this}}"></script>
   {{/each}}
   <script src="{{kit.js}}"></script>
+
+  {{!-- Solo en `npm start` (localhost): pestaña para cambiar medio y plantilla. No va ni al build ni al export. --}}
+  {{#if kit.dev}}{{> dev/selector-vista }}{{/if}}
 </body>
 </html>

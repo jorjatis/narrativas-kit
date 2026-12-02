@@ -4,3 +4,7 @@ especiales/*/export/
 especiales/*/.kit/
 .netlify/
 *.log
+.claude/
+AGENTS.md
+# Scrapers de especiales
+especiales/*/scripts/.cache/

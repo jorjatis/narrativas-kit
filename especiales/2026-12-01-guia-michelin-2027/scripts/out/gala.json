@@ -1,0 +1,2510 @@
+{
+  "url": "https://guide.michelin.com/es/es/articulo/michelin-guide-ceremony/restaurantes-estrella-michelin-espana-andorra-2027",
+  "fecha": "2026-12-01T20:39:52.370Z",
+  "items": [
+    {
+      "seccion": "Tres Estrellas MICHELIN",
+      "nombre": "Casa Marcial",
+      "url": "https://guide.michelin.com/es/es/principado-de-asturias/arriondas/restaurante/casa-marcial",
+      "municipio": "Arriondas",
+      "novedad": false,
+      "distincion": "3"
+    },
+    {
+      "seccion": "Tres Estrellas MICHELIN",
+      "nombre": "ABaC",
+      "url": "https://guide.michelin.com/es/es/catalunya/barcelona/restaurante/abac",
+      "municipio": "Barcelona",
+      "novedad": false,
+      "distincion": "3"
+    },
+    {
+      "seccion": "Tres Estrellas MICHELIN",
+      "nombre": "Cocina Hermanos Torres",
+      "url": "https://guide.michelin.com/es/es/catalunya/barcelona/restaurante/cocina-hermanos-torres",
+      "municipio": "Barcelona",
+      "novedad": false,
+      "distincion": "3"
+    },
+    {
+      "seccion": "Tres Estrellas MICHELIN",
+      "nombre": "Disfrutar",
+      "url": "https://guide.michelin.com/es/es/catalunya/barcelona/restaurante/disfrutar",
+      "municipio": "Barcelona",
+      "novedad": false,
+      "distincion": "3"
+    },
+    {
+      "seccion": "Tres Estrellas MICHELIN",
+      "nombre": "Lasarte",
+      "url": "https://guide.michelin.com/es/es/catalunya/barcelona/restaurante/lasarte",
+      "municipio": "Barcelona",
+      "novedad": false,
+      "distincion": "3"
+    },
+    {
+      "seccion": "Tres Estrellas MICHELIN",
+      "nombre": "Atrio",
+      "url": "https://guide.michelin.com/es/es/extremadura/cceres/restaurante/atrio",
+      "municipio": "Cáceres",
+      "novedad": false,
+      "distincion": "3"
+    },
+    {
+      "seccion": "Tres Estrellas MICHELIN",
+      "nombre": "Voro",
+      "url": "https://guide.michelin.com/es/es/islas-baleares/canyamel/restaurante/voro",
+      "municipio": "Canyamel",
+      "novedad": true,
+      "distincion": "3"
+    },
+    {
+      "seccion": "Tres Estrellas MICHELIN",
+      "nombre": "Noor",
+      "url": "https://guide.michelin.com/es/es/andalucia/cordoba/restaurante/noor",
+      "municipio": "Córdoba",
+      "novedad": false,
+      "distincion": "3"
+    },
+    {
+      "seccion": "Tres Estrellas MICHELIN",
+      "nombre": "Quique Dacosta",
+      "url": "https://guide.michelin.com/es/es/comunidad-valenciana/dnia/restaurante/quique-dacosta",
+      "municipio": "Dénia",
+      "novedad": false,
+      "distincion": "3"
+    },
+    {
+      "seccion": "Tres Estrellas MICHELIN",
+      "nombre": "Akelaŕe",
+      "url": "https://guide.michelin.com/es/es/pais-vasco/es-donostia-san-sebastian/restaurante/akelare",
+      "municipio": "Donostia/San Sebastián",
+      "novedad": false,
+      "distincion": "3"
+    },
+    {
+      "seccion": "Tres Estrellas MICHELIN",
+      "nombre": "Arzak",
+      "url": "https://guide.michelin.com/es/es/pais-vasco/es-donostia-san-sebastian/restaurante/arzak",
+      "municipio": "Donostia/San Sebastián",
+      "novedad": false,
+      "distincion": "3"
+    },
+    {
+      "seccion": "Tres Estrellas MICHELIN",
+      "nombre": "Aponiente",
+      "url": "https://guide.michelin.com/es/es/andalucia/el-puerto-de-santa-maria/restaurante/aponiente",
+      "municipio": "El Puerto de Santa María",
+      "novedad": false,
+      "distincion": "3"
+    },
+    {
+      "seccion": "Tres Estrellas MICHELIN",
+      "nombre": "El Celler de Can Roca",
+      "url": "https://guide.michelin.com/es/es/catalunya/girona/restaurante/el-celler-de-can-roca",
+      "municipio": "Girona",
+      "novedad": false,
+      "distincion": "3"
+    },
+    {
+      "seccion": "Tres Estrellas MICHELIN",
+      "nombre": "Azurmendi",
+      "url": "https://guide.michelin.com/es/es/pais-vasco/larrabetzu/restaurante/azurmendi",
+      "municipio": "Larrabetzu",
+      "novedad": false,
+      "distincion": "3"
+    },
+    {
+      "seccion": "Tres Estrellas MICHELIN",
+      "nombre": "Martín Berasategui",
+      "url": "https://guide.michelin.com/es/es/pais-vasco/lasarte-oria/restaurante/martin-berasategui",
+      "municipio": "Lasarte",
+      "novedad": false,
+      "distincion": "3"
+    },
+    {
+      "seccion": "Tres Estrellas MICHELIN",
+      "nombre": "DiverXO",
+      "url": "https://guide.michelin.com/es/es/comunidad-de-madrid/madrid/restaurante/diverxo",
+      "municipio": "Madrid",
+      "novedad": false,
+      "distincion": "3"
+    },
+    {
+      "seccion": "Tres Estrellas MICHELIN",
+      "nombre": "Cenador de Amós",
+      "url": "https://guide.michelin.com/es/es/cantabria/villaverde-de-pontones/restaurante/cenador-de-amos",
+      "municipio": "Villaverde de Pontones",
+      "novedad": false,
+      "distincion": "3"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "El Rincón de Juan Carlos",
+      "url": "https://guide.michelin.com/es/es/canarias/adeje/restaurante/el-rincon-de-juan-carlos-1194880",
+      "municipio": "Adeje",
+      "novedad": false,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "Maralba",
+      "url": "https://guide.michelin.com/es/es/castilla-la-mancha/almansa/restaurante/maralba",
+      "municipio": "Almansa",
+      "novedad": false,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "Vandelvira",
+      "url": "https://guide.michelin.com/es/es/andalucia/baeza/restaurante/vandelvira",
+      "municipio": "Baeza",
+      "novedad": true,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "Aleia",
+      "url": "https://guide.michelin.com/es/es/catalunya/barcelona/restaurante/aleia",
+      "municipio": "Barcelona",
+      "novedad": false,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "Enigma",
+      "url": "https://guide.michelin.com/es/es/catalunya/barcelona/restaurante/enigma",
+      "municipio": "Barcelona",
+      "novedad": false,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "Cinc Sentits",
+      "url": "https://guide.michelin.com/es/es/catalunya/barcelona/restaurante/cinc-sentits",
+      "municipio": "Barcelona",
+      "novedad": false,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "Enoteca Paco Pérez",
+      "url": "https://guide.michelin.com/es/es/catalunya/barcelona/restaurante/enoteca204150",
+      "municipio": "Barcelona",
+      "novedad": false,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "Mont Bar",
+      "url": "https://guide.michelin.com/es/es/catalunya/barcelona/restaurante/mont-bar",
+      "municipio": "Barcelona",
+      "novedad": false,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "La Boscana",
+      "url": "https://guide.michelin.com/es/es/catalunya/bellvis/restaurante/la-boscana",
+      "municipio": "Bellvís",
+      "novedad": false,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "Alevante",
+      "url": "https://guide.michelin.com/es/es/andalucia/chiclana-de-la-frontera_1446717/restaurante/alevante",
+      "municipio": "Chiclana de la Frontera",
+      "novedad": false,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "L’Escaleta",
+      "url": "https://guide.michelin.com/es/es/comunidad-valenciana/cocentaina/restaurante/l-escaleta",
+      "municipio": "Cocentaina",
+      "novedad": false,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "Bo.TiC",
+      "url": "https://guide.michelin.com/es/es/catalunya/corca/restaurante/bo-tic",
+      "municipio": "Corçà",
+      "novedad": false,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "Venta Moncalvillo",
+      "url": "https://guide.michelin.com/es/es/la-rioja/daroca-de-rioja/restaurante/venta-moncalvillo",
+      "municipio": "Daroca de Rioja",
+      "novedad": false,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "Amelia by Paulo Airaudo",
+      "url": "https://guide.michelin.com/es/es/pais-vasco/es-donostia-san-sebastian/restaurante/amelia-1191398",
+      "municipio": "Donostia / San Sebastián",
+      "novedad": false,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "Cabaña Buenavista",
+      "url": "https://guide.michelin.com/es/es/region-de-murcia/region-de-murcia-el-palmar/restaurante/cabana-buenavista",
+      "municipio": "El Palmar",
+      "novedad": false,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "Mugaritz",
+      "url": "https://guide.michelin.com/es/es/pais-vasco/errenteria/restaurante/mugaritz",
+      "municipio": "Errenteria",
+      "novedad": false,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "El Portal de Echaurren",
+      "url": "https://guide.michelin.com/es/es/la-rioja/ezcaray/restaurante/el-portal",
+      "municipio": "Ezcaray",
+      "novedad": false,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "M.B",
+      "url": "https://guide.michelin.com/es/es/canarias/gua-de-isora/restaurante/m-b",
+      "municipio": "Guía de Isora",
+      "novedad": false,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "LÚ Cocina y Alma",
+      "url": "https://guide.michelin.com/es/es/andalucia/jerez-de-la-frontera/restaurante/lu-cocina-y-alma",
+      "municipio": "Jerez de la Frontera",
+      "novedad": false,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "Miramar",
+      "url": "https://guide.michelin.com/es/es/catalunya/llan/restaurante/miramar",
+      "municipio": "Llançà",
+      "novedad": false,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "Coque",
+      "url": "https://guide.michelin.com/es/es/comunidad-de-madrid/madrid/restaurante/coque",
+      "municipio": "Madrid",
+      "novedad": false,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "Deessa",
+      "url": "https://guide.michelin.com/es/es/comunidad-de-madrid/madrid/restaurante/deessa",
+      "municipio": "Madrid",
+      "novedad": false,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "DSTAgE",
+      "url": "https://guide.michelin.com/es/es/comunidad-de-madrid/madrid/restaurante/dstage",
+      "municipio": "Madrid",
+      "novedad": false,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "EMi",
+      "url": "https://guide.michelin.com/es/es/comunidad-de-madrid/madrid/restaurante/emi",
+      "municipio": "Madrid",
+      "novedad": true,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "Paco Roncero",
+      "url": "https://guide.michelin.com/es/es/comunidad-de-madrid/madrid/restaurante/la-terraza-del-casino",
+      "municipio": "Madrid",
+      "novedad": false,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "Ramón Freixa Atelier",
+      "url": "https://guide.michelin.com/es/es/comunidad-de-madrid/madrid/restaurante/ramon-freixa-atelier",
+      "municipio": "Madrid",
+      "novedad": false,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "Smoked Room",
+      "url": "https://guide.michelin.com/es/es/comunidad-de-madrid/madrid/restaurante/smoked-room",
+      "municipio": "Madrid",
+      "novedad": false,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "Skina",
+      "url": "https://guide.michelin.com/es/es/andalucia/marbella/restaurante/skina",
+      "municipio": "Marbella",
+      "novedad": false,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "Culler de Pau",
+      "url": "https://guide.michelin.com/es/es/galicia/o-grove/restaurante/culler-de-pau",
+      "municipio": "O Grove",
+      "novedad": false,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "Les Cols",
+      "url": "https://guide.michelin.com/es/es/catalunya/olot/restaurante/les-cols",
+      "municipio": "Olot",
+      "novedad": false,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "Pepe Vieira",
+      "url": "https://guide.michelin.com/es/es/galicia/raxo-(san-gregorio)_1412090/restaurante/pepe-vieira",
+      "municipio": "Raxó",
+      "novedad": false,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "Bardal",
+      "url": "https://guide.michelin.com/es/es/andalucia/ronda/restaurante/bardal",
+      "municipio": "Ronda",
+      "novedad": false,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "Retiro da Costiña",
+      "url": "https://guide.michelin.com/es/es/galicia/santa-comba/restaurante/retiro-da-costina",
+      "municipio": "Santa Comba",
+      "novedad": false,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "Iván Cerdeño",
+      "url": "https://guide.michelin.com/es/es/castilla-la-mancha/es-toledo/restaurante/ivan-cerdeno",
+      "municipio": "Toledo",
+      "novedad": false,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "El Molino de Urdániz",
+      "url": "https://guide.michelin.com/es/es/comunidad-foral-de-navarra/urdaitz/restaurante/el-molino-de-urdaniz",
+      "municipio": "Urdaitz",
+      "novedad": false,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "El Poblet",
+      "url": "https://guide.michelin.com/es/es/comunidad-valenciana/valencia/restaurante/el-poblet",
+      "municipio": "València",
+      "novedad": false,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "Ricard Camarena",
+      "url": "https://guide.michelin.com/es/es/comunidad-valenciana/valencia/restaurante/ricard-camarena",
+      "municipio": "València",
+      "novedad": false,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "BonAmb",
+      "url": "https://guide.michelin.com/es/es/comunidad-valenciana/xbia/restaurante/bonamb",
+      "municipio": "Xàbia",
+      "novedad": false,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Dos Estrellas MICHELIN",
+      "nombre": "Villa Retiro",
+      "url": "https://guide.michelin.com/es/es/catalunya/xerta/restaurante/villa-retiro",
+      "municipio": "Xerta",
+      "novedad": true,
+      "distincion": "2"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Árbore da Veira",
+      "url": "https://guide.michelin.com/es/es/galicia/a-corua/restaurante/arbore-da-veira",
+      "municipio": "A Coruña",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Eclectic",
+      "url": "https://guide.michelin.com/es/es/galicia/a-corua/restaurante/eclectic",
+      "municipio": "A Coruña",
+      "novedad": true,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Cráter - Identidad Canaria",
+      "url": "https://guide.michelin.com/es/es/canarias/adeje/restaurante/crater-identidad-canaria",
+      "municipio": "Adeje",
+      "novedad": true,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Donaire",
+      "url": "https://guide.michelin.com/es/es/canarias/adeje/restaurante/donaire",
+      "municipio": "Adeje",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Haydée by Víctor Suárez",
+      "url": "https://guide.michelin.com/es/es/canarias/adeje/restaurante/haydee-by-victor-suarez",
+      "municipio": "Adeje",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Il Bocconcino by Royal Hideaway",
+      "url": "https://guide.michelin.com/es/es/canarias/adeje/restaurante/il-bocconcino-by-royal-hideaway",
+      "municipio": "Adeje",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Nub",
+      "url": "https://guide.michelin.com/es/es/canarias/adeje/restaurante/nub-1194862",
+      "municipio": "Adeje",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "San-Hô",
+      "url": "https://guide.michelin.com/es/es/canarias/adeje/restaurante/san-ho",
+      "municipio": "Adeje",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Callizo",
+      "url": "https://guide.michelin.com/es/es/aragon/ainsa/restaurante/callizo",
+      "municipio": "Aínsa",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Espacio Montoro",
+      "url": "https://guide.michelin.com/es/es/comunidad-valenciana/alacant/restaurante/espacio-montoro",
+      "municipio": "Alacant",
+      "novedad": true,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Ababol",
+      "url": "https://guide.michelin.com/es/es/castilla-la-mancha/albacete/restaurante/ababol",
+      "municipio": "Albacete",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Mesón Sabor Andaluz",
+      "url": "https://guide.michelin.com/es/es/andalucia/alcal-del-valle/restaurante/meson-sabor-andaluz",
+      "municipio": "Alcalá del Valle",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Citrus del Tancat",
+      "url": "https://guide.michelin.com/es/es/catalunya/alcanar/restaurante/citrus-del-tancat",
+      "municipio": "Alcanar",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Atalaya",
+      "url": "https://guide.michelin.com/es/es/comunidad-valenciana/alcossebre/restaurante/atalaya",
+      "municipio": "Alcoseebre",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Marmurio do Río",
+      "url": "https://guide.michelin.com/es/es/galicia/allariz/restaurante/marmurio-do-rio",
+      "municipio": "Allariz",
+      "novedad": true,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Jauregibarria",
+      "url": "https://guide.michelin.com/es/es/pais-vasco/amorebieta-etxano/restaurante/jauregibarria-jatetxea",
+      "municipio": "Amorebieta-Etxano",
+      "novedad": true,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "La Revelía",
+      "url": "https://guide.michelin.com/es/es/pais-vasco/amorebieta-etxano/restaurante/la-revelia",
+      "municipio": "Amorebieta-Etxano",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Solana",
+      "url": "https://guide.michelin.com/es/es/cantabria/ampuero/restaurante/solana",
+      "municipio": "Ampuero",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Ansils",
+      "url": "https://guide.michelin.com/es/es/aragon/anciles_7770296/restaurante/ansils",
+      "municipio": "Anciles",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "L’Aliança d’Anglès",
+      "url": "https://guide.michelin.com/es/es/catalunya/angles/restaurante/l-alianca-1919-d-angles",
+      "municipio": "Anglès",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Les Magnòlies",
+      "url": "https://guide.michelin.com/es/es/catalunya/arbcies/restaurante/les-magnolies",
+      "municipio": "Arbúcies",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "El Corral del Indianu",
+      "url": "https://guide.michelin.com/es/es/principado-de-asturias/arriondas/restaurante/el-corral-del-indianu",
+      "municipio": "Arriondas",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Barro",
+      "url": "https://guide.michelin.com/es/es/castilla-y-leon/avila/restaurante/barro",
+      "municipio": "Ávila",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Caleña",
+      "url": "https://guide.michelin.com/es/es/castilla-y-leon/avila/restaurante/calena",
+      "municipio": "Ávila",
+      "novedad": true,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Yume",
+      "url": "https://guide.michelin.com/es/es/principado-de-asturias/aviles/restaurante/yume",
+      "municipio": "Avilés",
+      "novedad": true,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Etxebarri",
+      "url": "https://guide.michelin.com/es/es/pais-vasco/axpe/restaurante/etxebarri",
+      "municipio": "Axpe",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Txispa",
+      "url": "https://guide.michelin.com/es/es/pais-vasco/axpe/restaurante/txispa",
+      "municipio": "Axpe",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Alkimia",
+      "url": "https://guide.michelin.com/es/es/catalunya/barcelona/restaurante/alkimia",
+      "municipio": "Barcelona",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Angle",
+      "url": "https://guide.michelin.com/es/es/catalunya/barcelona/restaurante/angle",
+      "municipio": "Barcelona",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Atempo",
+      "url": "https://guide.michelin.com/es/es/catalunya/barcelona/restaurante/atempo-1196425",
+      "municipio": "Barcelona",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Caelis",
+      "url": "https://guide.michelin.com/es/es/catalunya/barcelona/restaurante/caelis",
+      "municipio": "Barcelona",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "COME by Paco Méndez",
+      "url": "https://guide.michelin.com/es/es/catalunya/barcelona/restaurante/come-by-paco-mendez",
+      "municipio": "Barcelona",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "DIREKTE",
+      "url": "https://guide.michelin.com/es/es/catalunya/barcelona/restaurante/direkte-boqueria",
+      "municipio": "Barcelona",
+      "novedad": true,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Dos Palillos",
+      "url": "https://guide.michelin.com/es/es/catalunya/barcelona/restaurante/dos-palillos",
+      "municipio": "Barcelona",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Fishølogy",
+      "url": "https://guide.michelin.com/es/es/catalunya/barcelona/restaurante/fishology",
+      "municipio": "Barcelona",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Hisop",
+      "url": "https://guide.michelin.com/es/es/catalunya/barcelona/restaurante/hisop",
+      "municipio": "Barcelona",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Hofmann",
+      "url": "https://guide.michelin.com/es/es/catalunya/barcelona/restaurante/hofmann",
+      "municipio": "Barcelona",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Kamikaze",
+      "url": "https://guide.michelin.com/es/es/catalunya/barcelona/restaurante/taberna-kamikaze",
+      "municipio": "Barcelona",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Koy Shunka",
+      "url": "https://guide.michelin.com/es/es/catalunya/barcelona/restaurante/koy-shunka",
+      "municipio": "Barcelona",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "MAE Barcelona",
+      "url": "https://guide.michelin.com/es/es/catalunya/barcelona/restaurante/mae-barcelona",
+      "municipio": "Barcelona",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Melós",
+      "url": "https://guide.michelin.com/es/es/catalunya/barcelona/restaurante/melos",
+      "municipio": "Barcelona",
+      "novedad": true,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Moments",
+      "url": "https://guide.michelin.com/es/es/catalunya/barcelona/restaurante/moments",
+      "municipio": "Barcelona",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Prodigi",
+      "url": "https://guide.michelin.com/es/es/catalunya/barcelona/restaurante/prodigi",
+      "municipio": "Barcelona",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Quirat",
+      "url": "https://guide.michelin.com/es/es/catalunya/barcelona/restaurante/quirat",
+      "municipio": "Barcelona",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Suto",
+      "url": "https://guide.michelin.com/es/es/catalunya/barcelona/restaurante/suto",
+      "municipio": "Barcelona",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Via Veneto",
+      "url": "https://guide.michelin.com/es/es/catalunya/barcelona/restaurante/via-veneto",
+      "municipio": "Barcelona",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "As Garzas",
+      "url": "https://guide.michelin.com/es/es/galicia/barizo/restaurante/as-garzas",
+      "municipio": "Barizo",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "El Ermitaño",
+      "url": "https://guide.michelin.com/es/es/castilla-y-leon/benavente/restaurante/el-ermitano",
+      "municipio": "Benavente",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Raúl Resino",
+      "url": "https://guide.michelin.com/es/es/comunidad-valenciana/benicarlo/restaurante/raul-resino",
+      "municipio": "Benicarló",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Casa Bernardi",
+      "url": "https://guide.michelin.com/es/es/comunidad-valenciana/benissa/restaurante/casa-bernardi",
+      "municipio": "Benissa",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Islares",
+      "url": "https://guide.michelin.com/es/es/pais-vasco/bilbao/restaurante/islares",
+      "municipio": "Bilbao",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Mina",
+      "url": "https://guide.michelin.com/es/es/pais-vasco/bilbao/restaurante/mina",
+      "municipio": "Bilbao",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Nerua Guggenheim Bilbao",
+      "url": "https://guide.michelin.com/es/es/pais-vasco/bilbao/restaurante/nerua-guggenheim-bilbao",
+      "municipio": "Bilbao",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Ola Martín Berasategui",
+      "url": "https://guide.michelin.com/es/es/pais-vasco/bilbao/restaurante/ola-martin-berasategui",
+      "municipio": "Bilbao",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Zarate",
+      "url": "https://guide.michelin.com/es/es/pais-vasco/bilbao/restaurante/zarate",
+      "municipio": "Bilbao",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Cobo Evolución",
+      "url": "https://guide.michelin.com/es/es/castilla-y-leon/burgos/restaurante/cobo-evolucion",
+      "municipio": "Burgos",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Ricardo Temiño",
+      "url": "https://guide.michelin.com/es/es/castilla-y-leon/burgos/restaurante/ricardo-temino",
+      "municipio": "Burgos",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Código de Barra",
+      "url": "https://guide.michelin.com/es/es/andalucia/cadiz/restaurante/codigo-de-barra",
+      "municipio": "Cádiz",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Mare",
+      "url": "https://guide.michelin.com/es/es/andalucia/cadiz/restaurante/mare-1213853",
+      "municipio": "Cádiz",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Can Jubany",
+      "url": "https://guide.michelin.com/es/es/catalunya/calldetenes/restaurante/can-jubany",
+      "municipio": "Calldetenes",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Audrey’s",
+      "url": "https://guide.michelin.com/es/es/comunidad-valenciana/calp/restaurante/audrey-s-by-rafa-soler",
+      "municipio": "Calp",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Beat",
+      "url": "https://guide.michelin.com/es/es/comunidad-valenciana/calp/restaurante/beat",
+      "municipio": "Calp",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Yayo Daporta",
+      "url": "https://guide.michelin.com/es/es/galicia/cambados/restaurante/yayo-daporta",
+      "municipio": "Cambados",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Can Bosch",
+      "url": "https://guide.michelin.com/es/es/catalunya/cambrils/restaurante/can-bosch",
+      "municipio": "Cambrils",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Rincón de Diego",
+      "url": "https://guide.michelin.com/es/es/catalunya/cambrils/restaurante/rincon-de-diego",
+      "municipio": "Cambrils",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Canfranc Express",
+      "url": "https://guide.michelin.com/es/es/aragon/canfranc-estacion_1384216/restaurante/canfranc-express",
+      "municipio": "Canfranc-Estación",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Can Simoneta Gastronòmic",
+      "url": "https://guide.michelin.com/es/es/islas-baleares/canyamel/restaurante/can-simoneta",
+      "municipio": "Canyamel",
+      "novedad": true,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Pico Velasco",
+      "url": "https://guide.michelin.com/es/es/cantabria/carasa_7770389/restaurante/pico-velasco",
+      "municipio": "Carasa",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Origen",
+      "url": "https://guide.michelin.com/es/es/comunidad-valenciana/carcaixent_1386765/restaurante/origen-1214557",
+      "municipio": "Carcaixent",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Magoga",
+      "url": "https://guide.michelin.com/es/es/region-de-murcia/cartagena/restaurante/magoga",
+      "municipio": "Cartagena",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Oba-",
+      "url": "https://guide.michelin.com/es/es/castilla-la-mancha/casas-ibanez/restaurante/oba",
+      "municipio": "Casas-Ibáñez",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Emporium",
+      "url": "https://guide.michelin.com/es/es/catalunya/castello-d-empuries/restaurante/emporium",
+      "municipio": "Castelló d’Empúries",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Anhelo",
+      "url": "https://guide.michelin.com/es/es/comunidad-valenciana/castell-de-la-plana/restaurante/anhelo",
+      "municipio": "Castelló de la Plana: Anhelo",
+      "novedad": true,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Lera",
+      "url": "https://guide.michelin.com/es/es/castilla-y-leon/castroverde-de-campos/restaurante/lera",
+      "municipio": "Castroverde de Campos",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Aquiara",
+      "url": "https://guide.michelin.com/es/es/islas-baleares/ciutadella-de-menorca/restaurante/aquiara",
+      "municipio": "Ciutadella de Menorca",
+      "novedad": true,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Choco",
+      "url": "https://guide.michelin.com/es/es/andalucia/cordoba/restaurante/choco",
+      "municipio": "Córdoba",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "ReComiendo",
+      "url": "https://guide.michelin.com/es/es/andalucia/cordoba/restaurante/recomiendo",
+      "municipio": "Córdoba",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Quatre Molins",
+      "url": "https://guide.michelin.com/es/es/catalunya/cornudella-de-montsant/restaurante/quatre-molins",
+      "municipio": "Cornudella de Montsant",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "El Pellizco by Rigoberto Almeida",
+      "url": "https://guide.michelin.com/es/es/canarias/costa-calma_7770467/restaurante/el-pellizco-by-rigoberto-almeida",
+      "municipio": "Costa Calma",
+      "novedad": true,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Casas Colgadas Restaurante",
+      "url": "https://guide.michelin.com/es/es/castilla-la-mancha/es-cuenca/restaurante/casas-colgadas",
+      "municipio": "Cuenca",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Toy",
+      "url": "https://guide.michelin.com/es/es/comunidad-valenciana/dnia/restaurante/toy",
+      "municipio": "Dénia",
+      "novedad": true,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Garena",
+      "url": "https://guide.michelin.com/es/es/pais-vasco/dima/restaurante/garena",
+      "municipio": "Dima",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Bruno Oteiza",
+      "url": "https://guide.michelin.com/es/es/pais-vasco/es-donostia-san-sebastian/restaurante/bruno-oteiza",
+      "municipio": "Donostia/San Sebastián",
+      "novedad": true,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "iBAi by Paulo Airaudo",
+      "url": "https://guide.michelin.com/es/es/pais-vasco/es-donostia-san-sebastian/restaurante/ibai-by-paulo-airaudo",
+      "municipio": "Donostia/San Sebastián",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Itzuli",
+      "url": "https://guide.michelin.com/es/es/pais-vasco/es-donostia-san-sebastian/restaurante/itzuli",
+      "municipio": "Donostia/San Sebastián",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Kokotxa",
+      "url": "https://guide.michelin.com/es/es/pais-vasco/es-donostia-san-sebastian/restaurante/kokotxa",
+      "municipio": "Donostia/San Sebastián",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "brula",
+      "url": "https://guide.michelin.com/es/es/islas-baleares/eivissa/restaurante/la-gaia",
+      "municipio": "Eivissa",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Omakase by Walt",
+      "url": "https://guide.michelin.com/es/es/islas-baleares/eivissa/restaurante/omakase-by-walt",
+      "municipio": "Eivissa",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "La Costa",
+      "url": "https://guide.michelin.com/es/es/andalucia/el-ejido/restaurante/la-costa",
+      "municipio": "El Ejido",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "La Finca",
+      "url": "https://guide.michelin.com/es/es/comunidad-valenciana/elche/restaurante/la-finca",
+      "municipio": "Elche",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Sa Clastra",
+      "url": "https://guide.michelin.com/es/es/islas-baleares/es-capdella/restaurante/sa-clastra",
+      "municipio": "Es Capdellà",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Sollo",
+      "url": "https://guide.michelin.com/es/es/andalucia/fuengirola/restaurante/sollo",
+      "municipio": "Fuengirola",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Andra Mari",
+      "url": "https://guide.michelin.com/es/es/pais-vasco/galdakao/restaurante/andra-mari220169",
+      "municipio": "Galdakao",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Elkano",
+      "url": "https://guide.michelin.com/es/es/pais-vasco/getaria/restaurante/elkano",
+      "municipio": "Getaria",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Auga",
+      "url": "https://guide.michelin.com/es/es/principado-de-asturias/gijon/restaurante/auga",
+      "municipio": "Gijón",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Marcos",
+      "url": "https://guide.michelin.com/es/es/principado-de-asturias/gijon/restaurante/marcos",
+      "municipio": "Gijón",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Malena",
+      "url": "https://guide.michelin.com/es/es/catalunya/gimenells/restaurante/malena",
+      "municipio": "Gimenells",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Divinum",
+      "url": "https://guide.michelin.com/es/es/catalunya/girona/restaurante/divinum",
+      "municipio": "Girona",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Massana",
+      "url": "https://guide.michelin.com/es/es/catalunya/girona/restaurante/massana",
+      "municipio": "Girona",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Faralá",
+      "url": "https://guide.michelin.com/es/es/andalucia/granada/restaurante/farala",
+      "municipio": "Granada",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "La Fonda Xesc",
+      "url": "https://guide.michelin.com/es/es/catalunya/gombren/restaurante/la-fonda-xesc",
+      "municipio": "Gombrèn",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Nublo",
+      "url": "https://guide.michelin.com/es/es/la-rioja/haro/restaurante/nublo",
+      "municipio": "Haro",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Alameda",
+      "url": "https://guide.michelin.com/es/es/pais-vasco/hondarribia/restaurante/alameda220551",
+      "municipio": "Hondarribia",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "La Bicicleta",
+      "url": "https://guide.michelin.com/es/es/cantabria/hoznayo/restaurante/la-bicicleta",
+      "municipio": "Hoznayo",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Lillas Pastia",
+      "url": "https://guide.michelin.com/es/es/aragon/huesca/restaurante/lillas-pastia",
+      "municipio": "Huesca",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Tatau",
+      "url": "https://guide.michelin.com/es/es/aragon/huesca/restaurante/tatau",
+      "municipio": "Huesca",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "El Bohío",
+      "url": "https://guide.michelin.com/es/es/castilla-la-mancha/illescas/restaurante/el-bohio",
+      "municipio": "Illescas",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Bagá",
+      "url": "https://guide.michelin.com/es/es/andalucia/jaen/restaurante/baga",
+      "municipio": "Jaén",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Dama Juana",
+      "url": "https://guide.michelin.com/es/es/andalucia/jaen/restaurante/dama-juana",
+      "municipio": "Jaén",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Malak",
+      "url": "https://guide.michelin.com/es/es/andalucia/jaen/restaurante/malak",
+      "municipio": "Jaén",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Radis",
+      "url": "https://guide.michelin.com/es/es/andalucia/jaen/restaurante/radis",
+      "municipio": "Jaén",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Mantúa",
+      "url": "https://guide.michelin.com/es/es/andalucia/jerez-de-la-frontera/restaurante/mantua",
+      "municipio": "Jerez de la Frontera",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "El Xato",
+      "url": "https://guide.michelin.com/es/es/comunidad-valenciana/la-nucia/restaurante/el-xato",
+      "municipio": "La Nucia",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Ca l’Enric",
+      "url": "https://guide.michelin.com/es/es/catalunya/la-vall-de-bianya/restaurante/ca-l-enric",
+      "municipio": "La Vall de Bianya",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Eneko",
+      "url": "https://guide.michelin.com/es/es/pais-vasco/larrabetzu/restaurante/eneko",
+      "municipio": "Larrabetzu",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Muxgo",
+      "url": "https://guide.michelin.com/es/es/canarias/las-palmas-de-gran-canaria/restaurante/muxgo",
+      "municipio": "Las Palmas de Gran Canaria",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Poemas by Hermanos Padrón",
+      "url": "https://guide.michelin.com/es/es/canarias/las-palmas-de-gran-canaria/restaurante/poemas-by-hermanos-padron",
+      "municipio": "Las Palmas de Gran Canaria",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Tabaiba",
+      "url": "https://guide.michelin.com/es/es/canarias/las-palmas-de-gran-canaria/restaurante/tabaiba",
+      "municipio": "Las Palmas de Gran Canaria",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Cocinandos",
+      "url": "https://guide.michelin.com/es/es/castilla-y-leon/leon/restaurante/cocinandos",
+      "municipio": "León",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Kamín",
+      "url": "https://guide.michelin.com/es/es/castilla-y-leon/leon/restaurante/kamin",
+      "municipio": "León",
+      "novedad": true,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Pablo",
+      "url": "https://guide.michelin.com/es/es/castilla-y-leon/leon/restaurante/pablo",
+      "municipio": "León",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Els Tinars",
+      "url": "https://guide.michelin.com/es/es/catalunya/llagostera/restaurante/els-tinars",
+      "municipio": "Llagostera",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "El Retiro",
+      "url": "https://guide.michelin.com/es/es/principado-de-asturias/llanes/restaurante/el-retiro",
+      "municipio": "Llanes",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Andreu Genestra",
+      "url": "https://guide.michelin.com/es/es/islas-baleares/llucmajor/restaurante/andreu-genestra-1208507",
+      "municipio": "Llucmajor",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Ajonegro",
+      "url": "https://guide.michelin.com/es/es/la-rioja/logrono/restaurante/ajonegro",
+      "municipio": "Logroño",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Ikaro",
+      "url": "https://guide.michelin.com/es/es/la-rioja/logrono/restaurante/ikaro",
+      "municipio": "Logroño",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Kiro Sushi",
+      "url": "https://guide.michelin.com/es/es/la-rioja/logrono/restaurante/kiro-sushi",
+      "municipio": "Logroño",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Ochando",
+      "url": "https://guide.michelin.com/es/es/andalucia/los-rosales_3888074/restaurante/ochando",
+      "municipio": "Los Rosales",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "A’Barra",
+      "url": "https://guide.michelin.com/es/es/comunidad-de-madrid/madrid/restaurante/a-barra",
+      "municipio": "Madrid",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "CEBO",
+      "url": "https://guide.michelin.com/es/es/comunidad-de-madrid/madrid/restaurante/cebo-1203091",
+      "municipio": "Madrid",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Chispa Bistró",
+      "url": "https://guide.michelin.com/es/es/comunidad-de-madrid/madrid/restaurante/chispa-bistro",
+      "municipio": "Madrid",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Clos Madrid",
+      "url": "https://guide.michelin.com/es/es/comunidad-de-madrid/madrid/restaurante/clos-madrid",
+      "municipio": "Madrid",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Corral de la Morería Gastronómico",
+      "url": "https://guide.michelin.com/es/es/comunidad-de-madrid/madrid/restaurante/corral-de-la-moreria-gastronomico",
+      "municipio": "Madrid",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Desde 1911",
+      "url": "https://guide.michelin.com/es/es/comunidad-de-madrid/madrid/restaurante/desde-1911",
+      "municipio": "Madrid",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "El Invernadero",
+      "url": "https://guide.michelin.com/es/es/comunidad-de-madrid/madrid/restaurante/el-invernadero",
+      "municipio": "Madrid",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Èter",
+      "url": "https://guide.michelin.com/es/es/comunidad-de-madrid/madrid/restaurante/eter",
+      "municipio": "Madrid",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Gaytán",
+      "url": "https://guide.michelin.com/es/es/comunidad-de-madrid/madrid/restaurante/gaytan",
+      "municipio": "Madrid",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Gofio",
+      "url": "https://guide.michelin.com/es/es/comunidad-de-madrid/madrid/restaurante/gofio-by-cicero-canary",
+      "municipio": "Madrid",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "La Tasquería",
+      "url": "https://guide.michelin.com/es/es/comunidad-de-madrid/madrid/restaurante/la-tasqueria",
+      "municipio": "Madrid",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "La Sociedad Gastronomika",
+      "url": "https://guide.michelin.com/es/es/comunidad-de-madrid/madrid/restaurante/la-sociedad-gastronomika",
+      "municipio": "Madrid",
+      "novedad": true,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "OSA",
+      "url": "https://guide.michelin.com/es/es/comunidad-de-madrid/madrid/restaurante/osa",
+      "municipio": "Madrid",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Pabú",
+      "url": "https://guide.michelin.com/es/es/comunidad-de-madrid/madrid/restaurante/pabu",
+      "municipio": "Madrid",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Quimbaya",
+      "url": "https://guide.michelin.com/es/es/comunidad-de-madrid/madrid/restaurante/quimbaya",
+      "municipio": "Madrid",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "RavioXO",
+      "url": "https://guide.michelin.com/es/es/comunidad-de-madrid/madrid/restaurante/ravioxo",
+      "municipio": "Madrid",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Saddle",
+      "url": "https://guide.michelin.com/es/es/comunidad-de-madrid/madrid/restaurante/saddle",
+      "municipio": "Madrid",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Sen Omakase",
+      "url": "https://guide.michelin.com/es/es/comunidad-de-madrid/madrid/restaurante/sen-omakase",
+      "municipio": "Madrid",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Toki",
+      "url": "https://guide.michelin.com/es/es/comunidad-de-madrid/madrid/restaurante/toki-1205025",
+      "municipio": "Madrid",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Ugo Chan",
+      "url": "https://guide.michelin.com/es/es/comunidad-de-madrid/madrid/restaurante/ugo-chan",
+      "municipio": "Madrid",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "VelascoAbellà",
+      "url": "https://guide.michelin.com/es/es/comunidad-de-madrid/madrid/restaurante/velascoabella",
+      "municipio": "Madrid",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Yugo The Bunker",
+      "url": "https://guide.michelin.com/es/es/comunidad-de-madrid/madrid/restaurante/yugo",
+      "municipio": "Madrid",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Blossom",
+      "url": "https://guide.michelin.com/es/es/andalucia/malaga/restaurante/blossom-1202609",
+      "municipio": "Málaga",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "José Carlos García",
+      "url": "https://guide.michelin.com/es/es/andalucia/malaga/restaurante/jose-carlos-garcia",
+      "municipio": "Málaga",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Kaleja",
+      "url": "https://guide.michelin.com/es/es/andalucia/malaga/restaurante/kaleja",
+      "municipio": "Málaga",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Palodú",
+      "url": "https://guide.michelin.com/es/es/andalucia/malaga/restaurante/palodu",
+      "municipio": "Málaga",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "René",
+      "url": "https://guide.michelin.com/es/es/andalucia/malaga/restaurante/rene-1248026",
+      "municipio": "Málaga",
+      "novedad": true,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "BACK",
+      "url": "https://guide.michelin.com/es/es/andalucia/marbella/restaurante/back",
+      "municipio": "Marbella",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Messina",
+      "url": "https://guide.michelin.com/es/es/andalucia/marbella/restaurante/messina",
+      "municipio": "Marbella",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Nintai",
+      "url": "https://guide.michelin.com/es/es/andalucia/marbella/restaurante/nintai",
+      "municipio": "Marbella",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "La Botica de Matapozuelos",
+      "url": "https://guide.michelin.com/es/es/castilla-y-leon/matapozuelos/restaurante/la-botica",
+      "municipio": "Matapozuelos",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Bevir by Lopesan",
+      "url": "https://guide.michelin.com/es/es/islas-canarias/costa-meloneras_1443409/restaurante/bevir-by-lopesan",
+      "municipio": "Meloneras",
+      "novedad": true,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Alejandro Serrano",
+      "url": "https://guide.michelin.com/es/es/castilla-y-leon/miranda-de-ebro/restaurante/alejandro-serrano",
+      "municipio": "Miranda de Ebro",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Nazario Cano",
+      "url": "https://guide.michelin.com/es/es/comunidad-valenciana/moraira/restaurante/nazario-cano",
+      "municipio": "Moraira",
+      "novedad": true,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Bakea",
+      "url": "https://guide.michelin.com/es/es/pais-vasco/mungia_1403141/restaurante/bakea",
+      "municipio": "Mungia",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Almo de Juan Guillamón",
+      "url": "https://guide.michelin.com/es/es/region-de-murcia/murcia/restaurante/almo",
+      "municipio": "Murcia",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Frases",
+      "url": "https://guide.michelin.com/es/es/region-de-murcia/murcia/restaurante/frases",
+      "municipio": "Murcia",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Fusion19",
+      "url": "https://guide.michelin.com/es/es/islas-baleares/muro/restaurante/fusion19",
+      "municipio": "Muro",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "La Lobita",
+      "url": "https://guide.michelin.com/es/es/castilla-y-leon/navaleno/restaurante/la-lobita",
+      "municipio": "Navaleno",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Casa Pepa",
+      "url": "https://guide.michelin.com/es/es/comunidad-valenciana/ondara/restaurante/casa-pepa",
+      "municipio": "Ondara",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Llavor",
+      "url": "https://guide.michelin.com/es/es/comunidad-valenciana/oropesa-del-mar/restaurante/llavor",
+      "municipio": "Oropesa del Mar",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Ferpel Gastronómico",
+      "url": "https://guide.michelin.com/es/es/principado-de-asturias/ortiguera/restaurante/ferpel",
+      "municipio": "Ortiguera",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Ceibe",
+      "url": "https://guide.michelin.com/es/es/galicia/ourense/restaurante/ceibe",
+      "municipio": "Ourense",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Miguel González",
+      "url": "https://guide.michelin.com/es/es/galicia/ourense/restaurante/miguel-gonzalez",
+      "municipio": "Ourense",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Asador O’Pazo",
+      "url": "https://guide.michelin.com/es/es/galicia/padron/restaurante/o-pazo",
+      "municipio": "Padrón",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "DINS Santi Taura",
+      "url": "https://guide.michelin.com/es/es/islas-baleares/palma/restaurante/dins-santi-taura",
+      "municipio": "Palma",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Marc Fosh",
+      "url": "https://guide.michelin.com/es/es/islas-baleares/palma/restaurante/marc-fosh",
+      "municipio": "Palma",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Zaranda",
+      "url": "https://guide.michelin.com/es/es/islas-baleares/palma/restaurante/zaranda-1191909",
+      "municipio": "Palma",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Es Fum",
+      "url": "https://guide.michelin.com/es/es/islas-baleares/palmanova/restaurante/es-fum",
+      "municipio": "Palmanova",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Kabo",
+      "url": "https://guide.michelin.com/es/es/comunidad-foral-de-navarra/pamplona/restaurante/kabo",
+      "municipio": "Pamplona",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Rodero",
+      "url": "https://guide.michelin.com/es/es/comunidad-foral-de-navarra/pamplona/restaurante/rodero",
+      "municipio": "Pamplona",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "La Aquarela",
+      "url": "https://guide.michelin.com/es/es/canarias/patalavaca/restaurante/la-aquarela",
+      "municipio": "Patalavaca",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Ausiàs",
+      "url": "https://guide.michelin.com/es/es/comunidad-valenciana/pedreguer_1388320/restaurante/ausias",
+      "municipio": "Pedreguer",
+      "novedad": true,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Ambivium",
+      "url": "https://guide.michelin.com/es/es/castilla-y-leon/penafiel/restaurante/ambivium",
+      "municipio": "Peñafiel",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Castell Perelada",
+      "url": "https://guide.michelin.com/es/es/catalunya/peralada/restaurante/castell-peralada",
+      "municipio": "Peralada",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Taste 1973",
+      "url": "https://guide.michelin.com/es/es/canarias/playa-de-las-americas/restaurante/taste-1973",
+      "municipio": "Playa de las Américas",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Kamezí",
+      "url": "https://guide.michelin.com/es/es/canarias/playa-blanca/restaurante/kamezi",
+      "municipio": "Playa Blanca",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Mu•na",
+      "url": "https://guide.michelin.com/es/es/castilla-y-leon/ponferrada/restaurante/mu%E2%80%A2na",
+      "municipio": "Ponferrada",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "O Eirado",
+      "url": "https://guide.michelin.com/es/es/galicia/pontevedra/restaurante/eirado-da-lena",
+      "municipio": "Pontevedra",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Voramar",
+      "url": "https://guide.michelin.com/es/es/catalunya/portbou/restaurante/voramar",
+      "municipio": "Portbou",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Maca de Castro",
+      "url": "https://guide.michelin.com/es/es/islas-baleares/port-d-alcdia/restaurante/maca-de-castro",
+      "municipio": "Port d’Alcúdia",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Ancestral",
+      "url": "https://guide.michelin.com/es/es/comunidad-de-madrid/pozuelo-de-alarcon/restaurante/ancestral-1241234",
+      "municipio": "Pozuelo de Alarcón",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Casa Gerardo",
+      "url": "https://guide.michelin.com/es/es/principado-de-asturias/prendes/restaurante/casa-gerardo",
+      "municipio": "Prendes",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "El Taller Seve Díaz",
+      "url": "https://guide.michelin.com/es/es/canarias/puerto-de-la-cruz/restaurante/el-taller-seve-diaz",
+      "municipio": "Puerto de la Cruz",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Lava",
+      "url": "https://guide.michelin.com/es/es/canarias/puerto-de-la-cruz/restaurante/lava-1250209",
+      "municipio": "Puerto de la Cruz",
+      "novedad": true,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Taller Arzuaga",
+      "url": "https://guide.michelin.com/es/es/castilla-y-leon/quintanilla-de-onesimo/restaurante/taller",
+      "municipio": "Quintanilla de Onésimo",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Reina XIV",
+      "url": "https://guide.michelin.com/es/es/castilla-y-leon/real-sitio-de-san-ildefonso/restaurante/reina-xiv",
+      "municipio": "Real Sitio de San Ildefonso",
+      "novedad": true,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Ayalga Villa Rosario",
+      "url": "https://guide.michelin.com/es/es/principado-de-asturias/ribadesella/restaurante/ayalga",
+      "municipio": "Ribadesella",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Candlelight",
+      "url": "https://guide.michelin.com/es/es/catalunya/s-agaro/restaurante/candlelight",
+      "municipio": "S'Agaró",
+      "novedad": true,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Els Casals",
+      "url": "https://guide.michelin.com/es/es/catalunya/sagas/restaurante/els-casals",
+      "municipio": "Sagàs",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Arrels",
+      "url": "https://guide.michelin.com/es/es/comunidad-valenciana/sagunt/restaurante/arrels",
+      "municipio": "Sagunt",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "En la Parra",
+      "url": "https://guide.michelin.com/es/es/castilla-y-leon/salamanca/restaurante/en-la-parra",
+      "municipio": "Salamanca",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Tayta by Víctor Gutiérrez",
+      "url": "https://guide.michelin.com/es/es/castilla-y-leon/salamanca/restaurante/victor-gutierrez",
+      "municipio": "Salamanca",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Real Balneario",
+      "url": "https://guide.michelin.com/es/es/principado-de-asturias/es-salinas/restaurante/real-balneario",
+      "municipio": "Salinas",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Simposio",
+      "url": "https://guide.michelin.com/es/es/comunidad-valenciana/san-antonio-de-benageber_1388600/restaurante/simposio",
+      "municipio": "San Antonio de Benagéber",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Monte",
+      "url": "https://guide.michelin.com/es/es/principado-de-asturias/san-feliz/restaurante/monte-1190765",
+      "municipio": "San Feliz",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Montia",
+      "url": "https://guide.michelin.com/es/es/comunidad-de-madrid/san-lorenzo-de-el-escorial/restaurante/montia-1196081",
+      "municipio": "San Lorenzo de El Escorial",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Solla",
+      "url": "https://guide.michelin.com/es/es/galicia/san-salvador-de-poio/restaurante/solla",
+      "municipio": "San Salvador de Poio",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "L’Ó",
+      "url": "https://guide.michelin.com/es/es/catalunya/sant-fruitos-de-bages/restaurante/l-o",
+      "municipio": "Sant Fruitós de Bages",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Unic",
+      "url": "https://guide.michelin.com/es/es/islas-baleares/sant-josep-de-sa-talaia/restaurante/unic",
+      "municipio": "Sant Josep de sa Talaia",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Esperit Roca",
+      "url": "https://guide.michelin.com/es/es/catalunya/sant-julia-de-ramis/restaurante/esperit-roca",
+      "municipio": "Sant Julià de Ramis",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Casa Nova",
+      "url": "https://guide.michelin.com/es/es/catalunya/sant-marti-sarroca/restaurante/casa-nova",
+      "municipio": "Sant Martí Sarroca",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Lluerna",
+      "url": "https://guide.michelin.com/es/es/catalunya/santa-coloma-de-gramenet/restaurante/lluerna",
+      "municipio": "Santa Coloma de Gramenet",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "ARREA!",
+      "url": "https://guide.michelin.com/es/es/pais-vasco/santa-cruz-de-campezo/restaurante/arrea",
+      "municipio": "Santa Cruz de Campezo",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Estragón",
+      "url": "https://guide.michelin.com/es/es/islas-baleares/santa-eulalia-del-rio/restaurante/estragon",
+      "municipio": "Santa Eularària des Riu",
+      "novedad": true,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Casona del Judío",
+      "url": "https://guide.michelin.com/es/es/cantabria/santander/restaurante/casona-del-judio",
+      "municipio": "Santander",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "El Serbal",
+      "url": "https://guide.michelin.com/es/es/cantabria/santander/restaurante/el-serbal-1197026",
+      "municipio": "Santander",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "A Tafona",
+      "url": "https://guide.michelin.com/es/es/galicia/santiago-de-compostela/restaurante/a-tafona",
+      "municipio": "Santiago de Compostela",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Casa Marcelo",
+      "url": "https://guide.michelin.com/es/es/galicia/santiago-de-compostela/restaurante/casa-marcelo",
+      "municipio": "Santiago de Compostela",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "La Era de los Nogales",
+      "url": "https://guide.michelin.com/es/es/aragon/sardas/restaurante/la-era-de-los-nogales",
+      "municipio": "Sardas",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Refectorio",
+      "url": "https://guide.michelin.com/es/es/castilla-y-leon/sardon-de-duero/restaurante/refectorio",
+      "municipio": "Sardón de Duero",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Abantal",
+      "url": "https://guide.michelin.com/es/es/andalucia/sevilla/restaurante/abantal",
+      "municipio": "Sevilla",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Cañabota",
+      "url": "https://guide.michelin.com/es/es/andalucia/sevilla/restaurante/canabota",
+      "municipio": "Sevilla",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "El Doncel",
+      "url": "https://guide.michelin.com/es/es/castilla-la-mancha/siguenza/restaurante/el-doncel",
+      "municipio": "Sigüenza",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "El Molino de Alcuneza",
+      "url": "https://guide.michelin.com/es/es/castilla-la-mancha/siguenza/restaurante/el-molino-de-alcuneza",
+      "municipio": "Sigüenza",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Vértigo",
+      "url": "https://guide.michelin.com/es/es/galicia/sober_3313368/restaurante/vertigo-1205008",
+      "municipio": "Sober",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Raíces-Carlos Maldonado",
+      "url": "https://guide.michelin.com/es/es/castilla-la-mancha/talavera-de-la-reina/restaurante/raices-carlos-maldonado",
+      "municipio": "Talavera de la Reina",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "El Terrat",
+      "url": "https://guide.michelin.com/es/es/catalunya/tarragona/restaurante/el-terrat",
+      "municipio": "Tarragona",
+      "novedad": true,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Casa Rubén",
+      "url": "https://guide.michelin.com/es/es/aragon/tella/restaurante/casa-ruben",
+      "municipio": "Tella",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Ama",
+      "url": "https://guide.michelin.com/es/es/pais-vasco/tolosa/restaurante/ama",
+      "municipio": "Tolosa",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Epílogo",
+      "url": "https://guide.michelin.com/es/es/castilla-la-mancha/tomelloso/restaurante/epilogo",
+      "municipio": "Tomelloso",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Coto de Quevedo Evolución",
+      "url": "https://guide.michelin.com/es/es/castilla-la-mancha/torre-de-juan-abad/restaurante/coto-de-quevedo",
+      "municipio": "Torre de Juan Abad",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Retama",
+      "url": "https://guide.michelin.com/es/es/castilla-la-mancha/torrenueva/restaurante/retama",
+      "municipio": "Torrenueva",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Regueiro",
+      "url": "https://guide.michelin.com/es/es/principado-de-asturias/tox/restaurante/regueiro",
+      "municipio": "Tox",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Hospedería El Batán",
+      "url": "https://guide.michelin.com/es/es/aragon/tramacastilla/restaurante/hospederia-el-batan",
+      "municipio": "Tramacastilla",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "El Choko de Remigio",
+      "url": "https://guide.michelin.com/es/es/comunidad-foral-de-navarra/tudela/restaurante/el-choko-de-remigio",
+      "municipio": "Tudela",
+      "novedad": true,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "L’Antic Molí",
+      "url": "https://guide.michelin.com/es/es/catalunya/ulldecona/restaurante/l-antic-moli",
+      "municipio": "Ulldecona",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Les Moles",
+      "url": "https://guide.michelin.com/es/es/catalunya/ulldecona/restaurante/les-moles",
+      "municipio": "Ulldecona",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "La Casa de Manolo Franco",
+      "url": "https://guide.michelin.com/es/es/comunidad-de-madrid/valdemorillo/restaurante/la-casa-de-manolo-franco",
+      "municipio": "Valdemorillo",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Chirón",
+      "url": "https://guide.michelin.com/es/es/comunidad-de-madrid/valdemoro/restaurante/chiron",
+      "municipio": "Valdemoro",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Fierro",
+      "url": "https://guide.michelin.com/es/es/comunidad-valenciana/valencia/restaurante/fierro",
+      "municipio": "València",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Fraula",
+      "url": "https://guide.michelin.com/es/es/comunidad-valenciana/valencia/restaurante/fraula",
+      "municipio": "València",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Kaido Sushi Bar",
+      "url": "https://guide.michelin.com/es/es/comunidad-valenciana/valencia/restaurante/kaido-sushi-bar",
+      "municipio": "València",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "La Salita",
+      "url": "https://guide.michelin.com/es/es/comunidad-valenciana/valencia/restaurante/la-salita-1192181",
+      "municipio": "València",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Lienzo",
+      "url": "https://guide.michelin.com/es/es/comunidad-valenciana/valencia/restaurante/lienzo",
+      "municipio": "València",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Riff",
+      "url": "https://guide.michelin.com/es/es/comunidad-valenciana/valencia/restaurante/riff",
+      "municipio": "València",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Cal Paradís",
+      "url": "https://guide.michelin.com/es/es/comunidad-valenciana/vall-d-alba/restaurante/cal-paradis",
+      "municipio": "Vall d’Alba",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Alquimia – Laboratorio",
+      "url": "https://guide.michelin.com/es/es/castilla-y-leon/valladolid/restaurante/alquimia",
+      "municipio": "Valladolid",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Trigo",
+      "url": "https://guide.michelin.com/es/es/castilla-y-leon/valladolid/restaurante/trigo",
+      "municipio": "Valladolid",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Erre de Roca",
+      "url": "https://guide.michelin.com/es/es/castilla-y-leon/ventas-de-armentia/restaurante/erre-de-roca-1250012",
+      "municipio": "Ventas de Armentia",
+      "novedad": true,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Casa Arcas",
+      "url": "https://guide.michelin.com/es/es/aragon/villanova/restaurante/casa-arcas",
+      "municipio": "Villanova",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Maruja Limón",
+      "url": "https://guide.michelin.com/es/es/galicia/vigo/restaurante/maruja-limon",
+      "municipio": "Vigo",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Silabario",
+      "url": "https://guide.michelin.com/es/es/galicia/vigo/restaurante/silabario",
+      "municipio": "Vigo",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Rubén Miralles",
+      "url": "https://guide.michelin.com/es/es/comunidad-valenciana/vinaros/restaurante/ruben-miralles",
+      "municipio": "Vinaròs",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Tula",
+      "url": "https://guide.michelin.com/es/es/comunidad-valenciana/xbia/restaurante/tula",
+      "municipio": "Xàbia",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Barahonda",
+      "url": "https://guide.michelin.com/es/es/region-de-murcia/yecla/restaurante/barahonda",
+      "municipio": "Yecla",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Gente Rara",
+      "url": "https://guide.michelin.com/es/es/aragon/zaragoza/restaurante/gente-rara",
+      "municipio": "Zaragoza",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "La Prensa",
+      "url": "https://guide.michelin.com/es/es/aragon/zaragoza/restaurante/la-prensa",
+      "municipio": "Zaragoza",
+      "novedad": false,
+      "distincion": "1"
+    },
+    {
+      "seccion": "Una Estrella MICHELIN",
+      "nombre": "Versátil",
+      "url": "https://guide.michelin.com/es/es/extremadura/zarza-de-granadilla/restaurante/versatil",
+      "municipio": "Zarza de Granadilla",
+      "novedad": false,
+      "distincion": "1"
+    }
+  ]
+}

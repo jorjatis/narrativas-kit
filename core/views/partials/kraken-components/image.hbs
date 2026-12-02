@@ -1,17 +1,18 @@
+{{!-- Kraken: Multimedia imagen (detail-components-special.html). classes: "" | "v-c-cmp--l" | "v-c-cmp--xl" --}}
 <div class="v-c-cmp {{classes}}">
   <div class="v-cmp-m">
-    <div class="v-a v-a--cmp-m v-c-cmp--m-p">
-      <div class="v-a-img-c v-a-img-c--fw-xs">
-        <figure class="v-a-fig">
-          <div class="v-a-lnk">
-            <img loading="lazy" src="{{src}}" class="v-a-img" alt="{{txt}}">
-          </div>
-          <figcaption class="v-fc">
-            <span class="v-fc__t"> {{txt}}. </span>
-            <span class="v-fc__p"> {{author}} </span>
-          </figcaption>
-        </figure>
-      </div>
+    <div class="v-a v-a--cmp-m v-a--cmp-p">
+      <figure class="v-a-img-c">
+        <div class="v-a-lnk">
+          <img class="v-a-img" loading="lazy" src="{{src}}" alt="{{default alt txt}}">
+        </div>
+        {{#ifCond (default txt author) "!=" undefined}}
+        <figcaption class="v-fc">
+          {{#if txt}}<span class="v-fc__t">{{txt}}</span>{{/if}}
+          {{#if author}}<span class="v-fc__p">{{author}}</span>{{/if}}
+        </figcaption>
+        {{/ifCond}}
+      </figure>
     </div>
   </div>
 </div>

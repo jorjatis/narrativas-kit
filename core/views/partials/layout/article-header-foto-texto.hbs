@@ -1,0 +1,32 @@
+{{!-- Cabecera de la noticia foto texto: v-a--d-s-2 v-a--p-t. Foto (opcional) a ancho de columna y debajo el
+  titular y el subtítulo centrados. Con metadata.img.preArticleHeader el include pre-article-header ocupa el sitio
+  de la foto; con metadata.img.exists = false solo se pintan los titulares (como en la noticia de referencia).
+  Opcionales en especial.json → metadata: img.src, img.figcaption, img.figcaptionText, img.figcaptionAutor. --}}
+<div class="v-a v-a--d v-a--d-s-2 v-a--p-t">
+  {{#if metadata.img.exists}}
+    {{#if metadata.img.preArticleHeader}}
+      <div class="v-a-img-c">
+        {{> includes/pre-article-header }}
+      </div>
+    {{else}}
+      <figure class="v-a-img-c">
+        <div class="v-a-lnk">
+          <img class="v-a-img" loading="eager" width="1200" height="800" src="{{#if metadata.img.src}}{{metadata.img.src}}{{else}}https://picsum.photos/id/1067/1200/800{{/if}}" alt="{{#if metadata.img.figcaptionText}}{{metadata.img.figcaptionText}}{{else}}{{metadata.infoContainer.title}}{{/if}}">
+        </div>
+        {{#if metadata.img.figcaption}}
+        <figcaption class="v-fc">
+          <span class="v-fc__t">{{#if metadata.img.figcaptionText}}{{metadata.img.figcaptionText}}{{else}}Vista general del centro de la ciudad durante la jornada de este miércoles.{{/if}}</span>
+          {{#if metadata.img.figcaptionAutor}}<span class="v-fc__p">({{metadata.img.figcaptionAutor}})</span>{{/if}}
+        </figcaption>
+        {{/if}}
+      </figure>
+    {{/if}}
+  {{/if}}
+  {{#if metadata.infoContainer.exists}}
+  <div class="v-a-inf-c">
+    {{#if metadata.infoContainer.pretitle}}<p class="v-a-p-t"><span class="v-a-p-t__c"><span class="v-a-p-t__p">{{metadata.infoContainer.pretitle}}</span></span></p>{{/if}}
+    {{#if metadata.infoContainer.title}}<h1 class="v-a-t">{{{metadata.infoContainer.title}}}</h1>{{/if}}
+    {{#if metadata.infoContainer.description}}<h2 class="v-a-s-t">{{metadata.infoContainer.description}}</h2>{{/if}}
+  </div>
+  {{/if}}
+</div>

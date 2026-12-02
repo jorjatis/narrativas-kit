@@ -1,3 +1,18 @@
+{{!-- Kraken: Multimedia video XL con <video> en bucle (sin player). Parámetros: src, txt, author --}}
 <div class="v-c-cmp v-c-cmp--xl">
-  <video src="{{src}}" autoplay="" muted="" loop="" playsinline="" style=" width:100%; object-fit:contain;"></video>
+  <div class="v-cmp-m">
+    <div class="v-a v-a--cmp-m v-a--cmp-v">
+      <figure class="v-a-img-c">
+        <div class="v-a-lnk">
+          <video class="v-a-img" src="{{src}}" autoplay="" muted="" loop="" playsinline="" style="width: 100%; object-fit: contain;"></video>
+        </div>
+        {{#ifCond (default txt author) "!=" undefined}}
+        <figcaption class="v-fc">
+          {{#if txt}}<span class="v-fc__t">{{txt}}</span>{{/if}}
+          {{#if author}}<span class="v-fc__p">{{author}}</span>{{/if}}
+        </figcaption>
+        {{/ifCond}}
+      </figure>
+    </div>
+  </div>
 </div>

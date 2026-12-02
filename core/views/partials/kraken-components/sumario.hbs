@@ -1,9 +1,16 @@
+{{!-- Kraken: Sumario sin foto (detail-components.html#sumario). Parámetros: txt; opcionales: pretitle, author, job --}}
 <div class="v-c-cmp">
   <div class="v-cmp-smy">
     <div class="v-a v-a--cmp-smy v-a--p-l-md v-a--p-l-sm v-a--p-t-xs">
       <div class="v-a-inf-c">
+        {{#if pretitle}}
+        <p class="v-a-p-t"><span class="v-a-p-t__p">{{pretitle}}</span></p>
+        {{/if}}
         <p class="v-a-t">{{txt}}</p>
-        <div class="v-pst"></div>
+        <div class="v-pst">
+          {{#if author}}<p class="v-pst__p">{{author}}</p>{{/if}}
+          {{#if job}}<p class="v-pst__j">{{job}}</p>{{/if}}
+        </div>
       </div>
     </div>
   </div>

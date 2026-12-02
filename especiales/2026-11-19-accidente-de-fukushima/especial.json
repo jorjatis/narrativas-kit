@@ -1,0 +1,43 @@
+{
+  "titulo": "Accidente de Fukushima",
+  "slug": "accidente-de-fukushima",
+  "fecha": "2026-11-19",
+  "creado": "2026-11-19T13:15:22.688Z",
+  "medio": "abc",
+  "plantilla": "standard",
+  "medios": [
+    "abc"
+  ],
+  "vendors": [
+    "gsap",
+    "ScrollTrigger"
+  ],
+  "includePrefijo": "include-",
+  "ftp": {
+    "carpeta": "accidente-de-fukushima"
+  },
+  "firma": {
+    "autores": "<a href=\"#\">Nombre Apellido</a> y Narrativas ABC",
+    "lugar": "Madrid"
+  },
+  "metadata": {
+    "coverUrl": "https://picsum.photos/1200/672",
+    "img": {
+      "exists": true,
+      "preArticleHeader": false,
+      "src": false,
+      "figcaption": false,
+      "figcaptionText": false
+    },
+    "infoContainer": {
+      "exists": true,
+      "pretitle": false,
+      "title": "Accidente de Fukushima",
+      "description": "Entradilla del especial.",
+      "chevronDown": false
+    }
+  },
+  "netlify": {
+    "abc": "narrativas-accidente-de-fukushima"
+  }
+}

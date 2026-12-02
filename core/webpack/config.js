@@ -1,6 +1,7 @@
 /**
  * Config de webpack para UN especial y UN medio.
- *   modo 'dev'    → servidor local (index.html + sandbox.html), sourcemaps
+ *   modo 'dev'    → servidor local (index.html + includes-page.html), sourcemaps.
+ *                   Con o.estado, el medio y la plantilla se pueden cambiar en caliente (selector de vista).
  *   modo 'build'  → dist/ minificado con páginas (preview Netlify)
  *   modo 'export' → solo scripts.js + styles.css + assets/vendors (los includes los genera export.js)
  *
@@ -13,15 +14,15 @@ const webpack = require('webpack');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
-const { CORE, leerEspecial, resolverMedio } = require('../lib/especial');
+const { CORE, leerEspecial, resolverMedio, etiquetaMedio, ordenMedio } = require('../lib/especial');
 const { render, dependencias } = require('../lib/render');
 const { resolverVendors } = require('../lib/vendors');
 
 const CARPETAS_ASSETS = ['images', 'videos', 'audio', 'lotties', 'fonts', 'data'];
 
-/** Genera especial/.kit/<medio>/_medio.scss con las variables del medio. */
-function escribirScssMedio(dir, medio, base) {
-  const genDir = path.join(dir, '.kit', medio.id);
+/** Genera especial/.kit/<carpeta>/_medio.scss con las variables del medio (carpeta = id del medio, o 'dev' en el servidor). */
+function escribirScssMedio(dir, medio, base, carpeta = medio.id) {
+  const genDir = path.join(dir, '.kit', carpeta);
   fs.mkdirSync(genDir, { recursive: true });
   const scss = [
     '// GENERADO por narrativas-kit a partir de medios.js. No editar.',
@@ -38,13 +39,43 @@ function escribirScssMedio(dir, medio, base) {
   return genDir;
 }
 
+const PLANTILLAS = ['visual', 'standard', 'foto-texto', 'esqueleto'];
+const ETIQUETAS_PLANTILLA = { visual: 'Visual', standard: 'Estándar', 'foto-texto': 'Foto texto', esqueleto: 'Solo esqueleto' };
+
+/** Lo que el JS del especial ve como __MEDIO__. */
+const medioJs = (m) => ({ id: m.id, nombre: m.nombre, grupo: m.grupo, tema: m.tema, colores: m.colores });
+
+/** Datos del selector de vista (solo dev): medios de medios.js y plantillas, con el activo marcado. */
+function datosSelector(ctx, pagina) {
+  const medios = Object.entries(ctx.mediosTodos)
+    .sort(([, a], [, b]) => ordenMedio(a) - ordenMedio(b))
+    .map(([id, v]) => ({ id, etiqueta: etiquetaMedio(v), color: v.colores.primario, activo: id === ctx.medio.id }));
+  return {
+    pagina,
+    medios,
+    plantillas: PLANTILLAS.map((id) => ({ id, etiqueta: ETIQUETAS_PLANTILLA[id], activo: id === ctx.plantilla })),
+    medioActual: etiquetaMedio(ctx.medio),
+    plantillaActual: ETIQUETAS_PLANTILLA[ctx.plantilla],
+  };
+}
+
 /** Contexto de las plantillas: especial.json + medio + datos del kit. */
-function crearContexto(especial, medio, { modo, base = '', vendors = [] }) {
+function crearContexto(especial, medio, { modo, base = '', vendors = [], plantilla }) {
   const d = especial.datos;
+  // Plantilla de la página local: 'visual' (por defecto), 'standard', 'foto-texto' o 'esqueleto' (solo cabecera t3 reducida + footer).
+  // Solo afecta a index.html, no a los includes.
+  const p = plantilla || d.plantilla || 'visual';
+  if (!PLANTILLAS.includes(p)) throw new Error(`Plantilla "${p}" no existe (hay: ${PLANTILLAS.join(', ')})`);
   return {
     ...d,
     metadata: d.metadata || {},
     medio,
+    plantilla: p,
+    esStandard: p === 'standard',
+    esFotoTexto: p === 'foto-texto',
+    esEsqueleto: p === 'esqueleto',
+    // Cabecera y entorno de noticia (v-h--t2, ediciones, ticker…): estándar y foto texto
+    esNoticia: p === 'standard' || p === 'foto-texto',
     kit: {
       modo,
       dev: modo === 'dev',
@@ -57,10 +88,12 @@ function crearContexto(especial, medio, { modo, base = '', vendors = [] }) {
 }
 
 /** Rehace el contexto en cada compilación: cambios en especial.json o medios.js se ven al guardar. */
-function contextoFresco(dir, medioId, modo) {
+function contextoFresco(dir, medioId, modo, plantilla) {
   const especial = leerEspecial(dir);
   const medio = resolverMedio(especial.medios, medioId);
-  return crearContexto(especial, medio, { modo, vendors: resolverVendors(especial.datos.vendors) });
+  const ctx = crearContexto(especial, medio, { modo, plantilla, vendors: resolverVendors(especial.datos.vendors) });
+  Object.defineProperty(ctx, 'mediosTodos', { value: especial.medios }); // no enumerable: no se cuela en el HTML
+  return ctx;
 }
 
 /** Hace que webpack vigile plantillas, especial.json y medios.js. */
@@ -75,15 +108,15 @@ class VigilarPlantillas {
   }
 }
 
-function paginas(dir, medioId, modo) {
+function paginas(dir, estado, modo) {
   const lista = [
-    { nombre: 'index.html', plantilla: path.join(CORE, 'views', 'layouts', 'page.hbs') },
-    { nombre: 'sandbox.html', plantilla: path.join(CORE, 'views', 'layouts', 'sandbox.hbs') },
+    { nombre: 'index.html', pagina: 'index', plantilla: path.join(CORE, 'views', 'layouts', 'page.hbs') },
+    { nombre: 'includes-page.html', pagina: 'includes', plantilla: path.join(CORE, 'views', 'layouts', 'includes-page.hbs') },
   ];
   const extra = path.join(dir, 'pages');
   if (fs.existsSync(extra)) {
     for (const f of fs.readdirSync(extra).filter((x) => x.endsWith('.hbs'))) {
-      lista.push({ nombre: f.replace(/\.hbs$/, '.html'), plantilla: path.join(extra, f) });
+      lista.push({ nombre: f.replace(/\.hbs$/, '.html'), pagina: f.slice(0, -4), plantilla: path.join(extra, f) });
     }
   }
   return lista.map((p) => new HtmlWebpackPlugin({
@@ -92,8 +125,9 @@ function paginas(dir, medioId, modo) {
     minify: false,
     cache: false,
     templateContent: () => {
-      const ctx = contextoFresco(dir, medioId, modo);
-      // Para sandbox.hbs: todos los includes del especial, en orden alfabético
+      const ctx = contextoFresco(dir, estado.medioId, modo, estado.plantilla);
+      if (ctx.kit.dev) ctx.kit.selector = datosSelector(ctx, p.pagina);
+      // Para includes-page.hbs: todos los includes del especial, en orden alfabético
       const inc = path.join(dir, 'includes');
       ctx.kit.includes = fs.existsSync(inc)
         ? fs.readdirSync(inc).filter((f) => f.endsWith('.hbs')).sort().map((f) => `includes/${f.replace(/\.hbs$/, '')}`)
@@ -110,13 +144,18 @@ function paginas(dir, medioId, modo) {
  * @param {'dev'|'build'|'export'} o.modo
  * @param {string} o.salida     carpeta de salida
  * @param {string} [o.base]     URL pública (export) para asset() y $base
+ * @param {string} [o.plantilla] 'visual' | 'standard' | 'foto-texto' | 'esqueleto' (si no, la de especial.json)
+ * @param {{medioId: string, plantilla?: string}} [o.estado] solo dev: objeto mutable que el servidor cambia
+ *        desde el selector de vista. Al cambiarlo hay que llamar a aplicarEstado() e invalidar el compilador.
  */
-function crearConfig({ dir, medioId, modo, salida, base = '' }) {
+function crearConfig({ dir, medioId, modo, salida, base = '', plantilla, estado }) {
   const especial = leerEspecial(dir);
   const medio = resolverMedio(especial.medios, medioId);
   const vendors = resolverVendors(especial.datos.vendors);
   const produccion = modo !== 'dev';
-  const genDir = escribirScssMedio(dir, medio, base);
+  const vivo = modo === 'dev' && estado;
+  const est = estado || { medioId, plantilla };
+  const genDir = vivo ? escribirScssMedio(dir, medio, base, 'dev') : escribirScssMedio(dir, medio, base);
 
   const entrada = [];
   const scss = path.join(dir, 'styles', 'styles.scss');
@@ -181,12 +220,15 @@ function crearConfig({ dir, medioId, modo, salida, base = '' }) {
     performance: { hints: false },
     plugins: [
       new webpack.DefinePlugin({
-        __MEDIO__: JSON.stringify({ id: medio.id, nombre: medio.nombre, grupo: medio.grupo, tema: medio.tema, colores: medio.colores }),
+        // En dev se reevalúa en cada compilación para que el selector de vista pueda cambiar de medio
+        __MEDIO__: vivo
+          ? webpack.DefinePlugin.runtimeValue(() => JSON.stringify(medioJs(resolverMedio(leerEspecial(dir).medios, est.medioId))), true)
+          : JSON.stringify(medioJs(medio)),
         __BASE__: JSON.stringify(base),
       }),
       new MiniCssExtractPlugin({ filename: 'styles.css' }),
       ...(copiar.length ? [new CopyWebpackPlugin({ patterns: copiar })] : []),
-      ...(modo === 'export' ? [] : paginas(dir, medio.id, modo)),
+      ...(modo === 'export' ? [] : paginas(dir, est, modo)),
       new VigilarPlantillas(dir),
     ],
     stats: 'errors-warnings',
@@ -194,4 +236,18 @@ function crearConfig({ dir, medioId, modo, salida, base = '' }) {
   };
 }
 
-module.exports = { crearConfig, crearContexto, escribirScssMedio };
+/** Solo dev: aplica un estado nuevo del selector de vista (valida y reescribe .kit/dev/_medio.scss). */
+function aplicarEstado(dir, estado, { medioId, plantilla }) {
+  const especial = leerEspecial(dir);
+  if (medioId !== undefined) {
+    escribirScssMedio(dir, resolverMedio(especial.medios, medioId), '', 'dev');
+    estado.medioId = medioId;
+  }
+  if (plantilla !== undefined) {
+    if (!PLANTILLAS.includes(plantilla)) throw new Error(`Plantilla "${plantilla}" no existe (hay: ${PLANTILLAS.join(', ')})`);
+    estado.plantilla = plantilla;
+  }
+  return estado;
+}
+
+module.exports = { crearConfig, crearContexto, escribirScssMedio, aplicarEstado, PLANTILLAS };

@@ -4,6 +4,7 @@
   "fecha": "",
   "creado": "",
   "medio": "abc",
+  "plantilla": "visual",
   "medios": [
     "abc"
   ],
@@ -15,6 +16,7 @@
   "ftp": {
     "carpeta": ""
   },
+  "netlify": {},
   "firma": {
     "autores": "<a href=\"#\">Nombre Apellido</a> y Narrativas ABC",
     "lugar": "Madrid"

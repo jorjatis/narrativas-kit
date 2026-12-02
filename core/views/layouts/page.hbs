@@ -1,31 +1,21 @@
-{{!-- Página completa del especial, con la cabecera / pie del medio. La genera el kit (index.html). --}}
+{{!-- Página completa del especial, con la cabecera / pie del medio. La genera el kit (index.html).
+  Plantilla: especial.json → "plantilla": "visual" (por defecto) | "standard" | "foto-texto" | "esqueleto", o `--plantilla standard`. --}}
 {{> base/head }}
 
 {{> base/header }}
 
-<div class="v-w">
-  <main class="v-w-c {{#if hasPaywall}}v-w-c--1{{/if}} v-d-c">
-    <article class="v-d-w">
-      {{#unless metadata.img.preArticleHeader}}
-        {{> includes/pre-article-header }}
-      {{/unless}}
-
-      {{> layout/article-header }}
-
-      <div class="v-c">
-        <div class="v-d v-d--1 v-d--s {{#if medio.esAbc}}v-d--abc{{/if}}">
-          {{> layout/article-metadata }}
-
-          {{> content }}
-
-          {{> layout/article-topics-comments }}
-        </div>
-      </div>
-    </article>
+{{#if esStandard}}
+  {{> layout/main-standard }}
+{{else if esFotoTexto}}
+  {{> layout/main-foto-texto }}
+{{else if esEsqueleto}}
+  {{!-- Solo esqueleto: cabecera + footer, el contenido va tal cual entre medias --}}
+  <main class="v-esqueleto">
+    {{> content }}
   </main>
-
-  {{> layout/article-bottom }}
-</div>
+{{else}}
+  {{> layout/main-visual }}
+{{/if}}
 
 {{> base/footer }}
 

@@ -1,0 +1,145 @@
+@use 'variables' as *;
+
+// Scrolly del reactor: el escenario se queda fijo bajo la cabecera de la noticia estándar
+// (58px en escritorio, 50px en móvil) y las cartelas pasan por encima.
+.v-scrolly {
+  --v-scrolly-hdr: 58px;
+  --v-scrolly-h: calc(100vh - var(--v-scrolly-hdr));
+  --v-scrolly-paso: calc(100svh - var(--v-scrolly-hdr));
+
+  position: relative;
+  margin: 0 0 2rem;
+
+  @supports (height: 100dvh) {
+    --v-scrolly-h: calc(100dvh - var(--v-scrolly-hdr));
+  }
+
+  @media (max-width: $screen-xs) {
+    --v-scrolly-hdr: 50px;
+  }
+
+  &__stage {
+    position: sticky;
+    top: var(--v-scrolly-hdr);
+    height: var(--v-scrolly-h);
+    overflow: hidden;
+    background: #fff;
+  }
+
+  // Cada gráfico ocupa todo el escenario; el JS escala el ai2html para que quepa (--v-scrolly-s)
+  &__fig {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .6s ease, visibility 0s linear .6s;
+
+    &.is-active {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity .6s ease, visibility 0s;
+    }
+
+    .voc-ai2html {
+      flex: 0 0 100%;
+      transform: scale(var(--v-scrolly-s, 1));
+      transform-origin: center center;
+    }
+  }
+
+  // Las cartelas suben por encima del escenario fijo
+  &__steps {
+    position: relative;
+    z-index: 2;
+    margin-top: calc(-1 * var(--v-scrolly-h));
+    // Arriba: el primer gráfico se ve solo antes de que llegue la primera cartela.
+    // Abajo: la última sale por arriba antes de que el escenario se suelte, para no tapar el gráfico.
+    // (Padding y no margin en los pasos: el margin se colapsaría fuera de la sección.)
+    padding: calc(var(--v-scrolly-paso) * .6) 0 var(--v-scrolly-paso);
+    pointer-events: none;
+  }
+
+  &__step {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--v-scrolly-paso);
+
+    // Barras de control: la cartela entra por abajo y se queda fija abajo (sin tapar el reactor)
+    // mientras cambian los gráficos 2 → 5. El padding inferior la suelta dejando el mismo
+    // hueco que entre cartelas normales, para que la siguiente no llegue antes de tiempo.
+    // El padding superior retrasa su entrada para que llegue cuando ya se va la anterior.
+    &--hold {
+      --v-scrolly-hueco: calc(var(--v-scrolly-paso) * .35);
+
+      align-items: flex-end;
+      min-height: calc(var(--v-scrolly-paso) * 4 + var(--v-scrolly-hueco));
+      padding-top: var(--v-scrolly-hueco);
+      padding-bottom: var(--v-scrolly-hueco);
+
+      .v-scrolly__card {
+        position: sticky;
+        bottom: 24px;
+      }
+    }
+  }
+
+  // Marcas invisibles que cambian de gráfico dentro del paso fijo
+  &__mark {
+    position: absolute;
+    left: 0;
+    top: calc(var(--v-scrolly-hueco, 0px) + var(--v-scrolly-paso) * var(--i));
+    width: 1px;
+    height: 1px;
+  }
+
+  // Cartela con el estilo del scroll story de Kraken (.v-cmp-scs__s, variante --s)
+  &__card {
+    pointer-events: auto;
+    width: 100%;
+    max-width: calc(100% - 40px);
+    padding: 20px 20px 24px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, .25);
+
+    @media (min-width: $screen-xs) {
+      max-width: 396px;
+      padding: 32px 32px 30px;
+    }
+  }
+
+  &__t {
+    margin: 0 0 12px;
+    font: 1.25rem/1.5rem $ads;
+    letter-spacing: -.33px;
+    color: $cp1;
+
+    @media (min-width: $screen-xs) {
+      font-size: 1.375rem;
+      line-height: 1.625rem;
+    }
+  }
+
+  &__p {
+    margin: 0;
+    font: 1.125rem/1.625rem $adl;
+    color: $cb9;
+
+    @media (min-width: $screen-xs) {
+      font-size: 1.25rem;
+      line-height: 1.75rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v-scrolly__fig,
+  .v-scrolly__fig.is-active {
+    transition: none;
+  }
+}

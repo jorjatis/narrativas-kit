@@ -1,0 +1,138 @@
+{{!-- Selector de vista del servidor de desarrollo (solo `npm start`, solo localhost).
+  Cambia el medio (medios.js) y la plantilla de la página sin reiniciar: el servidor recompila y la página se recarga.
+  Todo va inline y con prefijo kit-dev para no mezclarse con el especial ni con el CSS del medio. --}}
+<div class="kit-dev" id="kit-dev" hidden>
+  <style>
+    /* Estética Kraken (landing-button / landing-form): blanco, borde 1px, radio 2px, Micrograph,
+       radio 16px con punto de 10px, botón M de 32px. Tokens propios para no depender del CSS del medio. */
+    .kit-dev{--kd-bg:#fff;--kd-bg-2:#f2f5f8;--kd-line:#cfd8e2;--kd-txt:#202020;--kd-txt-2:#6b7480;--kd-acc:#0e3a6f;
+      --kd-f:"Micrograph Regular","Micrograph",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+      --kd-f-b:"Micrograph Semibold","Micrograph",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+      position:fixed;left:16px;bottom:16px;z-index:2147483647;font:400 12px/1.35 var(--kd-f);color:var(--kd-txt);letter-spacing:normal;text-transform:none}
+    .kit-dev *{box-sizing:border-box;margin:0;font:inherit;letter-spacing:inherit;text-transform:inherit}
+    .kit-dev__tab{display:flex;align-items:center;gap:8px;height:32px;padding:0 16px 0 12px;border:1px solid var(--kd-acc);border-radius:2px;
+      background:var(--kd-bg);color:var(--kd-acc);font-family:var(--kd-f-b);font-size:14px;cursor:pointer;box-shadow:0 2px 8px rgba(14,58,111,.12);
+      transition:background-color .15s,color .15s}
+    .kit-dev__tab:hover,.kit-dev__tab[aria-expanded="true"]{background:var(--kd-acc);color:#fff}
+    .kit-dev__tab:active{background:#0a2b53}
+    .kit-dev__tab:focus-visible,.kit-dev__op:focus-visible,.kit-dev__link:focus-visible{outline:2px solid var(--kd-acc);outline-offset:2px}
+    .kit-dev__punto{flex:none;width:10px;height:10px;border-radius:50%;background:var(--kd-medio);box-shadow:0 0 0 1px #fff,0 0 0 2px var(--kd-line)}
+    .kit-dev__tab-txt span{font-family:var(--kd-f);opacity:.75}
+    .kit-dev__chev{flex:none;width:10px;height:10px;margin-left:4px;transition:transform .15s}
+    .kit-dev__tab[aria-expanded="true"] .kit-dev__chev{transform:rotate(180deg)}
+    .kit-dev__panel{position:absolute;left:0;bottom:40px;width:264px;padding:16px;border:1px solid var(--kd-line);border-radius:2px;
+      background:var(--kd-bg);box-shadow:0 8px 24px rgba(14,58,111,.14)}
+    .kit-dev__panel[hidden]{display:none}
+    .kit-dev__grupo+.kit-dev__grupo{margin-top:16px}
+    .kit-dev__titulo{padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid var(--kd-acc);color:var(--kd-acc);font-family:var(--kd-f-b);
+      font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+    /* Redondel con X en la esquina de la pestaña: quita el selector de la página (vuelve al recargar) */
+    .kit-dev__quitar{position:absolute;top:-8px;right:-8px;z-index:1;display:grid;place-items:center;width:18px;height:18px;padding:0;
+      border:1px solid var(--kd-acc);border-radius:50%;background:var(--kd-bg);color:var(--kd-acc);cursor:pointer;box-shadow:0 1px 4px rgba(14,58,111,.2);
+      transition:background-color .15s,color .15s}
+    .kit-dev__quitar:hover{background:var(--kd-acc);color:#fff}
+    .kit-dev__quitar:focus-visible{outline:2px solid var(--kd-acc);outline-offset:2px}
+    .kit-dev__quitar svg{width:8px;height:8px}
+    /* Margen negativo = padding lateral: el hover tiene aire y el texto sigue alineado con el título */
+    .kit-dev__ops{display:flex;flex-direction:column;margin:0 -8px}
+    .kit-dev__op{display:flex;align-items:center;gap:8px;width:100%;min-height:32px;padding:4px 8px;border:0;border-radius:2px;
+      background:none;color:var(--kd-txt);text-align:left;cursor:pointer}
+    .kit-dev__op:hover{color:var(--kd-acc);background:var(--kd-bg-2)}
+    .kit-dev__op[aria-checked="true"]{color:var(--kd-acc);font-family:var(--kd-f-b)}
+    .kit-dev__marca{flex:none;position:relative;width:16px;height:16px;border:1px solid var(--kd-line);border-radius:50%;background:#fff}
+    .kit-dev__op:hover .kit-dev__marca{border-color:var(--kd-acc)}
+    .kit-dev__op[aria-checked="true"] .kit-dev__marca{border-color:var(--kd-acc)}
+    .kit-dev__op[aria-checked="true"] .kit-dev__marca::before{content:"";position:absolute;inset:2px;border-radius:50%;background:var(--kd-acc)}
+    .kit-dev__color{flex:none;width:10px;height:10px;margin-left:auto;border-radius:50%;box-shadow:0 0 0 1px #fff,0 0 0 2px var(--kd-line)}
+    .kit-dev__pista{margin-left:auto;color:var(--kd-txt-2);font-size:12px}
+    .kit-dev__nav{display:flex;gap:16px;margin-top:16px;padding-top:12px;border-top:1px solid var(--kd-line)}
+    .kit-dev__link{padding-bottom:2px;border-bottom:1px solid transparent;color:var(--kd-txt-2);font-family:var(--kd-f-b);text-decoration:none}
+    .kit-dev__link:hover{color:var(--kd-acc);border-bottom-color:var(--kd-acc)}
+    .kit-dev__link[aria-current="page"]{color:var(--kd-acc);border-bottom-color:var(--kd-acc)}
+    .kit-dev__estado{margin-top:10px;color:var(--kd-txt-2);font-size:11px;min-height:15px}
+    .kit-dev__estado:empty{display:none}
+    .kit-dev.is-cargando .kit-dev__panel{pointer-events:none}
+    .kit-dev.is-cargando .kit-dev__ops{opacity:.5}
+  </style>
+
+  <div class="kit-dev__panel" id="kit-dev-panel" role="dialog" aria-label="Vista de desarrollo" hidden>
+    <div class="kit-dev__grupo">
+      <p class="kit-dev__titulo" id="kit-dev-t-medio">Estilo del medio</p>
+      <div class="kit-dev__ops" role="radiogroup" aria-labelledby="kit-dev-t-medio">
+        {{#each kit.selector.medios}}
+        <button type="button" class="kit-dev__op" role="radio" aria-checked="{{#if activo}}true{{else}}false{{/if}}" data-kit-medio="{{this.id}}">
+          <span class="kit-dev__marca"></span>{{etiqueta}}<span class="kit-dev__color" style="background:{{color}}"></span>
+        </button>
+        {{/each}}
+      </div>
+    </div>
+    <div class="kit-dev__grupo">
+      <p class="kit-dev__titulo" id="kit-dev-t-plantilla">Plantilla</p>
+      <div class="kit-dev__ops" role="radiogroup" aria-labelledby="kit-dev-t-plantilla">
+        {{#each kit.selector.plantillas}}
+        <button type="button" class="kit-dev__op" role="radio" aria-checked="{{#if activo}}true{{else}}false{{/if}}" data-kit-plantilla="{{this.id}}">
+          <span class="kit-dev__marca"></span>{{etiqueta}}
+        </button>
+        {{/each}}
+      </div>
+    </div>
+    <nav class="kit-dev__nav" aria-label="Páginas">
+      <a class="kit-dev__link" href="index.html"{{#ifCond kit.selector.pagina "==" "index"}} aria-current="page"{{/ifCond}}>Página</a>
+      <a class="kit-dev__link" href="includes-page.html"{{#ifCond kit.selector.pagina "==" "includes"}} aria-current="page"{{/ifCond}}>Solo includes</a>
+    </nav>
+    <p class="kit-dev__estado" id="kit-dev-estado" aria-live="polite"></p>
+  </div>
+
+  <button type="button" class="kit-dev__quitar" id="kit-dev-quitar" aria-label="Quitar el selector de vista" title="Quitar (vuelve al recargar)">
+    <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+
+  <button type="button" class="kit-dev__tab" id="kit-dev-tab" aria-expanded="false" aria-controls="kit-dev-panel" style="--kd-medio:{{medio.colores.primario}}">
+    <span class="kit-dev__punto"></span>
+    <span class="kit-dev__tab-txt"><b>{{kit.selector.medioActual}}</b> <span>· {{kit.selector.plantillaActual}}</span></span>
+    <svg class="kit-dev__chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 6.5 5 3l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+  </button>
+
+  <script>
+    (function () {
+      // Solo en local: si este HTML acaba en otro sitio, la pestaña no aparece.
+      if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) return;
+      var raiz = document.getElementById('kit-dev');
+      var tab = document.getElementById('kit-dev-tab');
+      var panel = document.getElementById('kit-dev-panel');
+      var estado = document.getElementById('kit-dev-estado');
+      raiz.hidden = false;
+
+      function abrir(si) {
+        panel.hidden = !si;
+        tab.setAttribute('aria-expanded', String(si));
+        try { sessionStorage.setItem('kit-dev-abierto', si ? '1' : ''); } catch (e) {}
+      }
+      try { if (sessionStorage.getItem('kit-dev-abierto')) abrir(true); } catch (e) {}
+
+      tab.addEventListener('click', function () { abrir(panel.hidden); });
+      document.getElementById('kit-dev-quitar').addEventListener('click', function () { abrir(false); raiz.remove(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { abrir(false); tab.focus(); } });
+      document.addEventListener('click', function (e) { if (!panel.hidden && !raiz.contains(e.target)) abrir(false); });
+
+      function cambiar(params) {
+        raiz.classList.add('is-cargando');
+        estado.textContent = 'Recompilando…';
+        fetch('/__kit/vista?' + new URLSearchParams(params), { method: 'POST' })
+          .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || r.status); }); })
+          .then(function () { location.reload(); })
+          .catch(function (err) {
+            raiz.classList.remove('is-cargando');
+            estado.textContent = 'No se pudo cambiar: ' + err.message;
+          });
+      }
+
+      panel.addEventListener('click', function (e) {
+        var op = e.target.closest('.kit-dev__op');
+        if (!op || op.getAttribute('aria-checked') === 'true') return;
+        if (op.dataset.kitMedio) cambiar({ medio: op.dataset.kitMedio });
+        else if (op.dataset.kitPlantilla) cambiar({ plantilla: op.dataset.kitPlantilla });
+      });
+    })();
+  </script>
+</div>

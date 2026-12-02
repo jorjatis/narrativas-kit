@@ -1,0 +1,5 @@
+// Variables del kit y del medio ($color-medio, $grupo, fuentes, breakpoints…)
+@use 'kit';
+
+// Componentes propios
+@use 'components/scrolly';

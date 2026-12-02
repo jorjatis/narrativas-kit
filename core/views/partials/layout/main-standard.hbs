@@ -1,0 +1,26 @@
+{{!-- Noticia estándar (voc26-detail-standard): esqueleto de kraken/detail-standard.html y de una noticia real,
+  sin publicidad real ni nada externo. El especial va en la columna izquierda (main.v-g__c--1);
+  la derecha (aside.v-g__c--2) lleva mocks de publicidad. --}}
+{{> layout/standard-top }}
+
+<div class="v-w" id="main">
+  <div class="v-c v-d-c">
+    <div class="v-g v-g--ab-c">
+      <main class="v-g__c v-g__c--1">
+        <article class="v-d-w">
+          {{> layout/article-header-standard }}
+
+          <div class="v-d v-d--1 v-d--b v-d--ab-c">
+            {{> layout/article-firma-standard }}
+
+            {{> content }}
+
+            {{> layout/article-topics-comments }}
+          </div>
+        </article>
+      </main>
+
+      {{> layout/aside-standard }}
+    </div>
+  </div>
+</div>

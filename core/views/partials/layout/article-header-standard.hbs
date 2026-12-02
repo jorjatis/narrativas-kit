@@ -1,0 +1,50 @@
+{{!-- Cabecera de la noticia estándar: titular + barra de acciones (v-a--d-1) y foto + relacionadas (v-a--d-2).
+  Con metadata.img.preArticleHeader el include pre-article-header ocupa el sitio de la foto.
+  Opcionales en especial.json → metadata: img.src, img.figcaptionText, img.figcaptionAutor,
+  relacionadas: [{ "texto": "…", "url": "…" }] (si no, textos de ejemplo). --}}
+{{#if metadata.infoContainer.exists}}
+<div class="v-a v-a--d v-a--d-b v-a--d-1">
+  <div class="v-a-inf-c">
+    {{#if metadata.infoContainer.pretitle}}<p class="v-a-p-t"><span class="v-a-p-t__p">{{metadata.infoContainer.pretitle}}</span></p>{{/if}}
+    {{#if metadata.infoContainer.title}}<h1 class="v-a-t">{{{metadata.infoContainer.title}}}</h1>{{/if}}
+    {{#if metadata.infoContainer.description}}<h2 class="v-a-s-t">{{metadata.infoContainer.description}}</h2>{{/if}}
+    <div class="v-ath">
+      <div class="v-ath__c">
+        {{> layout/article-bar }}
+      </div>
+    </div>
+  </div>
+</div>
+{{/if}}
+
+<div class="v-a v-a--d v-a--d-b v-a--d-2">
+  {{#if metadata.img.exists}}
+    {{#if metadata.img.preArticleHeader}}
+      {{> includes/pre-article-header }}
+    {{else}}
+      <figure class="v-a-img-c v-a-img-c--fw-sm v-a-img-c--fw-xs">
+        <div class="v-a-lnk">
+          <img class="v-a-img" loading="eager" width="1200" height="840" src="{{#if metadata.img.src}}{{metadata.img.src}}{{else}}https://picsum.photos/id/1067/1200/840{{/if}}" alt="{{#if metadata.img.figcaptionText}}{{metadata.img.figcaptionText}}{{else}}{{metadata.infoContainer.title}}{{/if}}">
+        </div>
+        <figcaption class="v-fc">
+          <span class="v-fc__t">{{#if metadata.img.figcaptionText}}{{metadata.img.figcaptionText}}{{else}}Vista general del centro de la ciudad durante la jornada de este miércoles.{{/if}}</span>
+          <span class="v-fc__p">({{#if metadata.img.figcaptionAutor}}{{metadata.img.figcaptionAutor}}{{else}}Nombre Fotógrafo{{/if}})</span>
+        </figcaption>
+      </figure>
+    {{/if}}
+  {{/if}}
+  <div class="v-a-inf-c">
+    <aside class="v-a-s-n">
+      <ul class="v-u v-u--t2">
+        {{#if metadata.relacionadas}}
+          {{#each metadata.relacionadas}}
+          <li class="v-u__l"><a class="v-d-p" href="{{#if url}}{{url}}{{else}}#{{/if}}">{{texto}} <span class="v-b-i"><svg width="7" height="12" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span></a></li>
+          {{/each}}
+        {{else}}
+          <li class="v-u__l"><a class="v-d-p" href="#">El Gobierno aprueba el plan de vivienda con 3.000 millones para alquiler asequible hasta 2030 <span class="v-b-i"><svg width="7" height="12" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span></a></li>
+          <li class="v-u__l"><a class="v-d-p" href="#">Cara a cara entre los candidatos: hora y dónde ver gratis el debate de esta noche <span class="v-b-i"><svg width="7" height="12" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span></a></li>
+        {{/if}}
+      </ul>
+    </aside>
+  </div>
+</div>

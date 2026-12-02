@@ -1,0 +1,32 @@
+{{!-- Firma de la noticia estándar (foto + autor + fecha + "Seguir"). Textos en especial.json → "firma";
+  "firma.foto" es opcional (si no, un placeholder). --}}
+<div class="v-ath v-ath--2 v-ath--t1">
+  <div class="v-ath__c">
+    <div class="v-ath__w v-ath__w--2">
+      <figure class="v-ath__f">
+        <img class="v-ath__i" loading="lazy" src="{{#if firma.foto}}{{firma.foto}}{{else}}https://picsum.photos/id/64/90/90{{/if}}" alt="">
+      </figure>
+      <div class="v-ath__g">
+        {{#if firma.autores}}
+        <p class="v-ath__p v-ath__p--1">
+          {{{firma.autores}}}
+        </p>
+        {{/if}}
+        <p class="v-ath__p v-ath__p--2">{{#if firma.lugar}}<span>{{firma.lugar}}</span>{{/if}}</p>
+      </div>
+      <time class="v-ath__p v-ath__p--3" datetime="{{creado}}">
+        {{formatDate creado}}
+        <span>Actualizado {{formatDate creado}} - {{formatTime creado}}h.</span>
+      </time>
+      <button class="v-ath__b v-ath__b--4 v-btn v-btn-i v-btn-i--l v-btn--s" aria-label="Seguir autor">
+        <span class="v-i">
+          <svg viewBox="0 0 24 24">
+            <line class="line line-1" x1="12" y1="2" x2="12" y2="22"></line>
+            <line class="line line-2" x1="2" y1="12" x2="22" y2="12"></line>
+            <path class="line line-3" d="M5 13 L10 18 L19 6"></path>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </div>
+</div>
