@@ -1,4 +1,5 @@
 {{!-- Noticia estándar: lo que va entre la cabecera y el artículo (ticker, menú de la sección y breadcrumb).
+  La sección sale de especial.json → "seccion" (core/lib/secciones.js).
   Solo maqueta: textos de ejemplo y enlaces a "#". --}}
 <div class="v-tck v-c v-tck--v2 v-tck--v2a">
   <div class="v-tck__c">
@@ -20,22 +21,16 @@
 <div class="v-hsc v-c">
   <div class="v-hsc__c">
     <div class="v-hsc__w">
-      <p class="v-hsc__t"><a href="#">España</a></p>
+      <p class="v-hsc__t"><a href="#">{{seccion.nombre}}</a></p>
+      {{#if seccion.temas.length}}
       <nav class="v-hsc__n">
         <ul class="v-hsc__u">
-          <li class="v-hsc__l"><a class="v-hsc__a" href="#">Elecciones</a></li>
-          <li class="v-hsc__l"><a class="v-hsc__a" href="#">Casa Real</a></li>
-          <li class="v-hsc__l"><a class="v-hsc__a" href="#">Castilla y León</a></li>
-          <li class="v-hsc__l"><a class="v-hsc__a" href="#">Madrid</a></li>
-          <li class="v-hsc__l"><a class="v-hsc__a" href="#">Cataluña</a></li>
-          <li class="v-hsc__l"><a class="v-hsc__a" href="#">Andalucía</a></li>
-          <li class="v-hsc__l"><a class="v-hsc__a" href="#">C. Valenciana</a></li>
-          <li class="v-hsc__l"><a class="v-hsc__a" href="#">País Vasco</a></li>
-          <li class="v-hsc__l"><a class="v-hsc__a" href="#">Galicia</a></li>
-          <li class="v-hsc__l"><a class="v-hsc__a" href="#">Aragón</a></li>
-          <li class="v-hsc__l"><a class="v-hsc__a" href="#">Baleares</a></li>
+          {{#each seccion.temas}}
+          <li class="v-hsc__l"><a class="v-hsc__a" href="#">{{this}}</a></li>
+          {{/each}}
         </ul>
       </nav>
+      {{/if}}
     </div>
   </div>
 </div>
@@ -46,7 +41,7 @@
       <div class="v-bdc__n">
         <ol class="v-bdc__u">
           <li class="v-bdc__l v-bdc__l--t1"><a class="v-bdc__a" href="#">Portada</a></li>
-          <li class="v-bdc__l"><a class="v-bdc__a" href="#">España</a></li>
+          <li class="v-bdc__l"><a class="v-bdc__a" href="#">{{seccion.nombre}}</a></li>
         </ol>
       </div>
     </div>

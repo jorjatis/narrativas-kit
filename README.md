@@ -61,6 +61,7 @@ especiales/AAAA-MM-DD-slug/
   "fecha": "2026-07-25",
   "medio": "abc",                       // medio por defecto en dev/export
   "plantilla": "visual",                // "visual" (por defecto), "standard", "foto-texto" o "esqueleto": página local donde se ven los includes
+  "seccion": "Gastronomía",             // standard/foto-texto: sección del menú y breadcrumb (core/lib/secciones.js; por defecto España)
   "medios": ["abc", "correo"],          // export --todos genera uno por medio
   "vendors": ["gsap", "ScrollTrigger"], // de core/vendors, en orden de carga
   "includePrefijo": "include-",         // "inc-" si lo prefieres

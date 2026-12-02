@@ -163,6 +163,8 @@ $mch-radio: 2px; // radio de Kraken
     min-height: 420px;
     overflow: hidden;
     background: #d3d6d1; // mismo color que la tierra del mapa (TIERRA en mapa.js) mientras carga
+    max-width: 1000px;
+    margin: 0 auto;
 
     // svh y no vh: en móvil vh cambia al mostrarse/ocultarse la barra del navegador y el mapa
     // se redimensionaba en mitad de las animaciones (salto raro al ir a Canarias)

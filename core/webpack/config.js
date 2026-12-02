@@ -17,6 +17,7 @@ const CopyWebpackPlugin = require('copy-webpack-plugin');
 const { CORE, leerEspecial, resolverMedio, etiquetaMedio, ordenMedio } = require('../lib/especial');
 const { render, dependencias } = require('../lib/render');
 const { resolverVendors } = require('../lib/vendors');
+const { resolverSeccion } = require('../lib/secciones');
 
 const CARPETAS_ASSETS = ['images', 'videos', 'audio', 'lotties', 'fonts', 'data'];
 
@@ -69,6 +70,7 @@ function crearContexto(especial, medio, { modo, base = '', vendors = [], plantil
   return {
     ...d,
     metadata: d.metadata || {},
+    seccion: resolverSeccion(d.seccion),
     medio,
     plantilla: p,
     esStandard: p === 'standard',

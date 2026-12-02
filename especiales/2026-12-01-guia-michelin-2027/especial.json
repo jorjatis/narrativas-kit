@@ -4,7 +4,8 @@
   "fecha": "2026-12-01",
   "creado": "2026-12-01T10:59:01.564Z",
   "medio": "abc",
-  "plantilla": "visual",
+  "plantilla": "foto-texto",
+  "seccion": "Gastronomía",
   "medios": [
     "abc"
   ],
@@ -15,25 +16,27 @@
   "ftp": {
     "carpeta": "guia-michelin-2027"
   },
-  "netlify": {},
+  "netlify": {
+    "abc": "narrativas-guia-michelin-2027"
+  },
   "firma": {
-    "autores": "<a href=\"#\">Nombre Apellido</a> y Narrativas ABC",
-    "lugar": "Madrid"
+    "autores": "Jorge García Gómez, Rodrigo Parrado y Hugo Garrido",
+    "lugar": false
   },
   "metadata": {
     "coverUrl": "https://picsum.photos/1200/672",
     "img": {
-      "exists": false,
+      "exists": true,
       "preArticleHeader": false,
-      "src": false,
+      "src": "https://s1.abcstatics.com/abc/www/multimedia/gastronomia/2026/12/01/mapa-1200x672.jpg",
       "figcaption": false,
       "figcaptionText": false
     },
     "infoContainer": {
       "exists": true,
       "pretitle": false,
-      "title": "Todos los restaurantes con estrella Michelin y Bib Gourmand de España",
-      "description": "Busca tu municipio o un restaurante y filtra por distinción.",
+      "title": "El mapa de todos los restaurantes con Estrellas Michelin 2027 en España",
+      "description": "Consulte los establecimientos galardonados en la última edición, incluidos los Bib Gourmand, aquellos destacados por su relación calidad-precio",
       "chevronDown": false
     }
   }
