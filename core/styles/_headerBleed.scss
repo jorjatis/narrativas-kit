@@ -1,0 +1,148 @@
+// =======================================================
+// headerBleed: intro a sangre (detrás de la cabecera) — noticia visual
+// =======================================================
+// Sube la apertura (.v-a--d-s-1, donde va el pre-article-header) hasta arriba del
+// todo, por detrás de la cabecera t3, y deja la cabecera transparente mientras no
+// está fijada (.is-fixed lo pone kraken.js al hacer scroll). Al fijarse vuelve a ser
+// la cabecera normal del medio.
+//
+// Uso en styles.scss del especial:
+//
+//   @use 'headerBleed';
+//   @include headerBleed.headerBleed;                       // valores por defecto
+//
+//   @include headerBleed.headerBleed(                       // o cambiando lo que haga falta
+//     $color: #fff,
+//     $hmb-bg: $color-medio,
+//     $fondo: linear-gradient(rgba(0, 0, 0, .45), transparent),
+//   );
+//
+// Medidas de voc26 (cabecera t3): 50px de alto + 20px de margen hasta 698px;
+// 58px + 40px desde 699px. El cintillo de suscripción (.v-h-a, 48px) se queda
+// encima con su fondo: la intro empieza debajo de él.
+
+@use 'variables' as *;
+
+// Alto de la cabecera t3 y su margin-bottom en voc26
+$hb-header-h-xs: 50px;
+$hb-header-h: 58px;
+$hb-header-mb-xs: 20px;
+$hb-header-mb: 40px;
+$hb-cintillo-h: 48px;
+
+/// @param $color         Texto e iconos de la cabecera (login, icono de la hamburguesa)
+/// @param $logo-filter   Filtro del logo. Por defecto lo deja blanco (los logos son negros).
+///                       `invert(1)` = como Mongolia; `none` = logo original
+/// @param $fondo         Fondo de la cabecera sin fijar: color o degradado
+///                       (p. ej. linear-gradient(rgba(0,0,0,.5), transparent))
+/// @param $borde-inferior  Color de la línea inferior (transparent = sin línea)
+/// @param $hmb-bg        Fondo del botón de la hamburguesa (null = sin fondo)
+/// @param $hmb-bg-hover  Fondo al pasar el ratón
+/// @param $hmb-color     Color del icono de la hamburguesa
+/// @param $login-color   Texto, borde e icono de "Iniciar sesión" (null = $color)
+/// @param $login-bg      Fondo de "Iniciar sesión" (null = sin fondo)
+/// @param $suscribete-bg / $suscribete-color   Botón "Suscríbete" (null = el del medio)
+/// @param $alto          Alto de la intro (por defecto toda la pantalla)
+/// @param $intro         Selector de la apertura que se sube
+@mixin headerBleed(
+  $color: #fff,
+  $logo-filter: brightness(0) invert(1),
+  $fondo: transparent,
+  $borde-inferior: transparent,
+  $hmb-bg: $cp1,
+  $hmb-bg-hover: $cp3,
+  $hmb-color: #fff,
+  $login-color: null,
+  $login-bg: null,
+  $suscribete-bg: null,
+  $suscribete-color: null,
+  $alto: 100svh,
+  $intro: '.v-a--d-s-1',
+) {
+  @if not $login-color { $login-color: $color; }
+  @if not $hmb-bg { $hmb-bg: transparent; }
+  @if not $hmb-bg-hover { $hmb-bg-hover: $hmb-bg; }
+  @if not $login-bg { $login-bg: transparent; }
+
+  // ---------------------------------------------------- cabecera
+  body .v-h--t3 {
+    &:not(.is-fixed) {
+      .v-h__c {
+        background: $fondo;
+        border-bottom-color: $borde-inferior;
+      }
+
+      // Barra de progreso de lectura (en mobile voc26 la pinta siempre): solo al fijarse
+      .v-hpr {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      // Logo
+      .v-log--1 .v-log__i {
+        filter: $logo-filter;
+      }
+
+      // Hamburguesa
+      .v-h__w--1 .v-hmb {
+        box-sizing: content-box;
+        background: $hmb-bg;
+
+        &:hover {
+          background: $hmb-bg-hover;
+        }
+
+        svg {
+          fill: $hmb-color;
+        }
+      }
+
+      // Iniciar sesión
+      .v-h__w--3 .v-btn--2 {
+        color: $login-color;
+        border-color: $login-color;
+        background: $login-bg;
+
+        &:hover {
+          opacity: .7;
+        }
+
+        .v-i svg {
+          fill: $login-color;
+        }
+      }
+
+      // Suscríbete
+      @if $suscribete-bg or $suscribete-color {
+        .v-h__w--3 .v-btn--1 {
+          @if $suscribete-bg {
+            background: $suscribete-bg;
+            border-color: $suscribete-bg;
+          }
+          @if $suscribete-color {
+            color: $suscribete-color;
+          }
+        }
+      }
+    }
+  }
+
+  // ---------------------------------------------------- intro
+  // Se sube lo que ocupa la cabecera + su margin-bottom.
+  body .v-w #{$intro} {
+    min-height: 0;
+    height: $alto;
+    margin-top: -($hb-header-h-xs + $hb-header-mb-xs);
+
+    @media (min-width: $screen-xs) {
+      margin-top: -($hb-header-h + $hb-header-mb);
+    }
+  }
+
+  // Con el cintillo de suscripción encima, la intro empieza debajo de él
+  body .v-h-a ~ .v-w #{$intro} {
+    @media (max-width: $screen-sm) {
+      height: calc(#{$alto} - #{$hb-cintillo-h});
+    }
+  }
+}

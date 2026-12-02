@@ -1,0 +1,11 @@
+// Variables del kit y del medio ($color-medio, $grupo, fuentes, breakpoints…)
+@use 'kit';
+@use 'variables' as *;
+@use 'headerBleed';
+
+// Componentes propios
+@use 'components/pre-article-header';
+@use 'components/scroll-indicator';
+@use 'components/scrolly';
+
+@include headerBleed.headerBleed;

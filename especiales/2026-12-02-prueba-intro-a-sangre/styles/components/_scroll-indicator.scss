@@ -1,0 +1,114 @@
+@use 'variables' as *;
+
+// body:has(.v-h-a) {
+//   .scr-ind {
+//     @media (max-width: $screen-xs) {
+//       height: calc(100dvh - 98px);
+//     }
+
+//     @media (min-width: $screen-xs) and (max-width: $screen-sm) {
+//       height: calc(100dvh - 106px);
+//     }
+//   }
+// }
+
+.scr-ind {
+  position: absolute;
+  width: 100%;
+  height: 100svh;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s ease, visibility .3s ease;
+
+  &.is-visible {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  &__c {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding-bottom: 12px;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .55)) drop-shadow(0 0 8px rgba(0, 0, 0, .35));
+
+    @media (min-width: $screen-xs) {
+      gap: 12px;
+      padding-bottom: 24px;
+    }
+  }
+
+  &__m {
+    position: relative;
+    display: block;
+    width: 16px;
+    height: 24px;
+    border: 2px solid $cb2;
+    border-radius: 16px;
+
+    @media (min-width: $screen-xs) {
+      width: 20px;
+      height: 30px;
+    }
+  }
+
+  &__w {
+    position: absolute;
+    top: 3px;
+    left: 50%;
+    width: 3px;
+    height: 6px;
+    border-radius: 999px;
+    background: $cb2;
+    transform: translateX(-50%);
+    animation: scroll-wheel 1.6s ease-in-out infinite;
+  }
+
+  &__txt {
+    font-family: $mcr;
+    font-size: 12px;
+    text-align: center;
+    color: $cb2;
+  }
+}
+
+@keyframes scroll-wheel {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  70% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(5px);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scr-ind {
+    transition: none;
+
+    &__w {
+      animation: none;
+    }
+  }
+}
+

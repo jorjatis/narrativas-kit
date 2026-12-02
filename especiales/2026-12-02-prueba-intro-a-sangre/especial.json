@@ -1,0 +1,41 @@
+{
+  "titulo": "Prueba intro a sangre",
+  "slug": "prueba-intro-a-sangre",
+  "fecha": "2026-12-02",
+  "creado": "2026-12-02T12:18:38.054Z",
+  "medio": "abc",
+  "plantilla": "visual",
+  "medios": [
+    "abc"
+  ],
+  "vendors": [
+    "gsap",
+    "ScrollTrigger"
+  ],
+  "includePrefijo": "include-",
+  "ftp": {
+    "carpeta": "prueba-intro-a-sangre"
+  },
+  "netlify": {},
+  "firma": {
+    "autores": "<a href=\"#\">Nombre Apellido</a> y Narrativas ABC",
+    "lugar": "Madrid"
+  },
+  "metadata": {
+    "coverUrl": "https://picsum.photos/1200/672",
+    "img": {
+      "exists": true,
+      "preArticleHeader": true,
+      "src": false,
+      "figcaption": false,
+      "figcaptionText": false
+    },
+    "infoContainer": {
+      "exists": true,
+      "pretitle": false,
+      "title": "Prueba intro a sangre",
+      "description": "Entradilla del especial.",
+      "chevronDown": false
+    }
+  }
+}

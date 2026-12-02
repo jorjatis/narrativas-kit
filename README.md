@@ -125,3 +125,22 @@ En la configuración de ai2html pon `image_source_path: images/ai2html/` y deja 
 ## Vendors
 
 Están una sola vez en `core/vendors`. Para actualizar una librería, sustituye el fichero ahí. Las carpetas (`three`, `lil-gui`) y los módulos ESM se copian pero no llevan `<script>`: se importan desde tu código.
+
+## headerBleed: intro a sangre (detrás de la cabecera)
+
+Por defecto la apertura de la noticia visual ocupa el alto de pantalla menos la cabecera (58px desktop / 50px hasta 698px). Para subirla hasta arriba, por detrás de una cabecera transparente (logo en blanco, hamburguesa con fondo, "Iniciar sesión" en blanco…), en `styles.scss` del especial:
+
+```scss
+@use 'kit';
+@use 'variables' as *;
+@use 'headerBleed';
+// …resto de @use
+
+@include headerBleed.headerBleed(
+  $color: #fff,                 // login e iconos
+  $hmb-bg: $cp1,                // fondo de la hamburguesa (null = sin fondo)
+  $fondo: linear-gradient(rgba(0, 0, 0, .35), transparent),  // fondo de la cabecera sin fijar
+);
+```
+
+Todos los parámetros (logo, bordes, hover, botón Suscríbete, alto, selector…) están documentados en `core/styles/_headerBleed.scss`. Cuando la cabecera se fija al hacer scroll (`.is-fixed`) vuelve a ser la del medio. El cintillo de suscripción, si está, se queda encima y la intro empieza debajo. Ejemplo: `especiales/2026-12-02-prueba-intro-a-sangre`.
