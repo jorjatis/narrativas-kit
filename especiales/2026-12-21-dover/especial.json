@@ -1,0 +1,41 @@
+{
+  "titulo": "Dover",
+  "slug": "dover",
+  "fecha": "2026-12-21",
+  "creado": "2026-12-21T09:58:04.905Z",
+  "medio": "abc",
+  "plantilla": "visual",
+  "medios": [
+    "abc"
+  ],
+  "vendors": [
+    "gsap",
+    "ScrollTrigger"
+  ],
+  "includePrefijo": "include-",
+  "ftp": {
+    "carpeta": "dover"
+  },
+  "netlify": {},
+  "firma": {
+    "autores": "<a href=\"#\">Nombre Apellido</a> y Narrativas ABC",
+    "lugar": "Madrid"
+  },
+  "metadata": {
+    "coverUrl": "https://picsum.photos/1200/672",
+    "img": {
+      "exists": true,
+      "preArticleHeader": true,
+      "src": false,
+      "figcaption": false,
+      "figcaptionText": false
+    },
+    "infoContainer": {
+      "exists": true,
+      "pretitle": false,
+      "title": "Dover",
+      "description": "Entradilla del especial.",
+      "chevronDown": false
+    }
+  }
+}
