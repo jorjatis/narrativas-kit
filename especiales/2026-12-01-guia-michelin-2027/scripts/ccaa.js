@@ -2,6 +2,7 @@
  * Comunidades autónomas para el mapa → assets/data/ccaa.json
  *   - comunidades: polígonos (para las fronteras)
  *   - etiquetas:   un punto por comunidad, dentro de su polígono más grande (para el nombre)
+ *                  n = rótulo en castellano (mapa.hbs) · o = denominación oficial del Estatuto (mapa-2.hbs)
  *
  *   node ccaa.js        (fuente: scripts/fuentes/comunidades_autonomas.geojson)
  * Solo hay que volver a ejecutarlo si cambia el GeoJSON de origen.
@@ -20,6 +21,15 @@ const ROTULO = {
   'Comunidad de Madrid': 'Madrid',
   'Región de Murcia': 'Murcia',
   'Castilla-La Mancha': 'Castilla-La Mancha',
+};
+
+// Denominación oficial según el Estatuto de Autonomía, cuando no coincide con el rótulo en castellano
+// (el resto de comunidades se llaman igual en las dos versiones)
+const OFICIAL = {
+  'Cataluña': 'Catalunya',
+  'Comunidad Valenciana': 'Comunitat Valenciana',
+  Baleares: 'Illes Balears',
+  'País Vasco': 'Euskadi',
 };
 
 const poligonos = (g) => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates);
@@ -85,7 +95,8 @@ for (const f of geo.features) {
   comunidades.push({ type: 'Feature', properties: { n: nombre }, geometry: f.geometry });
   polis.forEach((p) => huecos.push(p[0]));
   const mayor = polis.reduce((a, b) => (area(b[0]) > area(a[0]) ? b : a));
-  etiquetas.push({ type: 'Feature', properties: { n: ROTULO[nombre] || nombre }, geometry: { type: 'Point', coordinates: puntoRotulo(mayor[0]) } });
+  const n = ROTULO[nombre] || nombre;
+  etiquetas.push({ type: 'Feature', properties: { n, o: OFICIAL[nombre] || n }, geometry: { type: 'Point', coordinates: puntoRotulo(mayor[0]) } });
 }
 
 fs.writeFileSync(SALIDA, JSON.stringify({
@@ -93,4 +104,4 @@ fs.writeFileSync(SALIDA, JSON.stringify({
   etiquetas: { type: 'FeatureCollection', features: etiquetas },
 }));
 console.log(`💾 ${path.relative(process.cwd(), SALIDA)} · ${comunidades.length} comunidades · ${huecos.length} polígonos`);
-etiquetas.forEach((e) => console.log(`   ${e.properties.n}: ${e.geometry.coordinates.join(', ')}`));
+etiquetas.forEach((e) => console.log(`   ${e.properties.n}${e.properties.o !== e.properties.n ? ` / ${e.properties.o}` : ''}: ${e.geometry.coordinates.join(', ')}`));

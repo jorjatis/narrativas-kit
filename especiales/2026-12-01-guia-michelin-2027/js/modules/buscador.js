@@ -34,7 +34,7 @@ export function crearBuscador(raiz, indice, { onLugar, onRestaurante }) {
     }
     let i = 0;
     // dcha: iconos a la derecha (estrellas del restaurante, tantas como tenga)
-    const op = (it, dcha, sub) => `<li class="v-mch__opt" role="option" id="v-mch-opt-${i}" data-i="${i++}" aria-selected="false">
+    const op = (it, dcha, sub) => `<li class="v-mch__opt" role="option" id="${lista.id}-opt-${i}" data-i="${i++}" aria-selected="false">
         <span class="v-mch__opt-t"><span class="v-mch__opt-n">${resaltar(it.nombre, q)}</span><span class="v-mch__opt-s">${escaparHTML(sub)}</span></span>${dcha}</li>`;
     let html = '';
     if (lugares.length) {

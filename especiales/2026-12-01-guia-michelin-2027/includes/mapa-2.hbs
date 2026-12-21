@@ -1,0 +1,9 @@
+{{!--
+  Versión 2 del mapa de la Guía Michelin, con la toponimia oficial. Sale como include-mapa-2.html.
+  - Es el mismo marcado que includes/mapa.hbs; solo cambian los nombres:
+      · Comunidades con la denominación de su Estatuto: Catalunya, Comunitat Valenciana, Illes Balears, Euskadi
+        (assets/data/ccaa.json → propiedad "o", generada con scripts/ccaa.js).
+      · Ciudades del mapa base con su nombre local (Girona, Lleida, Ourense, Donostia…) en vez del castellano.
+  - sufijo="-2": ids distintos para que pueda convivir en la misma página que el include del mapa 1.
+--}}
+{{> includes/mapa toponimia="oficial" sufijo="-2" }}

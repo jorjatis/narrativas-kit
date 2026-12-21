@@ -35,6 +35,9 @@ async function cargar(url) {
 }
 
 export async function iniciarMapa(raiz) {
+  // data-mch-toponimia="oficial" (include mapa-2): comunidades y ciudades con su nombre oficial (Catalunya, Girona…)
+  // en lugar del castellano (Cataluña, Gerona…)
+  const oficial = raiz.dataset.mchToponimia === 'oficial';
   const cont = raiz.querySelector('.v-mch__map');
   const err = raiz.querySelector('.v-mch__err');
   anclarAlTocar(raiz);
@@ -252,7 +255,7 @@ export async function iniciarMapa(raiz) {
       source: 'mch-ccaa-rotulos',
       maxzoom: 7.5,
       layout: {
-        'text-field': ['get', 'n'],
+        'text-field': ['get', oficial ? 'o' : 'n'],
         'text-font': ['Noto Sans Regular'],
         'text-size': ['interpolate', ['linear'], ['zoom'], 4, 9, 7, 12],
         'text-transform': 'uppercase',
@@ -275,14 +278,17 @@ export async function iniciarMapa(raiz) {
     // map.isStyleLoaded() también espera a las teselas: aquí basta con que el estilo esté parseado
     if (capasListas || !map.style?._loaded) return;
     capasListas = true;
-    // Etiquetas del mapa base en español cuando existan
+    // Etiquetas del mapa base: en español cuando existan o, en la versión oficial, el nombre local en alfabeto latino
+    const nombre = oficial
+      ? ['coalesce', ['get', 'name:latin'], ['get', 'name']]
+      : ['coalesce', ['get', 'name:es'], ['get', 'name:latin'], ['get', 'name']];
     for (const l of map.getStyle().layers) {
       // Solo las etiquetas de nombre: las placas de carretera usan "ref" y se quedaban vacías
       // (primero el tipo: pedir text-field a una capa sin layout, como el fondo, lanza un error)
       if (l.type !== 'symbol') continue;
       const tf = map.getLayoutProperty(l.id, 'text-field');
       if (tf && /name/.test(JSON.stringify(tf))) {
-        map.setLayoutProperty(l.id, 'text-field', ['coalesce', ['get', 'name:es'], ['get', 'name:latin'], ['get', 'name']]);
+        map.setLayoutProperty(l.id, 'text-field', nombre);
       }
     }
     pintarFondo();

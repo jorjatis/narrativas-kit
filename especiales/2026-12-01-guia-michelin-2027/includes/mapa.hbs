@@ -4,35 +4,36 @@
   - Estrella oficial: assets/images/michelin/michelin-star.svg (la pinta el JS); siluetas en assets/images/siluetas/.
   - JS: js/modules/mapa.js (MapLibre GL, vendor "maplibre-gl") · teselas OpenFreeMap.
   - Marcado Kraken: checkboxes y buscador v-frm (landing-form), cerrar v-x.
+  - Lo reutiliza includes/mapa-2.hbs con toponimia="oficial" y sufijo="-2" (ids distintos si conviven en la página).
 --}}
 <div class="v-c-cmp v-c-cmp--xl">
-  <div class="v-mch" data-mch>
+  <div class="v-mch" data-mch{{#if toponimia}} data-mch-toponimia="{{toponimia}}"{{/if}}>
     {{!-- Filtros: checkboxes de Kraken (landing-form). Las estrellas las pinta el JS en .v-mch__est.
          El texto de 1/2/3 estrellas solo se ve en desktop (en móvil queda para lectores de pantalla). --}}
-    <form class="v-frm v-mch__flts" action="#" aria-labelledby="v-mch-ley">
-      <p class="v-mch__ley" id="v-mch-ley">Selecciona una o varias opciones:</p>
+    <form class="v-frm v-mch__flts" action="#" aria-labelledby="v-mch{{sufijo}}-ley">
+      <p class="v-mch__ley" id="v-mch{{sufijo}}-ley">Selecciona una o varias opciones:</p>
       <div class="v-frm__c">
         <div class="v-frm__w">
           <div class="v-frm__g v-frm__g--t1 v-mch__ops">
             <div class="v-frm__r v-mch__op">
-              <input type="checkbox" class="v-frm__o v-frm__o--t2" id="v-mch-d1" value="1" checked>
-              <label class="v-frm__l" for="v-mch-d1"><span class="v-mch__est" data-d="1" data-n="1"></span><span class="v-mch__op-t v-mch__op-t--m">1 Estrella</span></label>
+              <input type="checkbox" class="v-frm__o v-frm__o--t2" id="v-mch{{sufijo}}-d1" value="1" checked>
+              <label class="v-frm__l" for="v-mch{{sufijo}}-d1"><span class="v-mch__est" data-d="1" data-n="1"></span><span class="v-mch__op-t v-mch__op-t--m">1 Estrella</span></label>
             </div>
             <div class="v-frm__r v-mch__op">
-              <input type="checkbox" class="v-frm__o v-frm__o--t2" id="v-mch-d2" value="2" checked>
-              <label class="v-frm__l" for="v-mch-d2"><span class="v-mch__est" data-d="2" data-n="2"></span><span class="v-mch__op-t v-mch__op-t--m">2 Estrellas</span></label>
+              <input type="checkbox" class="v-frm__o v-frm__o--t2" id="v-mch{{sufijo}}-d2" value="2" checked>
+              <label class="v-frm__l" for="v-mch{{sufijo}}-d2"><span class="v-mch__est" data-d="2" data-n="2"></span><span class="v-mch__op-t v-mch__op-t--m">2 Estrellas</span></label>
             </div>
             <div class="v-frm__r v-mch__op">
-              <input type="checkbox" class="v-frm__o v-frm__o--t2" id="v-mch-d3" value="3" checked>
-              <label class="v-frm__l" for="v-mch-d3"><span class="v-mch__est" data-d="3" data-n="3"></span><span class="v-mch__op-t v-mch__op-t--m">3 Estrellas</span></label>
+              <input type="checkbox" class="v-frm__o v-frm__o--t2" id="v-mch{{sufijo}}-d3" value="3" checked>
+              <label class="v-frm__l" for="v-mch{{sufijo}}-d3"><span class="v-mch__est" data-d="3" data-n="3"></span><span class="v-mch__op-t v-mch__op-t--m">3 Estrellas</span></label>
             </div>
             <div class="v-frm__r v-mch__op">
-              <input type="checkbox" class="v-frm__o v-frm__o--t2" id="v-mch-db" value="b">
-              <label class="v-frm__l" for="v-mch-db"><span class="v-mch__est" data-d="b" data-n="1"></span><span class="v-mch__op-t">Bib Gourmand</span></label>
+              <input type="checkbox" class="v-frm__o v-frm__o--t2" id="v-mch{{sufijo}}-db" value="b">
+              <label class="v-frm__l" for="v-mch{{sufijo}}-db"><span class="v-mch__est" data-d="b" data-n="1"></span><span class="v-mch__op-t">Bib Gourmand</span></label>
             </div>
             <div class="v-frm__r v-mch__op v-mch__op--nv">
-              <input type="checkbox" class="v-frm__o v-frm__o--t2" id="v-mch-nv" value="nv" disabled>
-              <label class="v-frm__l" for="v-mch-nv" title="Disponible tras la gala"><span class="v-mch__est" data-d="n" data-n="1"></span><span class="v-mch__op-t">Novedades</span></label>
+              <input type="checkbox" class="v-frm__o v-frm__o--t2" id="v-mch{{sufijo}}-nv" value="nv" disabled>
+              <label class="v-frm__l" for="v-mch{{sufijo}}-nv" title="Disponible tras la gala"><span class="v-mch__est" data-d="n" data-n="1"></span><span class="v-mch__op-t">Novedades</span></label>
             </div>
             {{!-- Restablecer: vuelve a los filtros de inicio (1, 2 y 3 Estrellas). Botón de Kraken con icono a la izquierda. --}}
             <button class="v-btn v-btn--s v-btn-i v-btn-i--l v-mch__rst v-btn-d" type="button" data-mch-rst disabled>
@@ -48,13 +49,13 @@
       <form class="v-frm v-mch__frm" role="search" action="#" autocomplete="off">
         <div class="v-frm__s v-mch__sch">
           <span class="v-f-i v-f-i--l" data-mch-ico="buscar"></span>
-          <label class="v-mch__sr" for="v-mch-q">Busca un municipio o restaurante</label>
-          <input class="v-frm__i v-mch__q" id="v-mch-q" type="text" inputmode="search"
+          <label class="v-mch__sr" for="v-mch{{sufijo}}-q">Busca un municipio o restaurante</label>
+          <input class="v-frm__i v-mch__q" id="v-mch{{sufijo}}-q" type="text" inputmode="search"
             placeholder="Busca un municipio o restaurante"
-            role="combobox" aria-expanded="false" aria-controls="v-mch-res" aria-autocomplete="list">
+            role="combobox" aria-expanded="false" aria-controls="v-mch{{sufijo}}-res" aria-autocomplete="list">
           <button class="v-x v-mch__clr" type="button" aria-label="Borrar búsqueda" hidden><svg width="24" height="24" aria-hidden="true"><path d="M12.0006 13.0635L8.75438 16.3095C8.60954 16.4545 8.43396 16.5254 8.22763 16.522C8.02113 16.5189 7.84546 16.4449 7.70063 16.3C7.55579 16.1552 7.48338 15.978 7.48338 15.7683C7.48338 15.5586 7.55579 15.3814 7.70063 15.2365L10.9371 12L7.69113 8.7788C7.54613 8.63396 7.47529 8.45671 7.47863 8.24705C7.48179 8.03755 7.55579 7.86038 7.70063 7.71555C7.84546 7.57055 8.02271 7.49805 8.23238 7.49805C8.44204 7.49805 8.6193 7.57055 8.76413 7.71555L12.0006 10.9615L15.2219 7.71555C15.3667 7.57055 15.5423 7.49805 15.7486 7.49805C15.9551 7.49805 16.1308 7.57055 16.2756 7.71555C16.4308 7.87055 16.5084 8.0503 16.5084 8.2548C16.5084 8.4593 16.4308 8.63396 16.2756 8.7788L13.0391 12L16.2851 15.2463C16.4301 15.3911 16.5026 15.5667 16.5026 15.773C16.5026 15.9795 16.4301 16.1552 16.2851 16.3C16.1301 16.4552 15.9504 16.5328 15.7459 16.5328C15.5414 16.5328 15.3667 16.4552 15.2219 16.3L12.0006 13.0635Z"/></svg></button>
         </div>
-        <div class="v-mch__res" id="v-mch-res" role="listbox" aria-label="Resultados" hidden></div>
+        <div class="v-mch__res" id="v-mch{{sufijo}}-res" role="listbox" aria-label="Resultados" hidden></div>
       </form>
 
       <button class="v-mch__can" type="button" aria-label="Ver Canarias"></button>
