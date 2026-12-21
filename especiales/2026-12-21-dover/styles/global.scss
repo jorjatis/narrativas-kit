@@ -13,3 +13,17 @@
     }
   }
 }
+
+// Con el cintillo de suscripción (48px, solo por debajo de desktop) voc26 no lo descuenta
+// del alto de la apertura y el indicador de scroll queda fuera de la pantalla
+body .v-h-a ~ .v-w .v-a--d-s-1 {
+  min-height: calc(100svh - 98px);
+
+  @media (min-width: $screen-xs) {
+    min-height: calc(100svh - 106px);
+  }
+
+  @media (min-width: $screen-sm) {
+    min-height: auto;
+  }
+}

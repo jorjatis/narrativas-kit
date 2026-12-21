@@ -1,13 +1,40 @@
+@use 'sass:list';
+@use 'sass:math';
 @use 'variables' as *;
 
-$entrada: 1s cubic-bezier(.22, 1, .36, 1) .3s; // duración, curva y retardo
+$pila: (
+  (.86, math.div(1060, 795), -.05, .01, -6deg),
+  (.86, math.div(1060, 795), .05, -.01, 5deg),
+  (.8, math.div(922, 762), -.05, -.01, -4deg),
+  (.8, math.div(926, 780), .06, .01, 6deg),
+  (1.12, math.div(1060, 460), -.01, 0, -5deg),
+  (1.08, math.div(1060, 571), .01, 0, 3deg),
+  (.94, math.div(900, 598), -.04, .01, -4deg),
+  (.86, math.div(1060, 795), .04, -.01, 4deg)
+);
+
+$rasgado: ((0, 0), (.4, 14%), (.3, 24%), (.8, 38%), (.7, 50%), (1.25, 64%), (1.15, 74%), (1.65, 88%), (1.8, 100%));
+
+@function ripPolygon($points) {
+  $width: list.nth(list.nth($points, -1), 1);
+  $polygon: list.append((), 0 0, $separator: comma);
+
+  @each $x, $y in $points {
+    $polygon: list.append(
+      $polygon,
+      calc((100% + var(--ripPaperHeight) * #{$width}) * var(--rip) + var(--ripPaperHeight) * #{$x - $width}) $y,
+      $separator: comma
+    );
+  }
+
+  @return list.append($polygon, 0 100%, $separator: comma);
+}
 
 .v-preh {
   position: relative;
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: $cb1;
 
   .scr-ind {
     height: 100%;
@@ -19,70 +46,214 @@ $entrada: 1s cubic-bezier(.22, 1, .36, 1) .3s; // duración, curva y retardo
     align-items: center;
     justify-content: center;
     max-width: 977px;
-    width: 977px;
+    width: 100%;
     height: 100%;
     margin: 0 auto;
   }
 }
 
 .dover-preh {
+  --pileGutter: 20px;
+  --pileMaxWidth: calc((100vw - var(--pileGutter) * 2) / 1.18);
+  --mainPhotoWidth: min(var(--pileMaxWidth), 56svh);
+  --logoFontSize: 27vw;
+  --logoOverlap: .26;
+  --ripPaperHeight: 32px;
+  --navHeight: 50px;
+  --rip: 1;
+  min-height: 100svh;
+  background: $cb1 url('images/dover-grano.webp') 0 0 / 300px;
 
-  .dover-logo,
-  .dover-box {
-    opacity: 0;
+  @media (min-width: $screen-xs) {
+    --mainPhotoWidth: min(600px, 121svh - 450px);
+    --logoFontSize: min(27vw, 220px);
+    --logoOverlap: .38;
+    --ripPaperHeight: 60px;
+    --navHeight: 58px;
+  }
 
-    body.is-ready & {
-      opacity: 1;
-      transition: opacity .8s ease;
+  @media (min-width: $screen-sm) {
+    --mainPhotoWidth: min(680px, 121svh - 415px);
+    --logoFontSize: min(280px, 34svh);
+  }
+
+  @media (min-width: $screen-sm) and (max-height: 760px) {
+    --mainPhotoWidth: calc(121svh - 372px);
+  }
+
+  &::after {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    z-index: 6;
+    height: var(--ripPaperHeight);
+    background: url('images/dover-papel-roto.webp') 50% 100% / auto 100% repeat-x;
+    clip-path: polygon(ripPolygon($rasgado));
+    visibility: hidden;
+  }
+
+  &.is-on::after {
+    visibility: visible;
+  }
+
+  body:not(.is-ready) &::after {
+    animation: dover-preh-on 0s 5s forwards;
+  }
+
+  .scr-ind__c {
+    padding-bottom: calc(var(--ripPaperHeight) + 2px);
+  }
+
+  body .v-h-a ~ .v-w & {
+    min-height: calc(100svh - 48px);
+
+    @media (min-width: $screen-sm) {
+      min-height: 100svh;
     }
   }
 
-  .dover-logo {
-    margin-top: -60px;
-    animation: slide-up $entrada both;
-    --from: 60px;
+  &__c {
+    position: relative;
+    isolation: isolate;
+    min-height: inherit;
+    padding: calc(var(--navHeight) + 12px) 0 calc(var(--ripPaperHeight) + 70px);
+    visibility: hidden;
+
+    .is-on & {
+      visibility: visible;
+    }
   }
 
-  .dover-logo-txt {
+  body:not(.is-ready) &__c {
+    animation: dover-preh-on 0s 5s forwards;
+  }
+
+  &__logo {
+    position: relative;
+    max-width: 100%;
+  }
+
+  &__txt {
+    display: block;
     font-family: $atsi;
-    font-size: 280px;
-    line-height: 287px;
+    font-size: var(--logoFontSize);
+    line-height: 1.025;
     text-align: center;
     text-transform: uppercase;
-    letter-spacing: -1.4px;
+    white-space: nowrap;
+    letter-spacing: -.005em;
     color: $cb3;
+    will-change: transform;
   }
 
-  .dover-box {
-    margin-top: -120px;
-    animation: slide-up $entrada both;
-    --from: 120px;
+  &__cuts {
+    --width: 64vw;
+    --upAnim: .03;
+    position: absolute;
+    bottom: calc(var(--logoFontSize) * var(--logoOverlap) + var(--width) * var(--upAnim));
+    left: calc(50% - var(--width) / 2);
+    z-index: 1;
+    width: var(--width);
+    aspect-ratio: 495 / 145;
+    visibility: hidden;
+
+    @media (min-width: $screen-xs) {
+      --width: 495px;
+      --upAnim: -.03;
+    }
+
+    i {
+      position: absolute;
+      top: -2.4%;
+      left: calc((var(--c) * 96 - 10) / 495 * 100%);
+      width: calc(131 / 495 * 100%);
+      aspect-ratio: 131 / 152;
+      background: url('images/dover-letras.webp') calc(var(--c) * 25%) calc(var(--disco, 0) * 100% / 7) / 500% 800% no-repeat;
+
+      @for $n from 1 through 5 {
+        &:nth-child(#{$n}) {
+          --c: #{$n - 1};
+        }
+      }
+    }
   }
 
-  .dover-img {
-    max-width: 608px;
-    width: 100%;
-    margin: 0 auto;
+  &__pile {
+    position: relative;
+    width: var(--mainPhotoWidth);
+    margin-top: calc(var(--logoFontSize) * var(--logoOverlap) * -1);
   }
 
-  .dover-subtitle {
+  &__p {
+    position: absolute;
+    z-index: 2;
     display: block;
-    max-width: 534px;
-    width: 100%;
-    margin: 0 auto;
-    margin-top: -32px;
+    filter: drop-shadow(0 4px 14px rgba(0, 0, 0, .6));
+
+    @each $w, $prop, $x, $y, $r in $pila {
+      &:nth-child(#{list.index($pila, ($w, $prop, $x, $y, $r))}) {
+        top: calc(50% + var(--mainPhotoWidth) * #{$y - math.div($w, $prop) * .5});
+        left: calc(var(--mainPhotoWidth) * #{(1 - $w) * .5 + $x});
+        width: calc(var(--mainPhotoWidth) * #{$w});
+        transform: rotate($r);
+      }
+    }
+
+    &--last {
+      position: relative;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  &__sub {
+    position: relative;
+    z-index: 5;
+    display: block;
+    max-width: 390px;
+    margin-top: -16px;
+    padding: 0 20px;
     font-family: $atl;
-    font-size: 24px;
-    line-height: 30px;
+    font-size: 18px;
+    line-height: 24px;
     letter-spacing: -.12px;
     text-align: center;
     color: $cb3;
-    animation: slide-up $entrada both;
-    --from: 32px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .9), 0 0 6px rgba(0, 0, 0, .8), 0 0 16px rgba(0, 0, 0, .7);
+    will-change: transform; 
+
+    @media (min-width: $screen-xs) {
+      max-width: 534px;
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 30px 60px;
+      z-index: -1;
+      background: rgba(0, 0, 0, .6);
+      box-shadow: 0 0 34px 30px rgba(0, 0, 0, .6);
+    }
+
+    @media (min-width: $screen-xs) {
+      padding: 0;
+      font-size: 22px;
+      line-height: 28px;
+    }
+
+    @media (min-width: $screen-sm) and (max-height: 760px) {
+      max-width: 660px;
+    }
   }
 }
 
-@keyframes slide-up {
-  from { transform: translateY(var(--from)); }
-  to { transform: none; }
+@keyframes dover-preh-on {
+  to { visibility: visible; }
 }

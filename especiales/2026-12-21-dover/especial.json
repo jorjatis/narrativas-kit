@@ -16,7 +16,9 @@
   "ftp": {
     "carpeta": "dover"
   },
-  "netlify": {},
+  "netlify": {
+    "abc": "narrativas-dover"
+  },
   "firma": {
     "autores": "<a href=\"#\">Nombre Apellido</a> y Narrativas ABC",
     "lugar": "Madrid"

@@ -1,17 +1,12 @@
-/**
- * Indicador "Desliza hacia abajo": visible al inicio de la página; se oculta al hacer scroll
- * y reaparece al volver arriba.
- * El marcado está en partials/scroll-indicator.hbs (se usa dentro de pre-article-header).
- */
-export function initScrollIndicator({ selector = '.scr-ind', umbral = 40 } = {}) {
-  const indicadores = [...document.querySelectorAll(selector)];
-  if (!indicadores.length) return;
+export function initScrollIndicator({ selector = '.scr-ind', threshold = 40 } = {}) {
+  const indicators = [...document.querySelectorAll(selector)];
+  if (!indicators.length) return;
 
-  const actualizar = () => {
-    const visible = window.scrollY < umbral;
-    indicadores.forEach((el) => el.classList.toggle('is-visible', visible));
+  const update = () => {
+    const visible = window.scrollY < threshold;
+    indicators.forEach((el) => el.classList.toggle('is-visible', visible));
   };
 
-  actualizar();
-  window.addEventListener('scroll', actualizar, { passive: true });
+  update();
+  window.addEventListener('scroll', update, { passive: true });
 }

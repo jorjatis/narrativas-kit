@@ -1,0 +1,86 @@
+@use 'variables' as *;
+
+.dover-photo-grid {
+  --gap: 5px;
+  padding: 0 20px;
+
+  @media (min-width: $screen-xs) {
+    --gap: 12px;    
+  }
+
+  &__f {
+    display: grid;
+    grid-template-columns: 41.83fr 58.17fr;
+    align-items: end;
+    gap: var(--gap);
+    max-width: 779px;
+    margin: 0 auto;
+
+    @media (min-width: $screen-xs) {
+      grid-template-columns: 335fr 432fr;
+    }
+
+    @media (min-width: $screen-sm) {
+      position: relative;
+      left: 6px;
+    }
+  }
+
+  &__col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    min-width: 0;
+
+    &--l {
+      align-items: flex-end;
+    }
+
+    &--r {
+      align-items: flex-start;
+    }
+  }
+
+  &__b {
+    display: block;
+    width: 100%;
+
+    &--1 {
+      width: calc(100% * 255 / 335);
+    }
+
+    &--5 {
+      width: calc(100% * 260 / 335);
+    }
+
+    &--2,
+    &--6 {
+      width: calc(100% * 340 / 432);
+    }
+  }
+
+  &__b {
+    transition: opacity .3s;
+  }
+
+  @media (hover: hover) {
+    &__f:has(.dover-photo-grid__b:hover) &__b:not(:hover) {
+      opacity: .7;
+    }
+  }
+
+  &__f:has(.dover-photo-grid__b:focus-visible) &__b:not(:focus-visible, :hover) {
+    opacity: .7;
+  }
+
+  .v-fc {
+    grid-column: 1 / -1;
+    margin-top: 0;
+    text-align: right;
+
+    @media (min-width: $screen-xs) {
+      grid-column: 2;
+      width: calc(100% * 340 / 432);
+    }
+  }
+}

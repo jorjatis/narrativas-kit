@@ -8,6 +8,7 @@ Guía para agentes que trabajen en este repo. Ver README.md para el uso.
 - Nada específico de un medio se escribe a mano en plantillas, SCSS o JS: sale de `medios.js` (`medio.*` en HBS, `$color-medio`/`$grupo`/`$tema` en SCSS, `MEDIO` en JS).
 - Lo que va al CMS son los ficheros de `includes/`. Deben ser autocontenidos: sin dependencias de `content.hbs`, rutas de recursos como `images/…` (el export las hace absolutas).
 - El JS se escribe en módulos ES; `js/main.js` arranca con `onReady(initAll)` de `@core/js/ready`. Las librerías de `core/vendors` son globales (`gsap`, `ScrollTrigger`, `d3`, `lottie`…) y se declaran en `especial.json → vendors`.
+- Todo JS que se cree en un especial se documenta, en el mismo cambio, en `especiales/<fecha-slug>/JS.md` (uno por especial, en español, una sección por fichero): para qué sirve, marcado que necesita, constantes ajustables, qué hace cada función y qué clases y variables CSS toca. Si se modifica ese JS, se actualiza su sección. Modelo: `especiales/2026-12-21-dover/JS.md`.
 - SCSS: cada parcial empieza con `@use 'variables' as *;`. `styles.scss` del especial empieza con `@use 'kit';`.
 
 ## Sistema de diseño: Kraken (obligatorio)
