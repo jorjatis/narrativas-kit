@@ -1,7 +1,9 @@
 // Variables del kit y del medio ($color-medio, $grupo, fuentes, breakpoints…)
 @use 'kit';
 
+// Globales
+@use 'global';
+
 // Componentes propios
 @use 'components/pre-article-header';
 @use 'components/scroll-indicator';
-@use 'components/scrolly';
