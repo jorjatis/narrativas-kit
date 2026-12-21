@@ -2,6 +2,12 @@
 
 .v-d-w {
   .v-a--d-s-1 {
+    .v-a-img-c {
+      &:after {
+        content: none; 
+      }
+    }
+
     .v-a-inf-c {
       display: none;
     }
