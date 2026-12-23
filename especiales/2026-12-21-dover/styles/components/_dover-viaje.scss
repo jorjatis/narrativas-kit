@@ -1,0 +1,398 @@
+@use 'variables' as *;
+
+$fondo: #F6F6F4;
+$movil: $screen-ms - 1px;
+
+.dover-viaje {
+  --margen: max(20px, calc(50vw - 492.5px));
+  --ancho: calc(100vw - 2 * var(--margen));
+  --mayor: calc(var(--ancho) * .105);
+  --centro: calc(var(--mayor) + 62px);
+  --portada: 56px;
+  box-sizing: border-box;
+  overflow-x: clip;
+  margin: 36px 0;
+  padding: 0 var(--margen);
+  font-family: $mcr;
+  color: $cb9;
+
+  @media (min-width: $screen-xs) {
+    margin: 64px 0 72px;
+  }
+
+  @media (max-width: $movil) {
+    --mayor: min(27.5vw, 150px);
+    --cifra: calc(var(--mayor) + 8px);
+    --fila: 88px;
+    --portada: clamp(52px, 17vw, 76px);
+  }
+
+  strong {
+    font-family: $mcs;
+    font-weight: normal;
+  }
+
+  &__t {
+    max-width: 540px;
+    margin: 0 0 6px;
+    text-wrap: balance;
+    font-family: $ads;
+    font-size: 24px;
+    font-weight: normal;
+    line-height: 27px;
+
+    @media (min-width: $screen-xs) {
+      font-size: 26px;
+      line-height: 32px;
+    }
+  }
+
+  &__st {
+    max-width: 440px;
+    margin: 0;
+    font-size: 16px;
+    line-height: 21px;
+    color: $cb7;
+
+    @media (min-width: $screen-xs) {
+      line-height: 20px;
+    }
+  }
+
+  &__etapas,
+  &__discos {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__etapas {
+    margin-top: 28px;
+
+    @media (min-width: $screen-ms) {
+      position: relative;
+      display: flex;
+    }
+  }
+
+  &__etapa {
+    margin: 0;
+
+    @media (min-width: $screen-ms) {
+      flex: calc(var(--hasta) - var(--desde)) 0 0;
+      box-sizing: border-box;
+      min-width: 0;
+      padding: 0 8px calc(var(--centro) + var(--mayor) + 176px) 12px;
+
+      &:nth-child(even) {
+        background: $fondo;
+      }
+    }
+
+    @media (max-width: $movil) {
+      padding-top: 12px;
+      border-top: 3px solid $cb1;
+
+      & + & {
+        margin-top: 28px;
+      }
+    }
+  }
+
+  &__nombre {
+    margin: 0 0 4px;
+    font-family: $ads;
+    font-size: 18px;
+    font-weight: normal;
+    line-height: 22px;
+    color: $cb1;
+
+    @media (min-width: $screen-ms) {
+      position: relative;
+      padding-top: 13px;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: -6px;
+        left: -12px;
+        height: 3px;
+        background: $cb1;
+      }
+
+      .dover-viaje__etapa:last-child &::before {
+        right: -8px;
+      }
+    }
+
+    @media (min-width: $screen-ms) and (max-width: #{$screen-sm - 1px}) {
+      font-size: 16px;
+      line-height: 19px;
+    }
+  }
+
+  &__p {
+    max-width: 290px;
+    margin: 0;
+    font-size: 14px;
+    line-height: 18px;
+    color: $cb7;
+
+    @media (min-width: $screen-ms) and (max-width: #{$screen-sm - 1px}) {
+      font-size: 13px;
+      line-height: 16px;
+    }
+  }
+
+  &__disco {
+    --medio: calc(var(--mayor) * var(--k));
+    margin: 0;
+
+    @media (min-width: $screen-ms) {
+      position: absolute;
+      bottom: 0;
+      left: calc(100% * (var(--a) - var(--inicio)) / (var(--fin) - var(--inicio)));
+      width: 0;
+      height: calc(var(--centro) + var(--mayor) + 176px);
+    }
+
+    @media (max-width: $movil) {
+      position: relative;
+      height: var(--fila);
+      margin: 0 -20px;
+
+      &:first-child {
+        margin-top: max(16px, calc(var(--medio) - var(--fila) / 2 + 16px));
+      }
+
+      &:last-child {
+        margin-bottom: max(0px, calc(var(--medio) - var(--fila) / 2));
+      }
+    }
+  }
+
+  &__rombo {
+    position: absolute;
+    top: calc(var(--centro) - var(--medio));
+    left: calc(-1 * var(--medio));
+    width: calc(2 * var(--medio));
+    height: calc(2 * var(--medio));
+
+    @media (max-width: $movil) {
+      top: calc(50% - var(--medio));
+    }
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: $cb2;
+      clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    }
+
+    &::after {
+      inset: 0;
+      background: var(--color);
+    }
+
+    .is-ready & {
+      transform: scale(0);
+    }
+
+    .is-ready .is-visto & {
+      transform: none;
+      transition: transform .7s cubic-bezier(.2, .8, .2, 1);
+
+      @media (min-width: $screen-ms) {
+        transition-delay: calc(var(--i) * .12s);
+      }
+    }
+  }
+
+  &__guia {
+    position: absolute;
+    top: calc(var(--centro) + var(--medio) + 6px);
+    bottom: 162px;
+    left: 0;
+    border-left: 1px solid $cb5;
+
+    @media (max-width: $movil) {
+      top: 50%;
+      right: auto;
+      bottom: auto;
+      left: calc(var(--medio) + 6px);
+      width: calc(var(--cifra) - var(--medio) - 12px);
+      border-top: 1px solid $cb5;
+      border-left: 0;
+
+      .dover-viaje__etapa:first-child .dover-viaje__disco:first-child & {
+        display: none;
+      }
+    }
+  }
+
+  &__valor {
+    position: absolute;
+    bottom: calc(100% - var(--centro) + var(--medio) + 6px);
+    left: 0;
+    z-index: 1;
+    margin: 0;
+    font-size: 12px;
+    line-height: 15px;
+    text-align: center;
+    white-space: nowrap;
+    color: $cb9;
+    transform: translateX(-50%);
+
+    strong {
+      display: block;
+      font-size: 14px;
+      line-height: 18px;
+      color: $cb1;
+    }
+
+    @media (max-width: $movil) {
+      top: calc(50% - 9px);
+      bottom: auto;
+      left: calc(var(--cifra) + 2px);
+      text-align: left;
+      transform: none;
+    }
+
+    .is-ready & {
+      opacity: 0;
+    }
+
+    .is-ready .is-visto & {
+      opacity: 1;
+      transition: opacity .4s .4s;
+
+      @media (min-width: $screen-ms) {
+        transition-delay: calc(var(--i) * .12s + .4s);
+      }
+    }
+  }
+
+  &__que {
+    display: block;
+  }
+
+  &__largo {
+    display: block;
+
+    @media (max-width: $movil) {
+      display: none;
+    }
+  }
+
+  &__corto {
+    display: none;
+
+    @media (max-width: $movil) {
+      display: block;
+    }
+  }
+
+  &__portada {
+    position: absolute;
+    bottom: 76px;
+    left: calc(var(--portada) / -2);
+    width: var(--portada);
+    max-width: none;
+    height: var(--portada);
+
+    @media (min-width: $screen-ms) and (max-width: #{$screen-sm - 1px}) {
+      --portada: 48px;
+    }
+
+    @media (max-width: $movil) {
+      top: calc(50% - var(--portada) / 2);
+      bottom: auto;
+      left: calc(var(--cifra) + 21vw);
+    }
+  }
+
+  &__titulo {
+    position: absolute;
+    top: calc(100% - 156px);
+    left: 0;
+    width: 82px;
+    height: 156px;
+    margin: 0;
+    text-align: center;
+    transform: translateX(-50%);
+
+    strong {
+      position: absolute;
+      top: 88px;
+      right: 0;
+      left: 0;
+      font-family: $ads;
+      font-size: 14px;
+      line-height: 17px;
+      color: $cb1;
+    }
+
+    @media (min-width: $screen-ms) and (max-width: #{$screen-sm - 1px}) {
+      width: 66px;
+
+      strong {
+        font-size: 12px;
+        line-height: 15px;
+      }
+    }
+
+    @media (max-width: $movil) {
+      top: calc(50% - var(--portada) / 2);
+      right: 12px;
+      left: calc(var(--cifra) + 21vw + var(--portada) + 8px);
+      width: auto;
+      height: auto;
+      text-align: left;
+      transform: none;
+
+      strong {
+        position: static;
+        display: block;
+        max-width: 110px;
+        font-size: clamp(12px, 3.7vw, 16px);
+        line-height: 1.15;
+      }
+    }
+  }
+
+  &__anno {
+    display: block;
+    font-size: 13px;
+    line-height: 18px;
+    color: $cb7;
+
+    @media (max-width: $movil) {
+      line-height: 15px;
+    }
+  }
+
+  &__sr {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+
+  .v-fc {
+    margin: 16px 0 0;
+    padding: 0;
+    text-align: right;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__rombo,
+    &__valor {
+      transition: none !important;
+    }
+  }
+}

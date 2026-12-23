@@ -1,7 +1,9 @@
 const PHOTO_INTERVAL = 0.27;
-const LETTER_INTERVAL = 0.065;
+const PHOTO_DURATION = 0.36;
+const LETTER_INTERVAL = PHOTO_INTERVAL;
 const LETTER_FADE = 0.25;
 const RIP_DURATION = 1.3;
+const LOGO_FADE = 0.6;
 const ALBUM_COUNT = 8;
 const MAX_IMAGE_WAIT = 2500;
 
@@ -58,21 +60,21 @@ function animate(el, gsap) {
 
   tl.fromTo(el, { '--rip': 0 }, { '--rip': 1, duration: RIP_DURATION, ease: 'sine.inOut' }, 0);
 
-  const dropPhoto = (photo, time, side, duration) => tl
+  const dropPhoto = (photo, time, side) => tl
     .from(photo, { autoAlpha: 0, duration: 0.08, ease: 'none' }, time)
     .from(photo, {
       scale: 1.14,
       xPercent: 7 * side,
       yPercent: 8,
       rotation: `+=${6 * side}`,
-      duration,
+      duration: PHOTO_DURATION,
       ease: 'power3.out',
       clearProps: 'transform,willChange',
     }, time);
 
-  photos.forEach((photo, i) => dropPhoto(photo, i * PHOTO_INTERVAL, i % 2 ? 1 : -1, 0.36));
+  photos.forEach((photo, i) => dropPhoto(photo, i * PHOTO_INTERVAL, i % 2 ? 1 : -1));
 
-  const finalTime = photos.length * PHOTO_INTERVAL + 0.12;
+  const finalTime = photos.length * PHOTO_INTERVAL;
   const decks = letters.map(() => shuffledIndexes(ALBUM_COUNT));
   const changeLetter = (i, time) => {
     if (!decks[i].length) decks[i] = shuffledIndexes(ALBUM_COUNT);
@@ -81,14 +83,15 @@ function animate(el, gsap) {
   letters.forEach((_, i) => changeLetter(i, 0));
   tl.from(letters, { autoAlpha: 0, duration: LETTER_FADE, ease: 'none', stagger: 0.02 }, 0);
 
-  let queue = [];
-  for (let time = 0.2; time < finalTime + 0.16; time += LETTER_INTERVAL) {
-    if (!queue.length) queue = shuffledIndexes(letters.length);
-    changeLetter(queue.pop(), time);
-  }
+  const step = LETTER_INTERVAL / letters.length;
+  shuffledIndexes(letters.length).forEach((letter, slot) => {
+    for (let time = 0.2 + slot * step; time < finalTime + 0.16; time += LETTER_INTERVAL) {
+      changeLetter(letter, time);
+    }
+  });
 
-  dropPhoto(lastPhoto, finalTime, 1, 0.5);
+  dropPhoto(lastPhoto, finalTime, 1);
   tl.to(letters, { autoAlpha: 0, duration: 0.2, ease: 'none' }, finalTime + 0.15)
-    .to(logo, { autoAlpha: 1, duration: 0.6, ease: 'power1.inOut' }, finalTime + 0.25)
+    .to(logo, { autoAlpha: 1, duration: LOGO_FADE, ease: 'power1.inOut' }, finalTime + 0.25)
     .from($('sub'), { autoAlpha: 0, y: 16, duration: 0.45, ease: 'power2.out' }, finalTime + 0.5);
 }

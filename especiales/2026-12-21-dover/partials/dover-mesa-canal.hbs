@@ -1,0 +1,13 @@
+<div class="dover-mesa__canal" role="group" aria-label="{{nombre}}" data-pista="{{pista}}" data-src="audio/dover-serenade-{{pista}}.mp3" style="--v: {{math volumen "/" 100}}">
+  <span class="dover-mesa__cifra" aria-hidden="true">{{volumen}}</span>
+
+  <div class="dover-mesa__carril">
+    <input class="dover-mesa__volumen" type="range" min="0" max="100" value="{{volumen}}" autocomplete="off" aria-label="Volumen: {{nombre}}" aria-orientation="vertical">
+    <span class="dover-mesa__tapa"></span>
+    <span class="dover-mesa__vumetro"></span>
+  </div>
+
+  <p class="dover-mesa__celo" aria-hidden="true">{{nombre}}{{> doodle-tachon }}</p>
+  <p class="dover-mesa__estado">En pausa</p>
+  <div class="dover-mesa__onda" aria-hidden="true">{{> (id onda) }}</div>
+</div>

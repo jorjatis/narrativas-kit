@@ -1,0 +1,333 @@
+@use 'variables' as *;
+
+.dover-subida {
+  --margen: 26px;
+  --alto: 234px;
+  --origen: .5;
+  --portada: 40px;
+  --paso: calc((100% - var(--margen)) / var(--semanas));
+  max-width: 985px;
+  box-sizing: content-box;
+  margin: 36px auto;
+  padding: 0 20px;
+  font-family: $mcr;
+  color: $cb9;
+
+  @media (min-width: $screen-xs) {
+    --margen: 32px;
+    --portada: 48px;
+    --alto: 260px;
+    --origen: .2;
+    margin: 64px auto 72px;
+  }
+
+  @media (min-width: $screen-sm) {
+    --portada: 64px;
+    --alto: 286px;
+  }
+
+  strong {
+    font-family: $mcs;
+    font-weight: normal;
+  }
+
+  &__t {
+    max-width: 400px;
+    margin: 0 0 6px;
+    font-family: $ads;
+    font-size: 24px;
+    font-weight: normal;
+    line-height: 27px;
+
+    @media (min-width: $screen-xs) {
+      font-size: 26px;
+      line-height: 32px;
+    }
+  }
+
+  &__st {
+    max-width: 370px;
+    margin: 0;
+    font-size: 16px;
+    line-height: 21px;
+    color: $cb7;
+
+    @media (min-width: $screen-xs) {
+      line-height: 20px;
+    }
+  }
+
+  &__g {
+    position: relative;
+    margin-top: 64px;
+
+    @media (min-width: $screen-sm) {
+      margin-top: 76px;
+    }
+  }
+
+  &__eje,
+  &__rejilla,
+  &__puntos,
+  &__linea {
+    height: var(--alto);
+  }
+
+  &__eje {
+    position: absolute;
+    left: 0;
+    width: var(--margen);
+    font-size: 11px;
+    line-height: 16px;
+    font-variant-numeric: tabular-nums;
+
+    @media (min-width: $screen-xs) {
+      font-size: 13px;
+    }
+
+    span {
+      position: absolute;
+      top: calc(100% * (var(--p) - 1) / var(--puestos) - 8px);
+      left: 0;
+    }
+  }
+
+  &__rejilla {
+    margin-left: var(--margen);
+    border-bottom: 1px solid $cb6;
+    background: repeating-linear-gradient($cb4 0 1px, transparent 1px calc(100% / var(--puestos)));
+  }
+
+  &__linea {
+    position: absolute;
+    left: calc(var(--margen) + var(--paso) * var(--origen));
+    width: calc(var(--paso) * (var(--semanas) - 1));
+    height: calc(var(--alto) * (var(--puestos) - 1) / var(--puestos));
+    margin-top: calc(var(--alto) * -1 - 1px);
+    overflow: visible;
+    fill: none;
+    stroke: $cp1;
+    stroke-width: 2px;
+    stroke-linejoin: round;
+  }
+
+  &__dover {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: calc(var(--margen) + var(--paso) * (var(--semanas) - 1 + var(--origen)));
+    width: var(--portada);
+    height: var(--portada);
+    margin: calc(var(--portada) / -2) 0 0 calc(var(--portada) / -2);
+
+    img {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 1px 2px rgba($cb1, .35)) drop-shadow(0 4px 8px rgba($cb1, .25));
+    }
+  }
+
+  &__puntos {
+    position: absolute;
+    right: 0;
+    left: 0;
+    margin: calc(var(--alto) * -1 - 1px) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__punto {
+    position: absolute;
+    top: calc(100% * (var(--p) - 1) / var(--puestos));
+    left: calc(var(--margen) + var(--paso) * (var(--s) + var(--origen)));
+    width: 0;
+    font-size: 13px;
+    line-height: 18px;
+    white-space: nowrap;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: -5px;
+      width: 10px;
+      height: 10px;
+      background: $cp1;
+      box-shadow: 0 0 0 2px $cb2;
+    }
+
+    @media (min-width: $screen-xs) {
+      font-size: 14px;
+    }
+  }
+
+  &__puesto {
+    position: absolute;
+    top: 3px;
+    left: 9px;
+
+    @media (max-width: #{$screen-xs - 1px}) {
+      top: 3px;
+      left: 7px;
+      font-size: 11px;
+      line-height: 14px;
+    }
+  }
+
+  &__que {
+    @media (max-width: #{$screen-xs - 1px}) {
+      display: none;
+    }
+  }
+
+  &__semanas {
+    position: relative;
+    height: 20px;
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 20px;
+
+    @media (max-width: #{$screen-sm - 1px}) {
+      position: absolute;
+      top: var(--alto);
+      right: 0;
+      left: 0;
+    }
+
+    @media (max-width: #{$screen-xs - 1px}) {
+      i {
+        font-size: 0;
+
+        &::after {
+          content: '.';
+          font-size: 12px;
+        }
+      }
+    }
+
+    @media (min-width: $screen-xs) {
+      font-size: 16px;
+    }
+
+    span {
+      position: absolute;
+      left: calc(var(--margen) + var(--paso) * (var(--s) + var(--origen)));
+      white-space: nowrap;
+      transform: translateX(-50%);
+
+      @media (min-width: $screen-xs) {
+        margin-left: -5px;
+        transform: none;
+      }
+    }
+
+    i {
+      font-style: normal;
+    }
+  }
+
+  &__p {
+    max-width: 320px;
+    margin: 52px auto 6px;
+    font-family: $mcs;
+    font-size: 14px;
+    line-height: 18px;
+
+    @media (min-width: $screen-sm) {
+      display: none;
+    }
+  }
+
+  &__lideres {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+    line-height: 18px;
+
+    @media (max-width: #{$screen-sm - 1px}) {
+      max-width: 320px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: $screen-sm) {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+    }
+  }
+
+  &__lider {
+    color: $cb7;
+
+    @media (max-width: #{$screen-sm - 1px}) {
+      position: relative;
+      display: grid;
+      grid-template-columns: 48px 1fr auto;
+      column-gap: 8px;
+      padding: 7px 0;
+      border-top: 1px solid $cb4;
+
+      strong {
+        text-align: right;
+      }
+    }
+
+    @media (min-width: $screen-sm) {
+      position: absolute;
+      bottom: 0;
+      left: calc(var(--margen) + var(--paso) * (var(--s) + var(--origen)) - 5px);
+      width: calc(var(--paso) - 14px);
+      padding-bottom: 10px;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 10px;
+        height: 10px;
+        background: $cb6;
+        box-shadow: 0 0 0 2px $cb2;
+      }
+
+      .dover-subida__cancion,
+      strong {
+        display: block;
+      }
+    }
+
+    &--dover {
+      color: $cb1;
+
+      &::after {
+        content: none;
+      }
+
+      @media (min-width: $screen-sm) {
+        top: calc(var(--portada) / 2 + 6px);
+        bottom: auto;
+        margin-left: calc(5px - var(--portada) / 2);
+        padding: 0;
+      }
+    }
+  }
+
+  &__sem {
+    @media (min-width: $screen-sm) {
+      display: none;
+    }
+  }
+
+  &__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

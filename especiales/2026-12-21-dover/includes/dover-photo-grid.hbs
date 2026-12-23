@@ -1,50 +1,42 @@
-{{!-- Kraken: combo de fotos (v-cmp-cmb) ampliado a 6. Cada botón abre su modal de zoom (v-mdl--t5) --}}
-{{#*inline "dover-zoom"}}
-  <div id="zoom-dover-{{n}}" class="v-mdl v-mdl--t5 v-mdl--fw">
-    <div class="v-mdl__c">
-      <button class="v-x" type="button" aria-label="Cerrar" popovertarget="zoom-dover-{{n}}" popovertargetaction="hide">
-        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12.0006 13.0635L8.75438 16.3095C8.60954 16.4545 8.43396 16.5254 8.22763 16.522C8.02113 16.5189 7.84546 16.4449 7.70063 16.3C7.55579 16.1552 7.48338 15.978 7.48338 15.7683C7.48338 15.5586 7.55579 15.3814 7.70063 15.2365L10.9371 12L7.69113 8.7788C7.54613 8.63396 7.47529 8.45671 7.47863 8.24705C7.48179 8.03755 7.55579 7.86038 7.70063 7.71555C7.84546 7.57055 8.02271 7.49805 8.23238 7.49805C8.44204 7.49805 8.6193 7.57055 8.76413 7.71555L12.0006 10.9615L15.2219 7.71555C15.3667 7.57055 15.5423 7.49805 15.7486 7.49805C15.9551 7.49805 16.1308 7.57055 16.2756 7.71555C16.4308 7.87055 16.5084 8.0503 16.5084 8.2548C16.5084 8.4593 16.4308 8.63396 16.2756 8.7788L13.0391 12L16.2851 15.2463C16.4301 15.3911 16.5026 15.5667 16.5026 15.773C16.5026 15.9795 16.4301 16.1552 16.2851 16.3C16.1301 16.4552 15.9504 16.5328 15.7459 16.5328C15.5414 16.5328 15.3667 16.4552 15.2219 16.3L12.0006 13.0635Z"></path>
-        </svg>
-      </button>
-      <div class="v-mdl__w">
-        <img class="v-mdl__i" loading="lazy" src="images/photo-grid-{{n}}.webp" alt="{{alt}}" width="{{w}}" height="{{h}}">
-      </div>
-    </div>
-  </div>
-  <span class="v-bdp"></span>
-{{/inline}}
+{{!-- Kraken: combo de fotos (v-cmp-cmb) ampliado a 8, como polaroids pegadas en la pared --}}
 <div class="v-cmp-cmb dover-photo-grid">
   <figure class="v-cmp-cmb__f dover-photo-grid__f">
+    <button class="v-cmp-cmb__b dover-photo-grid__b dover-photo-grid__b--7" type="button" popovertarget="dover-foto-7" aria-haspopup="dialog">
+      <img class="v-cmp-cmb__i" loading="lazy" src="images/photo-grid-07-frame.webp" alt="Dos guitarristas tocan en una sala mientras el público levanta los brazos junto al escenario" width="1180" height="1018">
+    </button>
     <div class="dover-photo-grid__col dover-photo-grid__col--l">
-      <button class="v-cmp-cmb__b dover-photo-grid__b dover-photo-grid__b--1" type="button" popovertarget="zoom-dover-01">
-        <img class="v-cmp-cmb__i" loading="lazy" src="images/photo-grid-01.webp" alt="Una integrante de Dover toca la guitarra eléctrica en un concierto" width="255" height="255">
+      <button class="v-cmp-cmb__b dover-photo-grid__b dover-photo-grid__b--1" type="button" popovertarget="dover-foto-1" aria-haspopup="dialog">
+        <img class="v-cmp-cmb__i" loading="lazy" src="images/photo-grid-01-frame.webp" alt="Una integrante de Dover toca la guitarra eléctrica en un concierto" width="1389" height="1604">
       </button>
-      <button class="v-cmp-cmb__b dover-photo-grid__b dover-photo-grid__b--3" type="button" popovertarget="zoom-dover-03">
-        <img class="v-cmp-cmb__i" loading="lazy" src="images/photo-grid-03.webp" alt="Los cuatro miembros de Dover posan sobre un coche rojo en un desguace" width="335" height="460">
+      <button class="v-cmp-cmb__b dover-photo-grid__b dover-photo-grid__b--3" type="button" popovertarget="dover-foto-3" aria-haspopup="dialog">
+        <img class="v-cmp-cmb__i" loading="lazy" src="images/photo-grid-03-frame.webp" alt="Los cuatro miembros de Dover posan sobre un coche rojo en un desguace" width="1632" height="2486">
       </button>
-      <button class="v-cmp-cmb__b dover-photo-grid__b dover-photo-grid__b--5" type="button" popovertarget="zoom-dover-05">
-        <img class="v-cmp-cmb__i" loading="lazy" src="images/photo-grid-05.webp" alt="Un joven canta agarrado al micrófono" width="260" height="245">
+      <button class="v-cmp-cmb__b dover-photo-grid__b dover-photo-grid__b--5" type="button" popovertarget="dover-foto-5" aria-haspopup="dialog">
+        <img class="v-cmp-cmb__i" loading="lazy" src="images/photo-grid-05-frame.webp" alt="Un joven canta agarrado al micrófono" width="546" height="687">
       </button>
     </div>
     <div class="dover-photo-grid__col dover-photo-grid__col--r">
-      <button class="v-cmp-cmb__b dover-photo-grid__b dover-photo-grid__b--2" type="button" popovertarget="zoom-dover-02">
-        <img class="v-cmp-cmb__i" loading="lazy" src="images/photo-grid-02.webp" alt="Los cuatro miembros de Dover, sentados en un banco en la calle" width="340" height="269">
+      <button class="v-cmp-cmb__b dover-photo-grid__b dover-photo-grid__b--2" type="button" popovertarget="dover-foto-2" aria-haspopup="dialog">
+        <img class="v-cmp-cmb__i" loading="lazy" src="images/photo-grid-02-frame.webp" alt="Los cuatro miembros de Dover, sentados en un banco en la calle" width="1133" height="1296">
       </button>
-      <button class="v-cmp-cmb__b dover-photo-grid__b dover-photo-grid__b--4" type="button" popovertarget="zoom-dover-04">
-        <img class="v-cmp-cmb__i" loading="lazy" src="images/photo-grid-04.webp" alt="El público levanta los brazos durante un concierto multitudinario" width="432" height="288">
+      <button class="v-cmp-cmb__b dover-photo-grid__b dover-photo-grid__b--4" type="button" popovertarget="dover-foto-4" aria-haspopup="dialog">
+        <img class="v-cmp-cmb__i" loading="lazy" src="images/photo-grid-04-frame.webp" alt="El público levanta los brazos durante un concierto multitudinario" width="1063" height="828">
       </button>
-      <button class="v-cmp-cmb__b dover-photo-grid__b dover-photo-grid__b--6" type="button" popovertarget="zoom-dover-06">
-        <img class="v-cmp-cmb__i" loading="lazy" src="images/photo-grid-06.webp" alt="Dos mujeres sentadas sobre un escenario vacío, bajo los focos" width="340" height="315">
+      <button class="v-cmp-cmb__b dover-photo-grid__b dover-photo-grid__b--6" type="button" popovertarget="dover-foto-6" aria-haspopup="dialog">
+        <img class="v-cmp-cmb__i" loading="lazy" src="images/photo-grid-06-frame.webp" alt="Dos mujeres sentadas sobre un escenario vacío, bajo los focos" width="1088" height="1284">
       </button>
     </div>
-    <figcaption class="v-fc"><span class="v-fc__t">Fotos de archivo XXXXXXXXXX</span></figcaption>
+    <button class="v-cmp-cmb__b dover-photo-grid__b dover-photo-grid__b--8" type="button" popovertarget="dover-foto-8" aria-haspopup="dialog">
+      <img class="v-cmp-cmb__i" loading="lazy" src="images/photo-grid-08-frame.webp" alt="Dover toca en el plató de Radio 3 en TVE, con la batería al fondo" width="1180" height="1072">
+    </button>
+    <figcaption class="v-fc"><span class="v-fc__t">Fotos de archivo</span></figcaption>
   </figure>
-
-  {{> dover-zoom n="01" alt="Una integrante de Dover toca la guitarra eléctrica en un concierto" w="255" h="255" }}
-  {{> dover-zoom n="02" alt="Los cuatro miembros de Dover, sentados en un banco en la calle" w="340" h="269" }}
-  {{> dover-zoom n="03" alt="Los cuatro miembros de Dover posan sobre un coche rojo en un desguace" w="335" h="460" }}
-  {{> dover-zoom n="04" alt="El público levanta los brazos durante un concierto multitudinario" w="432" h="288" }}
-  {{> dover-zoom n="05" alt="Un joven canta agarrado al micrófono" w="260" h="245" }}
-  {{> dover-zoom n="06" alt="Dos mujeres sentadas sobre un escenario vacío, bajo los focos" w="340" h="315" }}
+  {{> dover-photo-grid-zoom n="1" ancho="1400" alto="983" alt="Una integrante de Dover toca la guitarra eléctrica en un concierto" }}
+  {{> dover-photo-grid-zoom n="2" ancho="1354" alto="960" alt="Los cuatro miembros de Dover, sentados en un banco en la calle" }}
+  {{> dover-photo-grid-zoom n="3" ancho="787" alto="526" alt="Los cuatro miembros de Dover posan sobre un coche rojo en un desguace" }}
+  {{> dover-photo-grid-zoom n="4" ancho="2000" alto="1333" alt="El público levanta los brazos durante un concierto multitudinario" }}
+  {{> dover-photo-grid-zoom n="5" ancho="1740" alto="1417" alt="Un joven canta agarrado al micrófono" }}
+  {{> dover-photo-grid-zoom n="6" ancho="2000" alto="1333" alt="Dos mujeres sentadas sobre un escenario vacío, bajo los focos" }}
+  {{> dover-photo-grid-zoom n="7" ancho="2000" alto="1335" alt="Dos guitarristas tocan en una sala mientras el público levanta los brazos junto al escenario" }}
+  {{> dover-photo-grid-zoom n="8" ancho="2000" alto="1437" alt="Dover toca en el plató de Radio 3 en TVE, con la batería al fondo" }}
 </div>

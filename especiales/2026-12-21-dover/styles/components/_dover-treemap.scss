@@ -1,0 +1,359 @@
+@use 'variables' as *;
+
+$fondo: #F6F6F4;
+
+.dover-treemap {
+  max-width: 985px;
+  box-sizing: content-box;
+  margin: 36px auto;
+  padding: 0 20px;
+  font-family: $mcr;
+  color: $cb9;
+
+  @media (min-width: $screen-xs) {
+    margin: 64px auto 72px;
+  }
+
+  &__t {
+    max-width: 540px;
+    margin: 0 0 6px;
+    text-wrap: balance;
+    font-family: $ads;
+    font-size: 24px;
+    font-weight: normal;
+    line-height: 27px;
+
+    @media (min-width: $screen-xs) {
+      font-size: 26px;
+      line-height: 32px;
+    }
+  }
+
+  &__st {
+    max-width: 440px;
+    margin: 0;
+    font-size: 16px;
+    line-height: 21px;
+    color: $cb7;
+
+    @media (min-width: $screen-xs) {
+      line-height: 20px;
+    }
+  }
+
+  &__ayuda {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0 28px;
+    font-size: 14px;
+    line-height: 18px;
+    color: $cb7;
+
+    svg {
+      flex: none;
+      width: 15px;
+      height: 22px;
+    }
+  }
+
+  &__tactil {
+    display: none;
+  }
+
+  @media (hover: none) {
+    &__raton {
+      display: none;
+    }
+
+    &__tactil {
+      display: inline;
+    }
+  }
+
+  &__mapa {
+    position: relative;
+    height: 1040px;
+
+    @media (min-width: $screen-xs) {
+      height: 640px;
+    }
+  }
+
+  &__albumes,
+  &__canciones {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__albumes {
+    inset: -2px;
+  }
+
+  &__album,
+  &__celda {
+    position: absolute;
+    top: var(--my);
+    left: var(--mx);
+    box-sizing: border-box;
+    width: var(--mw);
+    height: var(--mh);
+    margin: 0;
+
+    @media (min-width: $screen-xs) {
+      top: var(--y);
+      left: var(--x);
+      width: var(--w);
+      height: var(--h);
+    }
+  }
+
+  &__album {
+    padding: 2px;
+
+    .is-ready & {
+      opacity: 0;
+    }
+
+    .is-ready .is-visto & {
+      opacity: 1;
+      transition: opacity .5s;
+    }
+
+    @for $i from 2 through 8 {
+      .is-ready .is-visto &:nth-child(#{$i}) {
+        transition-delay: #{($i - 1) * .09}s;
+      }
+    }
+  }
+
+  &__canciones {
+    inset: 2px;
+  }
+
+  &__celda {
+    padding: .5px;
+  }
+
+  &__b {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    box-sizing: border-box;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    padding: 5px 6px;
+    border: 0;
+    border-radius: 0;
+    background: var(--suave);
+    font-family: $mcr;
+    font-size: 13px;
+    line-height: 15px;
+    text-align: left;
+    color: $cb1;
+    cursor: pointer;
+
+    &.is-active {
+      box-shadow: inset 0 0 0 2px currentColor;
+    }
+
+    &:focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: -3px;
+    }
+
+    &--top,
+    &--disco {
+      background: var(--fuerte);
+      color: var(--texto);
+    }
+
+    &--top {
+      padding: 10px;
+    }
+
+    &--grande {
+      padding: 10px;
+    }
+
+    &--disco {
+      @media (min-width: $screen-xs) {
+        justify-content: flex-end;
+      }
+    }
+
+    &.is-chica {
+      padding: 3px 4px;
+      font-size: 11px;
+      line-height: 12px;
+    }
+  }
+
+  &__nombre {
+    font-family: $mcs;
+
+    .dover-treemap__b--top & {
+      font-family: $ads;
+      font-size: 22px;
+      line-height: 24px;
+
+      @media (min-width: $screen-xs) {
+        font-size: 26px;
+        line-height: 28px;
+      }
+    }
+
+    .dover-treemap__b--grande & {
+      font-family: $ads;
+      font-size: 20px;
+      line-height: 24px;
+    }
+
+    .is-sin-texto & {
+      display: none;
+    }
+  }
+
+  &__valor {
+    white-space: nowrap;
+
+    .dover-treemap__b--top & {
+      margin-top: 2px;
+      font-size: 16px;
+      line-height: 20px;
+    }
+
+    .is-sin-valor & {
+      display: none;
+    }
+  }
+
+  &__disco {
+    margin: 20px 0 auto;
+    font-size: 14px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+
+  &__celo {
+    position: absolute;
+    top: -6px;
+    left: -4px;
+    z-index: 1;
+    margin: 0;
+    padding: 8px 20px;
+    font-family: $mcs;
+    font-size: 13px;
+    font-weight: normal;
+    line-height: 16px;
+    white-space: nowrap;
+    color: $cb1;
+    pointer-events: none;
+    transform: rotate(-1.5deg);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: url('images/dover-mesa-celo.webp') 0 33.333% / 100% 400%;
+      filter: contrast(.55) brightness(1.4);
+    }
+
+    @media (min-width: $screen-xs) {
+      font-size: 14px;
+    }
+  }
+
+  &__album:nth-child(even) &__celo {
+    transform: rotate(1deg);
+
+    &::before {
+      background-position-y: 66.666%;
+    }
+  }
+
+  &__ficha {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    box-sizing: border-box;
+    width: 240px;
+    padding: 12px 14px 10px;
+    background: $fondo url('images/dover-grano-gris.webp') 0 0 / 200px;
+    box-shadow: 0 1px 2px rgba($cb1, .25), 0 5px 12px rgba($cb1, .2);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    &.is-active {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity .2s;
+    }
+  }
+
+  &__cab {
+    margin: 0;
+    padding-bottom: 8px;
+    border-bottom: 1px solid $cb5;
+    font-size: 14px;
+    line-height: 18px;
+    color: $cb8;
+
+    strong {
+      display: block;
+      margin-bottom: 2px;
+      font-family: $ads;
+      font-size: 18px;
+      font-weight: normal;
+      line-height: 22px;
+      color: $cb1;
+    }
+  }
+
+  &__datos {
+    margin: 6px 0 0;
+    font-size: 13px;
+    line-height: 20px;
+
+    div {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+
+      &[hidden] {
+        display: none;
+      }
+    }
+
+    dt {
+      color: $cb8;
+    }
+
+    dd {
+      margin: 0;
+      font-family: $mcs;
+      text-align: right;
+      color: $cb1;
+    }
+  }
+
+  .v-fc {
+    margin: 8px 0 0;
+    padding: 0;
+    text-align: right;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__album,
+    &__ficha {
+      transition: none !important;
+    }
+  }
+}

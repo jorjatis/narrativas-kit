@@ -2,14 +2,24 @@ import fixSmoothScrollRefresh from '@core/js/helpers/fixSmoothScrollRefresh';
 
 const BLOCK = 'dover-crono-discos';
 const ENTER_START = 'top 80%';
-const REEL_LENGTH = 20;
 const MIN_SHIFT = 10;
+
+const PILE_SLOTS = [
+  { xPercent: 0, yPercent: 0 },
+  { xPercent: 2.2, yPercent: 1.4 },
+  { xPercent: -1.2, yPercent: 2.4 },
+  { xPercent: 1.4, yPercent: 3.2 },
+];
+const PILE_TILTS = [-3.2, 2.6, -1.8, 3.6, -2.8, 1.9, -3.8, 2.9];
+const TOP_TILT = 0.25;
+const PILE_OUT = { xPercent: -104, yPercent: 2, rotation: -5 };
+const PILE_DURATION = 0.8;
 
 export function initDoverCronoDiscos({ selector = `.${BLOCK}` } = {}) {
   const { gsap, ScrollTrigger } = window;
   if (!gsap || !ScrollTrigger) {
-    document.querySelectorAll(`${selector} .${BLOCK}__fila`).forEach((row) => row.classList.add('is-on'));
-    document.querySelectorAll(`${selector} .${BLOCK}__linea`).forEach((line) => line.classList.add('is-in'));
+    document.querySelectorAll(`${selector} :is(.${BLOCK}__fila, .${BLOCK}__hito)`).forEach((node) => node.classList.add('is-on'));
+    document.querySelectorAll(`${selector} .${BLOCK}__tiempo`).forEach((line) => line.classList.add('is-in'));
     return;
   }
   gsap.registerPlugin(ScrollTrigger);
@@ -19,79 +29,40 @@ export function initDoverCronoDiscos({ selector = `.${BLOCK}` } = {}) {
 
 function setup(el, gsap, ScrollTrigger) {
   const sticky = el.querySelector(`.${BLOCK}__fijo`);
-  const line = el.querySelector(`.${BLOCK}__linea`);
-  const milestone = el.querySelector(`.${BLOCK}__hito`);
-  const marks = [...el.querySelectorAll(`.${BLOCK}__marca`)];
+  const timeline = el.querySelector(`.${BLOCK}__tiempo`);
+  const milestones = [...el.querySelectorAll(`.${BLOCK}__hito`)];
   const covers = [...el.querySelectorAll(`.${BLOCK}__portada`)];
   const rows = [...el.querySelectorAll(`.${BLOCK}__fila`)];
-  const fields = [...el.querySelectorAll('[data-campo]')].filter((node) => !milestone.contains(node));
-  const milestoneFields = [...milestone.querySelectorAll('[data-campo]')];
-  const counters = [...el.querySelectorAll('[data-contador]')].map((node) => ({
-    field: node.dataset.contador,
-    ...createCounter(node, gsap),
-  }));
+  const pile = createPile(covers, gsap);
 
   let current = -1;
-  let pendingMilestone;
   let firstRowSeen = false;
-
-  const placeMilestone = () => {
-    const x = marks[Math.max(current, 0)].offsetLeft - milestone.offsetWidth / 2;
-    const max = line.offsetWidth - milestone.offsetWidth;
-    el.style.setProperty('--hito-x', `${Math.round(Math.min(Math.max(x, 0), max))}px`);
-  };
-
-  const changeMilestone = (data) => {
-    pendingMilestone?.kill();
-    const travelTime = parseFloat(getComputedStyle(milestone).transitionDuration) || 0;
-    pendingMilestone = gsap.delayedCall(travelTime, () => {
-      milestoneFields.forEach((node) => { node.textContent = data[node.dataset.campo]; });
-      milestone.style.transition = 'none';
-      placeMilestone();
-      milestone.getBoundingClientRect();
-      milestone.style.transition = '';
-    });
-  };
 
   const show = (index) => {
     if (index === current) return;
     const direction = index > current ? 1 : -1;
-    const isFirst = current < 0;
-    const data = rows[index].dataset;
 
-    covers.forEach((img, i) => {
-      img.classList.toggle('is-prev', i === current);
-      img.classList.toggle('is-active', i === index);
-      if (i === index) img.removeAttribute('aria-hidden');
-      else img.setAttribute('aria-hidden', 'true');
+    covers.forEach((cover, i) => {
+      cover.classList.toggle('is-active', i === index);
+      if (i === index) cover.removeAttribute('aria-hidden');
+      else cover.setAttribute('aria-hidden', 'true');
     });
+    pile.show(index, direction, current < 0);
     rows.forEach((row, i) => row.classList.toggle('is-on', i <= index && (i > 0 || firstRowSeen)));
-
-    fields.forEach((node) => {
-      const text = data[node.dataset.campo];
-      if (node.textContent === text) return;
-      node.textContent = text;
-      gsap.fromTo(node, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power1.out', overwrite: true });
+    milestones.forEach((milestone, i) => {
+      milestone.classList.toggle('is-on', i <= index);
+      milestone.classList.toggle('is-active', i === index);
     });
-    counters.forEach(({ field, render }) => render(Number(data[field]), direction, isFirst));
 
     current = index;
-    el.style.setProperty('--actual', index);
-    placeMilestone();
-    changeMilestone(data);
+    timeline.style.setProperty('--i', index);
+    timeline.style.setProperty('--a', milestones[index].style.getPropertyValue('--a'));
   };
 
-  const measure = () => {
-    el.style.setProperty('--alto', `${sticky.offsetHeight}px`);
-    placeMilestone();
-  };
+  const measure = () => el.style.setProperty('--alto', `${sticky.offsetHeight}px`);
 
   measure();
   show(0);
-  document.fonts?.ready.then(() => {
-    counters.forEach(({ fit }) => fit());
-    placeMilestone();
-  });
 
   const update = ({ progress }) => {
     show(Math.min(Math.floor(progress * rows.length), rows.length - 1));
@@ -107,7 +78,7 @@ function setup(el, gsap, ScrollTrigger) {
     onRefresh: update,
   });
 
-  ScrollTrigger.create({ trigger: line, start: ENTER_START, once: true, onEnter: () => line.classList.add('is-in') });
+  ScrollTrigger.create({ trigger: timeline, start: ENTER_START, once: true, onEnter: () => timeline.classList.add('is-in') });
   ScrollTrigger.create({
     trigger: rows[0],
     start: ENTER_START,
@@ -120,81 +91,103 @@ function setup(el, gsap, ScrollTrigger) {
   refreshOnShift(el, sticky, ScrollTrigger);
 }
 
-function createCounter(node, gsap) {
-  const formatter = new Intl.NumberFormat('es-ES');
-  const srText = Object.assign(document.createElement('span'), { className: `${BLOCK}__sr` });
-  const figure = Object.assign(document.createElement('span'), { className: `${BLOCK}__cifra` });
-  figure.setAttribute('aria-hidden', 'true');
-  node.replaceChildren(srText, figure);
+function createPile(covers, gsap) {
+  const total = covers.length;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const flights = new Map();
+  const isOver = covers.map((_, i) => i === 0);
+  let top = 0;
 
-  const slots = [];
-  const mod10 = (x) => ((x % 10) + 10) % 10;
+  const depthOf = (i) => (i - top + total) % total;
 
-  const createSlot = () => {
-    const box = Object.assign(document.createElement('span'), { className: `${BLOCK}__digito` });
-    const reel = document.createElement('span');
-    for (let i = REEL_LENGTH - 1; i >= 0; i -= 1) {
-      reel.appendChild(document.createElement('span')).textContent = i % 10;
-    }
-    box.append(reel);
-    box.style.width = '0px';
-    figure.prepend(box);
-    const slot = { box, reel, position: 0, digit: null };
-    slots.push(slot);
-    return slot;
+  const slotOf = (i) => {
+    const depth = depthOf(i);
+    const tilt = PILE_TILTS[i % PILE_TILTS.length];
+    return {
+      ...PILE_SLOTS[Math.min(depth, PILE_SLOTS.length - 1)],
+      rotation: depth ? tilt : tilt * TOP_TILT,
+    };
   };
 
-  const placeReel = (slot) => gsap.set(slot.reel, { yPercent: (-100 * (REEL_LENGTH - 1 - slot.position)) / REEL_LENGTH });
+  const setLayer = (i, zIndex) => gsap.set(covers[i], { zIndex });
 
-  const fit = () => slots.forEach(({ box, reel, digit }) => {
-    const hasDigit = digit !== null;
-    box.style.width = hasDigit ? `${reel.children[REEL_LENGTH - 1 - digit].getBoundingClientRect().width}px` : '0px';
-    box.style.opacity = hasDigit ? 1 : 0;
+  const restack = () => covers.forEach((cover, i) => {
+    if (!flights.has(i)) setLayer(i, total - depthOf(i));
   });
 
-  const render = (value, direction, skipAnimation) => {
-    srText.textContent = formatter.format(value);
-    const digits = [...String(value)].reverse();
-
-    while (slots.length < digits.length) {
-      const slot = createSlot();
-      if (slots.length > 1 && (slots.length - 1) % 3 === 0) {
-        [...slot.reel.children].forEach((child) => { child.textContent += '.'; });
-      }
-    }
-
-    slots.forEach((slot, i) => {
-      slot.digit = i < digits.length ? Number(digits[i]) : null;
-      const target = slot.digit ?? 0;
-
-      gsap.killTweensOf(slot);
-      const from = mod10(Math.round(slot.position * 1000) / 1000);
-      let to;
-      if (direction > 0) {
-        slot.position = from;
-        to = from + mod10(target - from);
-      } else {
-        slot.position = from + 10;
-        to = slot.position - mod10(from - target);
-      }
-
-      if (skipAnimation) {
-        slot.position = to;
-        placeReel(slot);
-        return;
-      }
-      gsap.to(slot, {
-        position: to,
-        duration: 0.9 + i * 0.05,
-        ease: 'power3.inOut',
-        onUpdate: placeReel,
-        onUpdateParams: [slot],
-      });
-    });
-    fit();
+  const stop = (i) => {
+    flights.get(i)?.kill();
+    flights.delete(i);
   };
 
-  return { render, fit };
+  const settle = (i) => {
+    gsap.to(covers[i], { ...slotOf(i), duration: PILE_DURATION / 2, ease: 'power2.out', overwrite: true });
+  };
+
+  const fly = (i, toTop) => {
+    stop(i);
+    if (isOver[i] === toTop) {
+      settle(i);
+      return;
+    }
+
+    const overLayer = total * 2 - i;
+    gsap.killTweensOf(covers[i]);
+    setLayer(i, toTop ? 0 : overLayer);
+
+    const comeBack = () => {
+      isOver[i] = toTop;
+      setLayer(i, toTop ? overLayer : 0);
+      flights.set(i, gsap.to(covers[i], {
+        ...slotOf(i),
+        duration: PILE_DURATION / 2,
+        ease: 'power2.out',
+        onComplete: () => {
+          flights.delete(i);
+          restack();
+          settle(i);
+        },
+      }));
+    };
+    flights.set(i, gsap.to(covers[i], {
+      ...PILE_OUT,
+      duration: PILE_DURATION / 2,
+      ease: 'power2.inOut',
+      onComplete: comeBack,
+    }));
+  };
+
+  const show = (index, direction, skipAnimation) => {
+    const previous = top;
+    top = index;
+
+    if (skipAnimation || reducedMotion.matches) {
+      covers.forEach((cover, i) => {
+        stop(i);
+        isOver[i] = i === index;
+        gsap.set(cover, { ...slotOf(i), opacity: 1, overwrite: true });
+      });
+      restack();
+      return;
+    }
+
+    if (direction > 0) {
+      fly(previous, false);
+      stop(index);
+      isOver[index] = true;
+    } else {
+      fly(index, true);
+      if (!flights.has(previous)) isOver[previous] = false;
+    }
+
+    restack();
+    if (direction < 0 && flights.has(index) && !flights.has(previous)) setLayer(previous, total);
+    covers.forEach((cover, i) => {
+      if (!flights.has(i)) settle(i);
+    });
+  };
+
+  return { show };
 }
 
 function refreshOnShift(el, sticky, ScrollTrigger) {

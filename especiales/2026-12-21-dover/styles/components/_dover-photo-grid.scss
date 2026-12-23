@@ -1,66 +1,183 @@
 @use 'variables' as *;
 
 .dover-photo-grid {
-  --gap: 5px;
+  --solape: -14px;
+  left: 0;
+  width: auto;
   padding: 0 20px;
+  margin: 36px auto;
+  overflow-x: clip;
 
   @media (min-width: $screen-xs) {
-    --gap: 12px;    
+      margin: 64px auto 72px;
+  }
+
+  @media (min-width: $screen-xs) {
+    --solape: -14px;
   }
 
   &__f {
     display: grid;
-    grid-template-columns: 41.83fr 58.17fr;
+    grid-template-columns: 42.43fr 57.57fr;
     align-items: end;
-    gap: var(--gap);
-    max-width: 779px;
+    gap: 0 20px;
+    max-width: 540px;
     margin: 0 auto;
 
     @media (min-width: $screen-xs) {
       grid-template-columns: 335fr 432fr;
     }
 
-    @media (min-width: $screen-sm) {
+    @media (min-width: $screen-ms) {
       position: relative;
       left: 6px;
+      grid-template-columns: minmax(0, 1fr) 225px 291px minmax(0, 1fr);
+      max-width: 1480px;
+      column-gap: 24px;
+      isolation: isolate;
     }
   }
 
   &__col {
     display: flex;
     flex-direction: column;
-    gap: var(--gap);
     min-width: 0;
+
+    > * + * {
+      margin-top: var(--solape);
+    }
+
+    @media (min-width: $screen-ms) {
+      grid-row: 1;
+    }
 
     &--l {
       align-items: flex-end;
+
+      @media (max-width: #{$screen-ms - 1px}) {
+        --solape: -4px;
+      }
     }
 
     &--r {
       align-items: flex-start;
+      margin-left: -14px;
+
+      @media (max-width: #{$screen-ms - 1px}) {
+        --solape: -22px;
+      }
     }
   }
 
   &__b {
+    --giro: 0deg;
+
+    position: relative;
     display: block;
     width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+    transform: rotate(var(--giro));
+    transition: opacity .3s, transform .3s;
+
+    img {
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .25));
+    }
 
     &--1 {
-      width: calc(100% * 255 / 335);
+      --giro: -3deg;
+
+      width: 89.5%;
+    }
+
+    &--3 {
+      --giro: 1.5deg;
     }
 
     &--5 {
-      width: calc(100% * 260 / 335);
+      --giro: -2deg;
+
+      width: 86.6%;
     }
 
-    &--2,
+    &--2 {
+      --giro: 2.5deg;
+
+      width: 83.3%;
+    }
+
+    &--4 {
+      --giro: -1.5deg;
+    }
+
     &--6 {
-      width: calc(100% * 340 / 432);
+      --giro: 3deg;
+
+      width: 81%;
+    }
+
+    &--7,
+    &--8 {
+      grid-column: 1 / -1;
+      margin-block: -6px;
+
+      @media (min-width: $screen-ms) {
+        z-index: -1;
+        grid-row: 1;
+        align-self: center;
+        width: 460px;
+      }
+    }
+
+    &--7 {
+      --giro: -2.5deg;
+
+      @media (min-width: $screen-ms) {
+        grid-column: 1;
+        justify-self: end;
+        margin: 0 -169px 180px 0;
+      }
+    }
+
+    &--8 {
+      --giro: 2deg;
+
+      @media (min-width: $screen-ms) {
+        grid-column: 4;
+        justify-self: start;
+        margin: 300px 0 0 -145px;
+      }
     }
   }
 
-  &__b {
-    transition: opacity .3s;
+  &__b:focus-visible {
+    z-index: 1;
+    outline: 2px solid $cp7;
+    outline-offset: 4px;
+  }
+
+  .dover-photo-grid__zoom {
+    box-sizing: border-box;
+    object-fit: scale-down;
+
+    @media (min-width: $screen-xs) {
+      padding: 20px;
+    }
+  }
+
+  @media (hover: hover) {
+    &__b:hover {
+      z-index: 1;
+      transform: rotate(0deg) scale(1.03);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__b {
+      transition: opacity .3s;
+    }
   }
 
   @media (hover: hover) {
@@ -69,18 +186,20 @@
     }
   }
 
-  &__f:has(.dover-photo-grid__b:focus-visible) &__b:not(:focus-visible, :hover) {
-    opacity: .7;
-  }
 
   .v-fc {
     grid-column: 1 / -1;
-    margin-top: 0;
+    margin-top: 24px;
+    padding: 0;
     text-align: right;
 
     @media (min-width: $screen-xs) {
       grid-column: 2;
       width: calc(100% * 340 / 432);
+    }
+
+    @media (min-width: $screen-ms) {
+      grid-column: 3;
     }
   }
 }

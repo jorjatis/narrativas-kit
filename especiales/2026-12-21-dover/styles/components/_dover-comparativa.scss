@@ -1,0 +1,232 @@
+@use 'variables' as *;
+
+.dover-comparativa {
+  --disco: 56px;
+  max-width: 985px;
+  box-sizing: content-box;
+  margin: 36px auto;
+  padding: 0 20px;
+  font-family: $mcr;
+  color: $cb9;
+
+  @media (min-width: $screen-xs) {
+    --disco: 84px;
+    margin: 64px auto 72px;
+  }
+
+  @media (min-width: $screen-sm) {
+    --disco: 104px;
+  }
+
+  strong {
+    font-family: $mcs;
+    font-weight: normal;
+  }
+
+  &__t {
+    max-width: 600px;
+    margin: 0 0 6px;
+    text-wrap: balance;
+    font-family: $ads;
+    font-size: 24px;
+    font-weight: normal;
+    line-height: 27px;
+
+    @media (min-width: $screen-xs) {
+      font-size: 26px;
+      line-height: 32px;
+    }
+  }
+
+  &__st {
+    max-width: 420px;
+    margin: 0;
+    font-size: 16px;
+    line-height: 21px;
+    color: $cb7;
+
+    @media (min-width: $screen-xs) {
+      line-height: 20px;
+    }
+  }
+
+  &__filas {
+    position: relative;
+    margin: 28px 0 0;
+    padding: 4px 0;
+    list-style: none;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 1px;
+      background: $cb9;
+    }
+
+    @media (min-width: $screen-xs) {
+      --nombre: 212px;
+      margin-top: 36px;
+
+      &::before {
+        left: var(--nombre);
+      }
+    }
+  }
+
+  &__fila {
+    --punta: calc(100% * min(var(--v, var(--max)), var(--c)) / var(--max));
+    --grosor: 3px;
+    --color: #{$cp3};
+    padding: 8px 0;
+
+    @media (min-width: $screen-xs) {
+      display: grid;
+      grid-template-columns: var(--nombre) 1fr;
+      align-items: center;
+      padding: 10px 0;
+    }
+
+    &--dover {
+      --centro: max(var(--punta), var(--disco) / 2 + 6px);
+      --grosor: 5px;
+      --color: #{$cp1};
+    }
+  }
+
+  &__grupo {
+    margin: 0;
+    padding-left: 12px;
+    font-size: 14px;
+    line-height: 18px;
+    color: $cb8;
+
+    strong {
+      color: $cb1;
+    }
+
+    @media (min-width: $screen-xs) {
+      padding: 0 16px 0 0;
+      text-align: right;
+
+      strong,
+      span {
+        display: block;
+      }
+
+      strong {
+        font-size: 16px;
+        line-height: 20px;
+      }
+    }
+
+    .dover-comparativa__fila--dover & strong {
+      font-family: $ads;
+      font-size: 20px;
+      line-height: 24px;
+
+      @media (min-width: $screen-xs) {
+        font-size: 26px;
+        line-height: 30px;
+      }
+    }
+  }
+
+  &__pista {
+    position: relative;
+    height: 24px;
+    margin-right: calc(var(--disco) / 2);
+
+    .dover-comparativa__fila--dover & {
+      height: calc(var(--disco) + 34px);
+
+      @media (min-width: $screen-xs) {
+        height: calc(var(--disco) + 68px);
+      }
+    }
+  }
+
+  &__linea {
+    position: absolute;
+    top: calc(50% - var(--grosor) / 2);
+    left: 0;
+    width: var(--punta);
+    height: var(--grosor);
+    background: var(--color);
+
+    .dover-comparativa__fila--dover & {
+      @media (max-width: #{$screen-xs - 1px}) {
+        top: calc(var(--disco) / 2 + 2px);
+      }
+    }
+  }
+
+  &__valor {
+    position: absolute;
+    top: 50%;
+    left: calc(var(--punta) + 8px);
+    font-family: $mcs;
+    font-size: 14px;
+    line-height: 20px;
+    font-variant-numeric: tabular-nums;
+    transform: translateY(-50%);
+
+    @media (min-width: $screen-xs) {
+      font-size: 16px;
+    }
+
+    .dover-comparativa__fila--dover & {
+      top: auto;
+      bottom: 0;
+      left: var(--centro);
+      font-family: $ads;
+      font-size: 20px;
+      line-height: 28px;
+      color: $cp1;
+      transform: translateX(calc(-100% + var(--disco) / 2));
+
+      @media (min-width: $screen-xs) {
+        font-size: 28px;
+        line-height: 32px;
+        transform: translateX(-50%);
+      }
+    }
+  }
+
+  &__disco {
+    position: absolute;
+    top: 2px;
+    left: var(--centro);
+    width: var(--disco);
+    height: var(--disco);
+    margin-left: calc(var(--disco) / -2);
+
+    @media (min-width: $screen-xs) {
+      top: calc(50% - var(--disco) / 2);
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 1px 2px rgba($cb1, .35)) drop-shadow(0 4px 8px rgba($cb1, .25));
+    }
+  }
+
+  &__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .v-fc {
+    margin: 12px 0 0;
+    padding: 0;
+    text-align: right;
+  }
+}

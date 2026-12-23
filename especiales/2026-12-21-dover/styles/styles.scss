@@ -11,6 +11,13 @@
 @use 'components/scroll-indicator';
 @use 'components/dover-crono-discos';
 @use 'components/dover-photo-grid';
+@use 'components/dover-subida';
+@use 'components/dover-mesa';
+@use 'components/dover-ingles';
+@use 'components/dover-comparativa';
+@use 'components/dover-estilos';
+@use 'components/dover-treemap';
+@use 'components/dover-viaje';
 
 // Apertura a sangre: sube por detrás de la cabecera, transparente y en blanco hasta que se fija al hacer scroll
 @include headerBleed.headerBleed(

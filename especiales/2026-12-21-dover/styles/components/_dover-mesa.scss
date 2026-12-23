@@ -1,0 +1,684 @@
+@use 'sass:color';
+@use 'sass:list';
+@use 'variables' as *;
+
+$rotuladorRojo: #E11B1B;
+$verde: #2fbf4a;
+
+.dover-mesa {
+  --tapaAncho: 20px;
+  --tapaAlto: 42px;
+  --tapaRayas: 13px;
+  --funda: 58px;
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  max-width: 985px;
+  box-sizing: content-box;
+  margin: 36px auto;
+  padding: 0 20px;
+  font-family: $mcr;
+  color: $cb9;
+
+  @media (min-width: $screen-xs) {
+    --tapaAncho: 30px;
+    --tapaAlto: 64px;
+    --tapaRayas: 20px;
+    --funda: 98px;
+    margin: 64px auto 72px;
+  }
+
+  &__cab {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 12px;
+
+    @media (min-width: $screen-xs) {
+      column-gap: 16px;
+    }
+  }
+
+  &__t {
+    grid-column: 2;
+    margin: 0 0 16px;
+    font-family: $ads;
+    font-size: 24px;
+    font-weight: normal;
+    line-height: 27px;
+
+    @media (min-width: $screen-xs) {
+      margin-bottom: 6px;
+      font-size: 26px;
+      line-height: 32px;
+    }
+  }
+
+  &__st {
+    grid-column: 1 / -1;
+    max-width: 340px;
+    margin: 0;
+    font-size: 16px;
+    line-height: 21px;
+    color: $cb8;
+
+    @media (min-width: $screen-xs) {
+      grid-column: 2;
+      line-height: 20px;
+    }
+  }
+
+  &__cancion {
+    position: relative;
+    display: inline-block;
+  }
+
+  &__vinilo {
+    position: relative;
+    grid-area: 1 / 1;
+    width: calc(var(--funda) * 1.52);
+    height: var(--funda);
+
+    @media (min-width: $screen-xs) {
+      grid-row: 1 / 3;
+    }
+  }
+
+  &__funda {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--funda);
+    max-width: none;
+    height: var(--funda);
+    filter: drop-shadow(0 1px 2px rgba($cb1, .35)) drop-shadow(0 4px 8px rgba($cb1, .25));
+    transform: rotate(-3deg);
+  }
+
+  &__disco {
+    position: absolute;
+    top: 3%;
+    left: calc(var(--funda) * .54);
+    width: calc(var(--funda) * .94);
+    height: calc(var(--funda) * .94);
+    border-radius: 50%;
+    background: #0d0d0d;
+    box-shadow: 0 2px 6px rgba($cb1, .4);
+
+    .is-visto & {
+      transition: transform 1.1s cubic-bezier(.3, 1.25, .5, 1) .15s;
+    }
+
+    .is-ready .dover-mesa:not(.is-visto) & {
+      transform: translateX(calc(var(--funda) * -.51)) rotate(-200deg);
+    }
+
+    i {
+      display: block;
+      height: 100%;
+      border-radius: 50%;
+      background:
+        conic-gradient(from 25deg, transparent 0 6%, rgba(#fff, .28) 11%, transparent 17% 52%, rgba(#fff, .24) 60%, transparent 67%),
+        repeating-radial-gradient(circle, #0d0d0d 0 1px, #2a2a2a 1.5px 2px);
+      animation: dover-mesa-giro 1.8s linear infinite paused;
+
+      .is-play & {
+        animation-play-state: running;
+      }
+
+      &::before {
+        content: '';
+        display: block;
+        height: 100%;
+        background:
+          radial-gradient(circle, $cb3 0 9%, transparent 10%),
+          url('images/dover-vinilo-02.webp') 50% 62% / 190%;
+        clip-path: circle(50%);
+        transform: scale(.36);
+      }
+    }
+  }
+
+  &__doodle {
+    position: absolute;
+    overflow: visible;
+    pointer-events: none;
+    fill: none;
+    stroke: $rotuladorRojo;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    path {
+      stroke-width: var(--w);
+      stroke-dasharray: 102 200;
+    }
+
+    &--subrayado {
+      top: calc(100% - 5px);
+      left: -1%;
+      width: 104%;
+      height: 11px;
+
+      path {
+        .is-visto & {
+          transition: stroke-dashoffset .9s cubic-bezier(.5, 0, .3, 1) .5s;
+        }
+
+        .is-visto &:last-child {
+          transition-delay: .57s;
+        }
+
+        .is-ready .dover-mesa:not(.is-visto) & {
+          stroke-dashoffset: 102;
+          visibility: hidden;
+        }
+      }
+    }
+
+    &--tachon {
+      inset: -8% -4%;
+      width: 108%;
+      height: 116%;
+
+      path {
+        stroke-dashoffset: 102;
+        visibility: hidden;
+        transition: stroke-dashoffset .22s ease-out, visibility 0s .22s;
+
+        .is-mute & {
+          stroke-dashoffset: 0;
+          visibility: visible;
+          transition: stroke-dashoffset .22s ease-out;
+        }
+
+        .is-mute &:nth-child(even) {
+          transition-delay: .16s;
+        }
+      }
+    }
+  }
+
+  &__p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 18px;
+    color: $cb8;
+  }
+
+  &__c {
+    max-width: 720px;
+    margin: 18px auto 0;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+
+    @media (min-width: $screen-xs) {
+      margin-top: 44px;
+    }
+  }
+
+  &__mando {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    p {
+      flex: none;
+      margin: 0;
+    }
+  }
+
+  &__play {
+    flex: none;
+    border-radius: 50%;
+    background: $cb2;
+    box-shadow: 0 calc(3px - var(--hundido, 0px)) 0 var(--canto);
+    transform: translateY(var(--hundido, 0));
+    transition: box-shadow .15s, transform .15s;
+    --canto: #{$color-medio};
+
+    &.v-ply__b::before {
+      border-color: var(--canto);
+      transform: none;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        --canto: #{color.mix($color-medio, #fff, 60%)};
+      }
+    }
+
+    .is-play > &,
+    .is-load > & {
+      --hundido: 2px;
+    }
+
+    &:active {
+      --canto: #{color.mix($color-medio, #fff, 80%)};
+      --hundido: 3px;
+    }
+  }
+
+  &__cabezal {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    background: none;
+    cursor: pointer;
+
+    &::-webkit-slider-runnable-track {
+      height: 4px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, $cp1 calc(var(--avance, 0) * 100%), rgba($cb1, .18) 0);
+    }
+
+    &::-moz-range-track {
+      height: 4px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, $cp1 calc(var(--avance, 0) * 100%), rgba($cb1, .18) 0);
+    }
+
+    &::-webkit-slider-thumb {
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      margin-top: -4px;
+      border-radius: 50%;
+      background: $cp1;
+      opacity: 0;
+      transition: opacity .2s;
+    }
+
+    &::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      border: 0;
+      border-radius: 50%;
+      background: $cp1;
+      opacity: 0;
+      transition: opacity .2s;
+    }
+
+    &:hover,
+    &:focus-visible {
+      &::-webkit-slider-thumb {
+        opacity: 1;
+      }
+
+      &::-moz-range-thumb {
+        opacity: 1;
+      }
+    }
+  }
+
+  &__tiempo {
+    font-size: 14px;
+    line-height: 20px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  &__mando:not(.is-active) &__previo {
+    display: none;
+  }
+
+  &__aviso {
+    position: absolute;
+    top: calc(50% + 12px);
+    left: 60px;
+    font-size: 13px;
+    line-height: 16px;
+    color: $cb8;
+
+    @media (min-width: $screen-xs) {
+      left: 84px;
+    }
+  }
+
+  &__pruebas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 10px;
+    margin-top: 12px;
+
+    .dover-mesa__p {
+      grid-column: 1 / -1;
+    }
+
+    .dover-mesa__tecla {
+      @media (max-width: $screen-xs) {
+        height: 34px;
+      }
+    }
+
+    @media (min-width: $screen-xs) {
+      row-gap: 10px;
+      margin-top: 24px;
+      grid-template-columns: repeat(4, auto);
+    }
+  }
+
+  &__tecla.v-btn {
+    height: 32px;
+    padding: 0 4px;
+    box-shadow: 0 calc(2px - var(--hundido, 0px)) 0 var(--canto, currentColor);
+    transform: translateY(var(--hundido, 0));
+    background: $cb2;
+    line-height: 1;
+
+    &[aria-pressed='true'] {
+      --canto: #{color.mix(#000, $color-medio, 45%)};
+      --hundido: 1px;
+
+      border: 1px solid var(--canto);
+      background: $color-medio;
+      color: #fff;
+    }
+
+    &:active {
+      --hundido: 2px;
+    }
+  }
+
+  &__canales {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 8px;
+    margin-top: 16px;
+
+    @media (min-width: $screen-xs) {
+      column-gap: 0;
+      margin-top: 24px;
+    }
+  }
+
+  &__canal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+  }
+
+  &__cifra {
+    font-size: 12px;
+    line-height: 16px;
+    font-variant-numeric: tabular-nums;
+    color: $cb8;
+  }
+
+  &__carril {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    margin: 6px 0 18px;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 50%;
+      width: 5px;
+      margin-left: -2.5px;
+      background:
+        linear-gradient($color-medio, $color-medio) 50% 100% / 5px calc(var(--tapaAlto) / 2 + (100% - var(--tapaAlto)) * var(--v)) no-repeat,
+        linear-gradient($cb7, $cb7) 50% 0 / 1px 100% no-repeat;
+    }
+
+    &::after {
+      $rayas: repeating-linear-gradient($cb7 0 1px, transparent 1px calc((100% - 1px) / 10));
+
+      content: '';
+      position: absolute;
+      inset: calc(var(--tapaAlto) / 2) 0;
+      background: $rayas calc(50% - 13px) 0, $rayas calc(50% + 13px) 0;
+      background-size: 8px 100%;
+      background-repeat: no-repeat;
+    }
+
+    @media (min-width: $screen-xs) {
+      height: 280px;
+      margin: 12px 0 22px;
+    }
+  }
+
+  &__volumen {
+    position: absolute;
+    inset: calc(var(--tapaAlto) / 2) 0;
+    width: 100%;
+    height: calc(100% - var(--tapaAlto));
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &__tapa {
+    position: absolute;
+    bottom: calc((100% - var(--tapaAlto)) * var(--v));
+    left: calc(50% - var(--tapaAncho) / 2);
+    z-index: 2;
+    width: var(--tapaAncho);
+    height: var(--tapaAlto);
+    $rayas: repeating-linear-gradient(rgba(#fff, .3) 0 1px, transparent 1px 6px);
+
+    border-radius: 2px;
+    background:
+      linear-gradient(#fff, #fff) 0 50% / 100% 2px no-repeat,
+      $rayas 0 10px / 100% var(--tapaRayas) no-repeat,
+      $rayas 0 calc(100% - 10px) / 100% var(--tapaRayas) no-repeat,
+      $color-medio;
+    cursor: grab;
+    touch-action: none;
+    transition: bottom .35s cubic-bezier(.3, .8, .3, 1);
+
+    @media (pointer: coarse) {
+      &::before {
+        content: '';
+        position: absolute;
+        inset: -8px -10px;
+      }
+    }
+
+    &.is-agarrado {
+      cursor: grabbing;
+      transition: none;
+    }
+
+    .dover-mesa__volumen:focus-visible ~ & {
+      outline: 2px solid $cp7;
+      outline-offset: 4px;
+      transition: none;
+    }
+  }
+
+  &__vumetro {
+    $huecos: repeating-linear-gradient(0deg, #000 0 4px, transparent 4px 6px);
+
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(50% + 23px);
+    width: 6px;
+    background: rgba($cb1, .16);
+    -webkit-mask: $huecos;
+    mask: $huecos;
+    pointer-events: none;
+
+    @media (min-width: $screen-xs) {
+      left: calc(50% + 29px);
+      width: 8px;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, $verde 54%, #ffd21f 0 70%, #ff8a1c 0 84%, #e8261c 0);
+      clip-path: inset(calc(100% - var(--nivel, 0) * 100%) 0 0);
+    }
+  }
+
+  &__ayuda {
+    position: absolute;
+    top: 94px;
+    left: calc(12.5% + 48px);
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    width: 78px;
+    pointer-events: none;
+    transition: opacity .4s, visibility 0s .4s;
+    font-size: 12px;
+    line-height: 12px;
+
+    .is-usada & {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    @media (min-width: $screen-ms) {
+      display: flex;
+    }
+  }
+
+  &__gesto {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 3px;
+  }
+
+  &__mano {
+    animation: dover-mesa-mano 1.8s ease-in-out infinite;
+
+    .is-usada & {
+      animation: none;
+    }
+  }
+
+  &__celo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(100% + 6px);
+    max-width: 148px;
+    aspect-ratio: 400 / 116;
+    margin: 0 -3px;
+    font-family: $mcs;
+    font-size: clamp(14px, 3.9vw, 16px);
+    line-height: 1;
+    color: $cb1;
+    transform: rotate(var(--giro));
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: url('images/dover-mesa-celo.webp') 0 calc(var(--trozo) * 100% / 3) / 100% 400%;
+      filter: contrast(.55) brightness(1.4);
+    }
+  }
+
+  @each $giro in (-2.4deg, 1.6deg, -1.1deg, 1.9deg) {
+    $i: list.index((-2.4deg, 1.6deg, -1.1deg, 1.9deg), $giro);
+
+    &__canal:nth-of-type(#{$i}) &__celo {
+      --trozo: #{$i - 1};
+      --giro: #{$giro};
+    }
+  }
+
+  &__estado {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 10px 0 8px;
+    font-size: 12px;
+    line-height: 16px;
+    white-space: nowrap;
+    color: $cb8;
+
+    &::before {
+      content: '';
+      flex: none;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: $cb7;
+    }
+
+    .is-play .dover-mesa__canal:not(.is-mute) &::before {
+      background: $verde;
+      animation: dover-mesa-piloto 1.2s ease-in-out infinite;
+    }
+
+    @media (min-width: $screen-xs) {
+      font-size: 14px;
+    }
+  }
+
+  &__onda {
+    $escuchado: linear-gradient(90deg, #000 calc(var(--avance, 0) * 100%), rgba(0, 0, 0, .35) 0);
+
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: 132px;
+    height: 28px;
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      stroke: $color-medio;
+      stroke-width: 1.6;
+      -webkit-mask: $escuchado;
+      mask: $escuchado;
+      transition: opacity .3s;
+    }
+
+    .is-mute & svg {
+      opacity: .3;
+    }
+
+    @media (min-width: $screen-xs) {
+      height: 34px;
+    }
+  }
+
+  button:focus-visible,
+  &__cabezal:focus-visible {
+    outline: 2px solid $cp7;
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__tapa,
+    &.is-visto &__disco,
+    &.is-visto &__doodle path,
+    .is-mute &__doodle path {
+      transition: none;
+    }
+
+    &__disco i,
+    &__mano,
+    .is-play .dover-mesa__canal:not(.is-mute) &__estado::before {
+      animation: none;
+    }
+  }
+}
+
+@keyframes dover-mesa-piloto {
+  50% { opacity: .2; }
+}
+
+@keyframes dover-mesa-giro {
+  to { transform: rotate(1turn); }
+}
+
+@keyframes dover-mesa-mano {
+  0%, 100% { transform: translateY(7px); }
+  50% { transform: translateY(-7px); }
+}

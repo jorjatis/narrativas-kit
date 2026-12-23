@@ -1,0 +1,522 @@
+@use 'variables' as *;
+
+$rotuladorRojo: #E11B1B;
+$fondo: #F6F6F4;
+$movil: $screen-xs - 1px;
+
+.dover-estilos {
+  --ficha: 320px;
+  --navHeight: 50px;
+  --t: calc((var(--actual) - var(--desde)) / (var(--hasta) - var(--desde)));
+  --mueve: .35s cubic-bezier(.3, 0, .2, 1);
+  --margen: max(20px, calc(50vw - 492.5px));
+  --borde: 20px;
+  box-sizing: border-box;
+  overflow-x: clip;
+  margin: 36px 0;
+  padding: 0 var(--margen);
+  font-family: $mcr;
+  color: $cb9;
+
+  @media (min-width: $screen-xs) {
+    --borde: 40px;
+    margin: 64px 0 72px;
+  }
+
+  @media (min-width: $screen-sm) {
+    --borde: 64px;
+  }
+
+  strong {
+    font-family: $mcs;
+    font-weight: normal;
+  }
+
+  &__t {
+    max-width: 540px;
+    margin: 0 0 6px;
+    text-wrap: balance;
+    font-family: $ads;
+    font-size: 24px;
+    font-weight: normal;
+    line-height: 27px;
+
+    @media (min-width: $screen-xs) {
+      font-size: 26px;
+      line-height: 32px;
+    }
+  }
+
+  &__st {
+    max-width: 440px;
+    margin: 0;
+    font-size: 16px;
+    line-height: 21px;
+    color: $cb7;
+
+    @media (min-width: $screen-xs) {
+      line-height: 20px;
+    }
+  }
+
+  &__ayuda {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0 28px;
+    font-size: 14px;
+    line-height: 18px;
+    color: $cb7;
+
+    svg {
+      flex: none;
+      width: 15px;
+      height: 22px;
+    }
+  }
+
+  &__tactil {
+    display: none;
+  }
+
+  @media (hover: none) {
+    &__raton {
+      display: none;
+    }
+
+    &__tactil {
+      display: inline;
+    }
+  }
+
+  &__g {
+    margin: 0 calc(var(--borde) - var(--margen));
+  }
+
+  &__ficha {
+    position: relative;
+    z-index: 3;
+    left: clamp(20px - var(--borde), 100% * var(--t) - var(--ficha) / 2, 100% - var(--ficha) + var(--borde) - 20px);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    width: var(--ficha);
+    height: 124px;
+    padding: 12px 14px;
+    background: $fondo url('images/dover-grano-gris.webp') 0 0 / 200px;
+    box-shadow: 0 1px 2px rgba($cb1, .25), 0 5px 12px rgba($cb1, .14);
+    transition: left var(--mueve);
+
+    @media (max-width: $movil) {
+      position: sticky;
+      top: calc(var(--navHeight) + 20px);
+      left: 0;
+      gap: 10px;
+      width: 100%;
+      height: 128px;
+      padding: 20px 12px 10px;
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      width: 88px;
+      aspect-ratio: 400 / 116;
+      margin-left: -44px;
+      background: url('images/dover-mesa-celo.webp') 0 33.333% / 100% 400%;
+      filter: contrast(.55) brightness(1.4);
+      transform: rotate(-2deg);
+    }
+  }
+
+  &__portada {
+    position: relative;
+    flex: none;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, $fondo 0 4%, $cp3 5% 32%, transparent 33%),
+      conic-gradient(from 25deg, transparent 0 6%, rgba(#fff, .28) 11%, transparent 17% 52%, rgba(#fff, .24) 60%, transparent 67%),
+      repeating-radial-gradient(circle, #0d0d0d 0 1px, #2a2a2a 1.5px 2px);
+
+    @media (max-width: $movil) {
+      width: 64px;
+      height: 64px;
+    }
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+
+      &[hidden] {
+        display: none;
+      }
+    }
+
+    &:has(img:not([hidden])) {
+      background: none;
+    }
+  }
+
+  &__info {
+    min-width: 0;
+    font-size: 13px;
+    line-height: 17px;
+    color: $cb8;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  &__cab strong {
+    display: block;
+    font-family: $ads;
+    font-size: 17px;
+    line-height: 20px;
+    color: $cb1;
+
+    @media (max-width: $movil) {
+      font-size: 16px;
+      line-height: 18px;
+    }
+  }
+
+  &__domina {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: $mcs;
+    color: $cb1;
+
+    .dover-estilos__info & {
+      margin-top: 5px;
+    }
+
+    i {
+      flex: none;
+      width: 12px;
+      height: 12px;
+      background: var(--color);
+    }
+  }
+
+  &__lienzo {
+    --alto: clamp(400px, 27vw, 480px);
+    position: relative;
+    height: var(--alto);
+    margin: 20px 0 82px;
+    cursor: pointer;
+
+    @media (min-width: $screen-xs) and (max-width: #{$screen-sm - 1px}) {
+      margin-bottom: 44px;
+    }
+
+    @media (max-width: $movil) {
+      --alto: 860px;
+      margin: 32px 0 40px;
+    }
+  }
+
+  &__dibujo {
+    position: absolute;
+    inset: 0;
+
+    @media (max-width: $movil) {
+      left: 92px;
+    }
+  }
+
+  &__ondas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    &--h {
+      overflow: visible;
+    }
+
+    &--v {
+      display: none;
+    }
+
+    @media (max-width: $movil) {
+      &--h {
+        display: none;
+      }
+
+      &--v {
+        display: block;
+      }
+    }
+
+    .is-ready & {
+      clip-path: inset(0 calc(100% + var(--borde)) 0 calc(-1 * var(--borde)));
+
+      @media (max-width: $movil) {
+        clip-path: inset(0 0 100% 0);
+      }
+    }
+
+    .is-ready .is-visto & {
+      clip-path: inset(0 calc(-1 * var(--borde)));
+      transition: clip-path 1.8s cubic-bezier(.45, 0, .25, 1);
+    }
+  }
+
+  &__onda {
+    stroke: $cb2;
+    stroke-width: 2px;
+    stroke-linejoin: round;
+  }
+
+  &__rotulo {
+    position: absolute;
+    z-index: 1;
+    text-shadow: 0 0 2px var(--halo), 0 0 2px var(--halo), 0 0 3px var(--halo), 0 0 3px var(--halo), 0 0 4px var(--halo);
+    top: var(--c);
+    left: calc(100% * (var(--a) - var(--desde)) / (var(--hasta) - var(--desde)));
+    font-family: $mcs;
+    font-size: 16px;
+    line-height: 19px;
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+
+    @media (max-width: $movil) {
+      top: calc(100% * (var(--am) - var(--desde)) / (var(--hasta) - var(--desde)));
+      left: var(--cm);
+      font-size: 14px;
+      line-height: 16px;
+    }
+  }
+
+  &__rotulo,
+  &__guia,
+  &__giro {
+    .is-ready & {
+      opacity: 0;
+    }
+
+    .is-ready .is-visto & {
+      opacity: 1;
+      transition: opacity .4s 1.3s, left var(--mueve), top var(--mueve);
+    }
+  }
+
+  &__guia {
+    position: absolute;
+    top: -20px;
+    bottom: -3px;
+    left: calc(100% * var(--t));
+    border-left: 1px solid $cb1;
+    pointer-events: none;
+
+    @media (max-width: $movil) {
+      top: calc(100% * var(--t));
+      right: 0;
+      bottom: auto;
+      left: 84px;
+      border-top: 1px solid $cb1;
+      border-left: 0;
+    }
+  }
+
+  &__discos {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    pointer-events: none;
+  }
+
+  &__disco {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: calc(100% * (var(--a) - var(--desde)) / (var(--hasta) - var(--desde)));
+    margin: 0;
+    transform: translateX(-50%);
+
+    @media (max-width: $movil) {
+      top: calc(100% * (var(--a) - var(--desde)) / (var(--hasta) - var(--desde)));
+      left: 0;
+      transform: translateY(-50%);
+    }
+  }
+
+  &__b {
+    display: block;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: 92px;
+
+    @media (min-width: $screen-sm) {
+      .dover-estilos__disco--s & {
+        width: 56px;
+      }
+    }
+
+    min-height: 24px;
+    padding: 2px;
+    border: 0;
+    background: none;
+    font-family: $mcr;
+    font-size: 13px;
+    line-height: 15px;
+    text-align: center;
+    color: $cb8;
+    cursor: pointer;
+    pointer-events: auto;
+
+    @media (max-width: $movil) {
+      width: 84px;
+      min-height: 36px;
+      padding: 2px 4px 2px 0;
+      font-size: 12px;
+      line-height: 14px;
+      text-align: left;
+    }
+
+    strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 14px;
+      line-height: 18px;
+
+      @media (max-width: $movil) {
+        margin-bottom: 4px;
+        line-height: 16px;
+      }
+
+      @media (min-width: $screen-xs) and (max-width: #{$screen-sm - 1px}) {
+        font-size: 12px;
+      }
+    }
+
+    &[aria-pressed='true'] {
+      color: $cb1;
+
+      strong {
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 3px;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 1px;
+    }
+  }
+
+  &__nombre {
+    @media (min-width: $screen-xs) and (max-width: #{$screen-sm - 1px}) {
+      display: none;
+    }
+  }
+
+  &__giro {
+    position: absolute;
+    z-index: 1;
+    text-shadow: 0 0 2px $cb2, 0 0 2px $cb2, 0 0 3px $cb2, 0 0 3px $cb2, 0 0 4px $cb2;
+    top: 4px;
+    right: calc(100% - 100% * (2005.55 - var(--desde)) / (var(--hasta) - var(--desde)) + 57px);
+    width: 172px;
+    margin: 0;
+    font-size: 14px;
+    line-height: 17px;
+    text-align: right;
+    color: $cb8;
+    pointer-events: none;
+
+    strong {
+      display: block;
+      font-size: 15px;
+      color: $rotuladorRojo;
+    }
+
+    svg {
+      position: absolute;
+      top: 6px;
+      left: calc(100% + 4px);
+      width: 46px;
+      height: 29px;
+      overflow: visible;
+      fill: none;
+      stroke: $rotuladorRojo;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    path {
+      stroke-width: var(--w);
+      stroke-dasharray: 102 200;
+
+      .is-ready & {
+        stroke-dashoffset: 102;
+      }
+
+      .is-ready .is-visto & {
+        stroke-dashoffset: 0;
+        transition: stroke-dashoffset .6s cubic-bezier(.5, 0, .3, 1) 1.7s;
+      }
+    }
+
+    path:last-child {
+      .is-ready .is-visto & {
+        transition-delay: 2.2s;
+      }
+    }
+
+    @media (max-width: $movil) {
+      top: calc(100% * (2003.65 - var(--desde)) / (var(--hasta) - var(--desde)));
+      right: 0;
+      width: 64px;
+      font-size: 13px;
+      line-height: 15px;
+
+      strong {
+        font-size: 13px;
+      }
+
+      span {
+        display: none;
+      }
+
+      svg {
+        top: 34px;
+        left: 22px;
+        width: 34px;
+        height: 22px;
+        transform: rotate(48deg);
+      }
+    }
+  }
+
+  .v-fc {
+    margin: 8px 0 0;
+    padding: 0;
+    text-align: right;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__ficha,
+    &__guia,
+    &__ondas,
+    &__rotulo,
+    &__giro,
+    &__giro path {
+      transition: none !important;
+    }
+  }
+}
